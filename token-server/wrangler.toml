@@ -1,0 +1,31 @@
+name = "leestrainer-token"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Openbare instellingen (geen geheimen!).
+[vars]
+# Alleen deze websites mogen tokens ophalen. Komma-gescheiden, zonder / aan het eind.
+ALLOWED_ORIGINS = "https://yusuf013.github.io,http://localhost:8000"
+
+# GEHEIMEN zet je NIET hier, maar met:
+#   npx wrangler secret put NOVO_PUBLISHER_ID
+#   npx wrangler secret put NOVO_PUBLISHER_TOKEN
+#   npx wrangler secret put ACCESS_CODE        (optioneel: klascode)
+
+# Per IP-adres: max 30 token-verzoeken per minuut.
+# Een hele klas zit vaak achter één IP-adres van de school, dus niet te laag zetten.
+[[ratelimits]]
+name = "PER_IP_LIMITER"
+namespace_id = "2001"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# Alle gebruikers samen: max 120 token-verzoeken per minuut.
+# Pas aan zodra de opdrachtgever de echte limieten van Novo doorgeeft.
+[[ratelimits]]
+name = "GLOBAL_LIMITER"
+namespace_id = "2002"
+  [ratelimits.simple]
+  limit = 120
+  period = 60

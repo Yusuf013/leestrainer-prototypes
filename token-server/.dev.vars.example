@@ -1,0 +1,5 @@
+# Kopieer dit bestand naar .dev.vars (staat in .gitignore) voor lokaal testen met `npx wrangler dev`.
+# Zet hier NOOIT echte sleutels in dit voorbeeldbestand.
+NOVO_PUBLISHER_ID=123
+NOVO_PUBLISHER_TOKEN=plak-hier-alleen-in-.dev.vars-de-echte-sleutel
+ACCESS_CODE=
