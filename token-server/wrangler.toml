@@ -2,6 +2,11 @@ name = "leestrainer-token"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
+# Adres: https://leestrainer-token.yusuf013.workers.dev
+workers_dev = true
+# Geen extra preview-adressen per versie: er is maar één adres dat tokens uitdeelt.
+preview_urls = false
+
 # Openbare instellingen (geen geheimen!).
 [vars]
 # Alleen deze websites mogen tokens ophalen. Komma-gescheiden, zonder / aan het eind.
