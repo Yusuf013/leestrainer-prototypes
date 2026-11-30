@@ -10,6 +10,7 @@ Elk prototype is één los HTML-bestand met alle HTML, CSS en JavaScript erin. J
 | **Leestrainer Wereldreis** | Woordenschat | [openen](https://yusuf013.github.io/leestrainer-prototypes/wereldreis/) | [README](wereldreis/README.md) |
 | **Lees & Luister** | Leesmotivatie | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister/) | [README](lees-en-luister/README.md) |
 | **Lees & Luister – offline** | Leesmotivatie, spraak op het apparaat (test) | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-offline/) | [README](lees-en-luister-offline/README.md) |
+| **Lees & Luister – Novo** | Leesmotivatie, officiële spraakherkenning van de opdrachtgever | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-novo/) | [README](lees-en-luister-novo/README.md) |
 
 <!-- Tip: zet hier een screenshot of GIF per prototype, bijvoorbeeld in docs/img/. -->
 
@@ -22,6 +23,8 @@ leestrainer-prototypes/
 ├── lees-en-luister/             Prototype: leesmotivatie, spraakherkenning van de browser
 ├── lees-en-luister-offline/     Prototype: leesmotivatie, spraakherkenning op het apparaat
 │   └── model/                   Optioneel: zelf gehost spraakmodel
+├── lees-en-luister-novo/        Prototype: leesmotivatie, spraakherkenning van Novo (opdrachtgever)
+├── token-server/                Cloudflare Worker die de Novo-API-sleutel geheim houdt
 ├── docs/
 │   └── plan-samenvoegen.md      Plan om de prototypes tot één geheel te maken
 └── CONTRIBUTING.md              Afspraken voor wie aan de code werkt
@@ -44,6 +47,7 @@ Gebruik de live-link (GitHub Pages, https) in **Chrome of Edge** op een Chromebo
 > **Privacy:** de gewone versie van Lees & Luister gebruikt de spraakherkenning van de browser. Chrome stuurt de spraak daarvoor naar de servers van Google.
 > Overleg met de school en vraag ouders om toestemming voordat je met leerlingen test.
 > Zet nooit namen, opnames of andere gegevens van leerlingen in deze repository.
+> Zet ook nooit de API-sleutel van Novo in deze repository. Die hoort alleen in de [token-server](token-server/README.md).
 
 ## Goed om te weten
 

@@ -51,4 +51,5 @@ In VS Code typ je de titel op de eerste regel van het commitvak, dan een lege re
 ## Testresultaten en privacy
 
 - Zet **nooit** namen, opnames, foto's of andere gegevens van leerlingen in deze repository. De repo is openbaar.
+- Zet **nooit** API-sleutels of wachtwoorden in de repo, ook niet even tijdelijk. Git onthoudt alles, ook als je het bestand later verwijdert. De Novo-sleutel hoort alleen als geheim in de [token-server](token-server/README.md).
 - Testbevindingen kun je wel anoniem vastleggen, bijvoorbeeld als issue op GitHub ("groep 4, 6 leerlingen: woord X werd vaak niet herkend").
