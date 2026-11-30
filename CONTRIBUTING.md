@@ -25,6 +25,23 @@ lees-en-luister: verlaag drempel in sim() naar 0.6
 docs: werk testinstructies bij
 ```
 
+Zet onder de titel altijd een **beschrijving** van wat er precies veranderd is en waarom.
+Laat één lege regel tussen titel en beschrijving:
+
+```
+lees-en-luister: verlaag drempel in sim() naar 0.6
+
+Wat er veranderd is:
+- sim() accepteert nu woorden die voor 60% lijken (was 70%)
+- getest met 4 leerlingen uit groep 4: minder vaak 'vastgelopen'
+
+Waarom:
+Kinderen die nog niet vloeiend lezen, werden te vaak niet herkend.
+```
+
+Zo'n beschrijving schrijf je het makkelijkst met `git commit` (zonder `-m`): dan opent er een editor.
+In VS Code typ je de titel op de eerste regel van het commitvak, dan een lege regel, en daaronder de beschrijving.
+
 ## Mappen en URL's
 
 - Elk prototype heeft een eigen map met een `index.html` en een `README.md`.
