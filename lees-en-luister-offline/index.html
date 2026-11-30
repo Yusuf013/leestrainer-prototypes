@@ -259,7 +259,7 @@ select{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);
       <p>Lees het verhaal hardop voor. De computer luistert mee en weet precies waar je bent. Lees je over apen? Dan hoor je ze ook. Begint het te regenen? Dan regent het om je heen!</p>
       <div class="steps"><div class="step"><span>🎤</span>Druk op de microfoon</div><div class="step"><span>📖</span>Lees hardop</div><div class="step"><span>🐒</span>Hoor het verhaal tot leven komen</div></div>
       <div class="choose"><b>Kies zelf hoe je wilt lezen</b><div class="toggles">
-        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button><button class="tg" data-setting="grammar"></button></div></div>
+        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button><button class="tg" data-setting="grammar"></button><button class="tg" data-setting="ahead"></button></div></div>
       <div class="tip">🎧 <span>Tip: gebruik een koptelefoon. Dan hoort de microfoon alleen jouw stem, en niet de geluiden. Wil je ergens opnieuw beginnen? Tik op een woord en kies <b>Lees vanaf hier</b>.</span></div>
       <div class="model-box"><div id="modelState">🧠 Deze versie herkent spraak op het apparaat zelf. De eerste keer wordt een spraakmodel van ±40 MB gedownload; daarna blijft het in je browser.</div>
         <details style="margin-top:6px"><summary style="cursor:pointer">Lukt downloaden niet? Kies het modelbestand zelf</summary>
@@ -473,11 +473,11 @@ const SCENE={
 };
 
 /* ---------- instellingen (kind kiest zelf) ---------- */
-const SET={sound:true,anim:true,preview:false,grammar:true};
+const SET={sound:true,anim:true,preview:false,grammar:true,ahead:true};
 try{ Object.assign(SET,JSON.parse(localStorage.getItem('ll-settings')||'{}')); }catch(e){}
 if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('ll-settings')) SET.anim=false;
-const SET_LABEL={ sound:['🔊 Geluid aan','🔇 Geluid uit'], anim:['🖼️ Plaatjes aan','📄 Alleen tekst'], preview:['👀 Icoontjes vooraf aan','🙈 Icoontjes vooraf uit'], grammar:['🎯 Alleen woorden uit het verhaal','🌐 Alle Nederlandse woorden'] };
-const SET_TIP={ sound:'Zet alle geluiden aan of uit', anim:'Laat het plaatje zien, of lees alleen de tekst', preview:'Laat vooraf zien bij welke woorden iets gebeurt', grammar:'Laat de herkenner alleen naar woorden uit dit verhaal luisteren (sneller en nauwkeuriger)' };
+const SET_LABEL={ sound:['🔊 Geluid aan','🔇 Geluid uit'], anim:['🖼️ Plaatjes aan','📄 Alleen tekst'], preview:['👀 Icoontjes vooraf aan','🙈 Icoontjes vooraf uit'], grammar:['🎯 Alleen woorden uit het verhaal','🌐 Alle Nederlandse woorden'], ahead:['⏩ Streepje loopt voor','⏺️ Streepje op het woord'] };
+const SET_TIP={ sound:'Zet alle geluiden aan of uit', anim:'Laat het plaatje zien, of lees alleen de tekst', preview:'Laat vooraf zien bij welke woorden iets gebeurt', grammar:'Laat de herkenner alleen naar woorden uit dit verhaal luisteren (sneller en nauwkeuriger)', ahead:'Het streepje staat alvast op het woord dat je hierna leest, en schuift mee zodra je praat' };
 function applySettings(){
   document.body.classList.toggle('no-anim',!SET.anim); document.body.classList.toggle('preview-cues',SET.preview);
   document.querySelectorAll('[data-setting]').forEach(b=>{ const k=b.dataset.setting, on=!!SET[k]; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=SET_LABEL[k][on?0:1]; b.title=SET_TIP[k]; });
@@ -486,12 +486,13 @@ function applySettings(){
   try{ localStorage.setItem('ll-settings',JSON.stringify(SET)); }catch(e){}
 }
 function toggleSetting(k){ SET[k]=!SET[k]; if(k==='sound') Snd.init(); applySettings();
-  toast({sound:SET.sound?'🔊 De geluiden staan aan.':'🔇 De geluiden staan uit. Je leest in stilte.',anim:SET.anim?'🖼️ De plaatjes staan aan.':'📄 Je ziet nu alleen de tekst, zonder plaatjes.',preview:SET.preview?'👀 Je ziet nu vooraf bij welke woorden iets gebeurt.':'🙈 Verrassing! De icoontjes verschijnen pas als je het woord leest.',grammar:SET.grammar?'🎯 De herkenner luistert alleen naar woorden uit het verhaal. Zet de microfoon uit en aan om dit te gebruiken.':'🌐 De herkenner luistert naar alle Nederlandse woorden. Zet de microfoon uit en aan om dit te gebruiken.'}[k]); }
+  toast({sound:SET.sound?'🔊 De geluiden staan aan.':'🔇 De geluiden staan uit. Je leest in stilte.',anim:SET.anim?'🖼️ De plaatjes staan aan.':'📄 Je ziet nu alleen de tekst, zonder plaatjes.',preview:SET.preview?'👀 Je ziet nu vooraf bij welke woorden iets gebeurt.':'🙈 Verrassing! De icoontjes verschijnen pas als je het woord leest.',grammar:SET.grammar?'🎯 De herkenner luistert alleen naar woorden uit het verhaal. Zet de microfoon uit en aan om dit te gebruiken.':'🌐 De herkenner luistert naar alle Nederlandse woorden. Zet de microfoon uit en aan om dit te gebruiken.',ahead:SET.ahead?'⏩ Het streepje loopt nu voor je uit en reageert direct op je stem.':'⏺️ Het streepje staat nu op het woord dat de computer gehoord heeft.'}[k]);
+  if(k==='ahead') updateView(); }
 
 /* ================================================================
    MEELEZEN – positie bijhouden op basis van herkende woorden
    ================================================================ */
-const S={ pos:0, phraseStart:0, mode:null, fired:new Set(), startTime:0, endTime:0, lastMove:0, demoTimer:null, stuckTimer:null, world:WORLD0(), skipWords:0, partialCount:0 };
+const S={ pos:0, phraseStart:0, mode:null, fired:new Set(), startTime:0, endTime:0, lastMove:0, demoTimer:null, stuckTimer:null, world:WORLD0(), skipWords:0, partialCount:0, view:-1, samples:[], wps:1.8, lastHeard:0, anchor:0, voiced:0 };
 const $=id=>document.getElementById(id);
 
 function lev(a,b){ if(a===b) return 0; const m=a.length,n=b.length; if(!m||!n) return m||n; let prev=Array.from({length:n+1},(_,j)=>j);
@@ -514,16 +515,43 @@ const toWords=t=>String(t).split(/[\s\-–]+/).map(norm).filter(Boolean);
 
 function setPos(p,{silent=false}={}){
   p=Math.max(0,Math.min(TOK.length,p)); const old=S.pos; if(p===old) return;
-  if(!S.startTime && p>0) S.startTime=performance.now();
-  if(p>old){ for(let i=Math.max(0,old);i<p;i++){ TOK[i].el.classList.add('read'); TOK[i].el.classList.remove('cur','stuck');
-      if(!silent) TOK[i].cues.forEach(c=>fire(c,i)); } }
-  else { for(let i=p;i<old;i++) TOK[i].el.classList.remove('read'); }
-  if(old>=0 && old<TOK.length) TOK[old].el.classList.remove('cur','stuck');
-  S.pos=p; S.lastMove=performance.now();
-  if(p<TOK.length){ const el=TOK[p].el; el.classList.add('cur'); scrollToWord(el); }
+  const now=performance.now();
+  if(!S.startTime && p>0) S.startTime=now;
+  if(p>old){ for(let i=Math.max(0,old);i<p;i++){ TOK[i].el.classList.remove('stuck'); if(!silent) TOK[i].cues.forEach(c=>fire(c,i)); }
+    if(S.mode==='mic'){ S.lastHeard=now; S.voiced=0; S.samples.push([now,p]); while(S.samples.length>2 && now-S.samples[0][0]>6000) S.samples.shift();
+      if(S.samples.length>=2){ const [t0,p0]=S.samples[0], dt=(now-t0)/1000; if(dt>.8){ const w=Math.max(.8,Math.min(3.2,(p-p0)/dt)); S.wps=S.wps*.6+w*.4; } } } }
+  if(old>=0 && old<TOK.length) TOK[old].el.classList.remove('stuck');
+  S.pos=p; S.lastMove=now;
+  updateView();
   $('progBar').style.width=(p/TOK.length*100)+'%';
-  if(p>=TOK.length && !S.endTime){ S.endTime=performance.now(); setTimeout(finish,2600); }
+  if(p>=TOK.length && !S.endTime){ S.endTime=now; setTimeout(finish,2600); }
 }
+const endsSentence=t=>/[.!?]['’]?$/.test(t.text);
+/* Welk woord onderstrepen we?
+   - Zonder microfoon: precies het volgende woord.
+   - Met microfoon ('voorlopen' aan): de stem wordt direct gemeten (microfoonniveau, zonder vertraging).
+     Praat het kind, dan staat het streepje op het woord ná het woord dat het nu zegt, en schuift het
+     op het leestempo mee. Valt het kind net stil, dan blijft het streepje op het volgende woord.
+     Is een zin af of is het langer stil, dan staat het op het woord dat echt aan de beurt is.
+     Vosk bevestigt daarna waar het kind precies is en corrigeert als dat nodig is. */
+function computeView(){
+  if(!(S.mode==='mic' && SET.ahead && Rec.active()) || S.pos>=TOK.length) return S.pos;
+  const now=performance.now(), talking=now-Meter.lastVoice<250, quietFor=now-Meter.lastVoice;
+  if(talking) return Math.min(S.pos+1+Math.floor(S.voiced/1000*S.wps), S.pos+2, sentenceLimit());
+  if(S.pos>0 && endsSentence(TOK[S.pos-1])) return S.pos;
+  if(S.pos>S.anchor || Meter.lastVoice>S.anchorTime){ if(quietFor<1500) return Math.min(S.pos+1, sentenceLimit()); }
+  return S.pos;
+}
+function updateView(){ paint(computeView()); }
+function sentenceLimit(){ for(let j=S.pos;j<TOK.length;j++) if(endsSentence(TOK[j])) return j+1; return TOK.length; }
+function paint(v){
+  v=Math.max(0,Math.min(TOK.length,v)); const old=S.view; if(v===old) return;
+  if(v>old){ for(let i=Math.max(0,old);i<v;i++) TOK[i].el.classList.add('read'); }
+  else { for(let i=v;i<Math.min(old,TOK.length);i++) TOK[i].el.classList.remove('read'); }
+  if(old>=0 && old<TOK.length) TOK[old].el.classList.remove('cur');
+  S.view=v; if(v<TOK.length){ TOK[v].el.classList.add('cur'); scrollToWord(TOK[v].el); }
+}
+setInterval(()=>{ if(S.mode==='mic') updateView(); },50);
 function scrollToWord(el){ const card=$('textCard'); const top=el.offsetTop - card.clientHeight*.38; if(Math.abs(card.scrollTop-top)>card.clientHeight*.18) card.scrollTop=Math.max(0,top); }
 function fire(c,i){ if(S.fired.has(c+'@'+i)) return; S.fired.add(c+'@'+i); TOK[i].el.classList.add('fired');
   if(REDUCE[c]){ REDUCE[c](S.world); syncWorld(); } try{ SCENE[c]&&SCENE[c](); }catch(e){ console.warn(e); } }
@@ -549,7 +577,7 @@ function jumpTo(p){
   const keep=new Set();
   TOK.forEach((t,i)=>{ t.el.classList.toggle('read',i<p); t.el.classList.remove('cur','stuck'); const f=i<p&&t.cues.length>0; t.el.classList.toggle('fired',f); if(f) t.cues.forEach(c=>keep.add(c+'@'+i)); });
   S.fired=keep; S.world=worldAt(p); fx.innerHTML=''; syncWorld();
-  S.pos=p; S.phraseStart=p; S.skipWords=S.partialCount; S.lastMove=performance.now(); if(!S.startTime) S.startTime=performance.now();
+  S.pos=p; S.view=p; S.anchor=p; S.anchorTime=performance.now(); S.lastHeard=0; S.voiced=0; S.samples=[]; S.phraseStart=p; S.skipWords=S.partialCount; S.lastMove=performance.now(); if(!S.startTime) S.startTime=performance.now();
   TOK[p].el.classList.add('cur'); scrollToWord(TOK[p].el); $('progBar').style.width=(p/TOK.length*100)+'%';
   toast('⏪ Je leest verder vanaf “'+TOK[p].text.replace(/[‘’,.!?:]/g,'')+'”');
   if(S.mode==='demo' && S.demoTimer){ clearTimeout(S.demoTimer); S.demoTimer=setTimeout(demoStep,900); }
@@ -626,10 +654,11 @@ async function modelBlob(onStep){
 /* Woordenlijst voor de herkenner: alleen woorden uit het verhaal (+[unk]). Dat maakt het sneller en nauwkeuriger. */
 function grammarWords(){ const set=new Set(); TOK.forEach(t=>t.text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,'').split(/[\s-]+/).forEach(w=>w&&set.add(w))); return [...set,'[unk]']; }
 
-const Meter={ floor:.004, speaking:false, onset:0, waiting:false, lat:[],
+const Meter={ floor:.004, speaking:false, onset:0, waiting:false, lat:[], lastVoice:0,
   feed(buf){ const d=buf.getChannelData(0); let s=0; for(let i=0;i<d.length;i+=4) s+=d[i]*d[i]; const rms=Math.sqrt(s/(d.length/4));
     this.floor = this.speaking ? this.floor : this.floor*.97+rms*.03; const on=rms>Math.max(.012,this.floor*3.2);
-    if(on && !this.speaking){ this.onset=performance.now(); this.waiting=true; } this.speaking=on;
+    const now=performance.now(); if(on && !this.speaking){ this.onset=now; this.waiting=true; } this.speaking=on;
+    if(on){ this.lastVoice=now; S.voiced+=buf.duration*1000; if(S.mode==='mic') updateView(); }
     const lv=Math.min(1,rms*14); const el=document.getElementById('lvl'); if(el) el.style.setProperty('--lv',lv.toFixed(2)); },
   heard(){ if(!this.waiting) return; this.waiting=false; const ms=performance.now()-this.onset; if(ms<4000){ this.lat.push(ms); if(this.lat.length>8) this.lat.shift(); } },
   avg(){ return this.lat.length ? Math.round(this.lat.reduce((a,b)=>a+b,0)/this.lat.length) : null; } };
@@ -654,7 +683,7 @@ const Rec={ kind:null, model:null, loading:null, rec:null, ctx:null, stream:null
     this.rec=new m.KaldiRecognizer(this.ctx.sampleRate, grammar);
     this.rec.on('partialresult',msg=>{ const t=(msg.result&&msg.result.partial||'').replace(/\[unk\]/g,' ').trim(); if(t){ Meter.heard(); hear(t,false); } });
     this.rec.on('result',msg=>{ const t=(msg.result&&msg.result.text||'').replace(/\[unk\]/g,' ').trim(); if(t) Meter.heard(); hear(t,true); });
-    this.node=this.ctx.createScriptProcessor(2048,1,1);
+    this.node=this.ctx.createScriptProcessor(1024,1,1);   // ±21 ms per blok
     this.node.onaudioprocess=e=>{ if(!this.want||!this.rec) return; Meter.feed(e.inputBuffer); try{ this.rec.acceptWaveform(e.inputBuffer); }catch(err){} };
     this.node.connect(this.ctx.destination);
   },
@@ -692,7 +721,7 @@ const Rec={ kind:null, model:null, loading:null, rec:null, ctx:null, stream:null
     try{ this.node&&this.node.disconnect(); this.src&&this.src.disconnect(); }catch(e){}
     if(this.stream) this.stream.getTracks().forEach(t=>t.stop());
     if(this.rec){ try{ this.rec.remove(); }catch(e){} }
-    this.node=this.src=this.stream=this.rec=null; const el=$('lvl'); if(el) el.style.setProperty('--lv',0); listeningUI(false); },
+    this.node=this.src=this.stream=this.rec=null; Meter.lastVoice=0; setTimeout(updateView,0); const el=$('lvl'); if(el) el.style.setProperty('--lv',0); listeningUI(false); },
   active(){ return this.want; }
 };
 async function useModelFile(file){
@@ -722,7 +751,7 @@ function explainReason(r){
 function esc(x){ return String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
 function setStatus(t,s){ $('statusTitle').textContent=t; $('statusSub').textContent=s||' '; }
 function startStuckWatch(){ stopStuckWatch(); S.lastMove=performance.now();
-  S.stuckTimer=setInterval(()=>{ if(S.pos<TOK.length && performance.now()-S.lastMove>7000) TOK[S.pos].el.classList.add('stuck'); },1000); }
+  S.stuckTimer=setInterval(()=>{ if(S.pos<TOK.length && performance.now()-S.lastMove>7000 && performance.now()-Meter.lastVoice>2000){ if(S.view!==S.pos) paint(S.pos); TOK[S.pos].el.classList.add('stuck'); } },1000); }
 function stopStuckWatch(){ clearInterval(S.stuckTimer); }
 
 /* ---------- demo & handmatig ---------- */
@@ -747,7 +776,7 @@ function resetStory(){
   stopDemo(); if(Rec.active()) Rec.stop(); stopStuckWatch(); Snd.stopAll();
   S.fired.clear(); S.startTime=0; S.endTime=0; S.phraseStart=0;
   S.skipWords=0; S.partialCount=0; closeWordMenu();
-  TOK.forEach(t=>t.el.classList.remove('read','cur','fired','stuck')); S.pos=-1; setPos(0,{silent:true});
+  TOK.forEach(t=>t.el.classList.remove('read','cur','fired','stuck')); S.pos=-1; S.view=-1; S.anchor=0; S.anchorTime=0; S.lastHeard=0; S.voiced=0; S.samples=[]; setPos(0,{silent:true});
   S.world=WORLD0(); fx.innerHTML=''; syncWorld(); $('textCard').scrollTop=0;
 }
 function ambienceStart(){ Snd.init(); syncWorld(); }
@@ -796,7 +825,7 @@ $('prevSent').onclick=()=>{ if(!S.mode) beginMode('manual'); prevSentence(); };
 /* ---------- init ---------- */
 if(window.top===window.self) $('artifactNote').classList.add('hidden');
 applySettings();
-buildText(); S.pos=-1; setPos(0,{silent:true});
+buildText(); S.pos=-1; S.view=-1; S.anchorTime=0; setPos(0,{silent:true});
 setStatus('Microfoon wordt gecontroleerd…','');
 Rec.detect().then(()=>{
   const ok=!!Rec.kind; $('micBtn').disabled=!ok; $('startMic').disabled=!ok;
