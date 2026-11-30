@@ -3,7 +3,7 @@
 Hetzelfde prototype als [Lees & Luister](../lees-en-luister/), maar met de **officiële spraakherkenning van de opdrachtgever** (Novo, via Zwijsen).
 De andere versies blijven ongewijzigd, zodat je ze kunt vergelijken.
 
-**Live:** https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-novo/ (werkt pas nadat de [token-server](../token-server/README.md) draait)
+**Live:** https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-novo/ (gebruikt de [token-server](../token-server/README.md) op `https://leestrainer-token.yusuf013.workers.dev`)
 
 ## Hoe het werkt
 

@@ -10,6 +10,8 @@ Elk prototype is één los HTML-bestand met alle HTML, CSS en JavaScript erin. J
 | **Leestrainer Wereldreis** | Woordenschat | [openen](https://yusuf013.github.io/leestrainer-prototypes/wereldreis/) | [README](wereldreis/README.md) |
 | **Lees & Luister** | Leesmotivatie | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister/) | [README](lees-en-luister/README.md) |
 | **Lees & Luister – offline** | Leesmotivatie, spraak op het apparaat (test) | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-offline/) | [README](lees-en-luister-offline/README.md) |
+| **Woordpoorten – in de animatie** | Leesmotivatie + woordenschat: bij een slotje eerst een woordopdracht | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-opdracht/) | [README](lees-en-luister-opdracht/README.md) |
+| **Woordpoorten – in een pop-up** | Dezelfde opdrachten, in een pop-up | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-opdracht/?weergave=popup) | [README](lees-en-luister-opdracht/README.md) |
 | **Lees & Luister – Novo** | Leesmotivatie, officiële spraakherkenning van de opdrachtgever | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-novo/) | [README](lees-en-luister-novo/README.md) |
 
 <!-- Tip: zet hier een screenshot of GIF per prototype, bijvoorbeeld in docs/img/. -->
@@ -23,6 +25,7 @@ leestrainer-prototypes/
 ├── lees-en-luister/             Prototype: leesmotivatie, spraakherkenning van de browser
 ├── lees-en-luister-offline/     Prototype: leesmotivatie, spraakherkenning op het apparaat
 │   └── model/                   Optioneel: zelf gehost spraakmodel
+├── lees-en-luister-opdracht/    Prototype: hardop lezen met woordopdrachten (animatie of pop-up)
 ├── lees-en-luister-novo/        Prototype: leesmotivatie, spraakherkenning van Novo (opdrachtgever)
 ├── token-server/                Cloudflare Worker die de Novo-API-sleutel geheim houdt
 ├── docs/
