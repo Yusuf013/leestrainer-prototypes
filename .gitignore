@@ -1,0 +1,19 @@
+# Systeembestanden
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node (als je later naar React overstapt)
+node_modules/
+dist/
+*.log
+
+# Lokale testopnames en notities horen hier niet in (privacy)
+opnames/
+*.wav
+*.webm
