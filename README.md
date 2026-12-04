@@ -12,6 +12,8 @@ Elk prototype is één los HTML-bestand met alle HTML, CSS en JavaScript erin. J
 | **Lees & Luister – offline** | Leesmotivatie, spraak op het apparaat (test) | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-offline/) | [README](lees-en-luister-offline/README.md) |
 | **Woordpoorten – in de animatie** | Leesmotivatie + woordenschat: bij een slotje eerst een woordopdracht | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-opdracht/) | [README](lees-en-luister-opdracht/README.md) |
 | **Woordpoorten – in een pop-up** | Dezelfde opdrachten, in een pop-up | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-opdracht/?weergave=popup) | [README](lees-en-luister-opdracht/README.md) |
+| **Begripspoorten – Jumbo (E5)** | Echte Estafette E5-tekst + 4 begripspoorten in de animatie | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-begrip-jumbo/) | [README](lees-en-luister-begrip-jumbo/README.md) |
+| **Jumbo – Zinsfocus** | Variant van Jumbo met een leesliniaal op zinsniveau (zonder woord-cursor) | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-begrip-jumbo-highlight/) | [README](lees-en-luister-begrip-jumbo-highlight/README.md) |
 | **Lees & Luister – Novo** | Leesmotivatie, officiële spraakherkenning van de opdrachtgever | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-novo/) | [README](lees-en-luister-novo/README.md) |
 
 <!-- Tip: zet hier een screenshot of GIF per prototype, bijvoorbeeld in docs/img/. -->
@@ -26,10 +28,15 @@ leestrainer-prototypes/
 ├── lees-en-luister-offline/     Prototype: leesmotivatie, spraakherkenning op het apparaat
 │   └── model/                   Optioneel: zelf gehost spraakmodel
 ├── lees-en-luister-opdracht/    Prototype: hardop lezen met woordopdrachten (animatie of pop-up)
+├── lees-en-luister-begrip-jumbo/ Prototype: echte E5-tekst (Jumbo) met 4 begripspoorten en levenslijn
+├── lees-en-luister-begrip-jumbo-highlight/ Variant van Jumbo met zinsfocus (leesliniaal)
 ├── lees-en-luister-novo/        Prototype: leesmotivatie, spraakherkenning van Novo (opdrachtgever)
 ├── token-server/                Cloudflare Worker die de Novo-API-sleutel geheim houdt
 ├── docs/
-│   └── plan-samenvoegen.md      Plan om de prototypes tot één geheel te maken
+│   ├── plan-samenvoegen.md      Plan om de prototypes tot één geheel te maken
+│   ├── testplan-jumbo-bieb.md   Testplan voor guerrilla-onderzoek met Jumbo in de bibliotheek
+│   ├── observatieblad-jumbo-bieb.md Veld-spiekbriefje en observatieblad bij het testplan
+│   └── observatiebladen-jumbo-bieb.docx Printbare versie van het observatieblad
 └── CONTRIBUTING.md              Afspraken voor wie aan de code werkt
 ```
 
