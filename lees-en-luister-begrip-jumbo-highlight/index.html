@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lees &amp; Luister – Jumbo (Zinsfocus)</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#961982; --purple-2:#7c1269; --zblue:#0069B4; --zblue-2:#00528d; --sky:#D9F1FB; --mint:#A6DEC1; --lime:#93D00F; --orange:#EB5A0A;
+  --ink:#2f2f36; --ink-soft:#6a6a72; --line:#E3E3E3; --sand:#F6F6F6; --rs:26px;
+  --shadow:0 10px 30px rgba(30,30,40,.08),0 2px 6px rgba(30,30,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f3f7fa;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #f0a945;outline-offset:2px}
+h1,h2{color:var(--zblue);margin:0;line-height:1.1;font-weight:900}
+.hidden{display:none!important}
+
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:var(--purple);color:#fff}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:42px;height:42px;border-radius:13px;background:#fff;display:grid;place-items:center;font-size:22px}
+.brand-title{font-weight:900;font-size:20px;line-height:1}
+.brand-sub{font-size:12.5px;font-weight:700;opacity:.85}
+.top-actions{display:flex;gap:8px}
+.pill{border:0;background:#fff;color:var(--purple);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
+.pill:hover{background:#fbf3fa}
+
+.stage{height:calc(100vh - 68px);display:flex;flex-direction:column;max-width:1120px;margin:0 auto;padding:14px 18px 14px}
+.scene-wrap{position:relative;flex:none;height:clamp(200px,38vh,410px);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#f9d79f}
+.scene-wrap svg{width:100%;height:100%;display:block}
+.scene-wrap svg *{transition:opacity 1.1s ease, transform 1.4s cubic-bezier(.4,0,.2,1), fill 1.3s}
+#layAfrica,#layParis,#layLondon,#laySea,#layCircus,#layTrack,#layStatue,#jumbo,#riders,#circusBlanket,#shipGroup,#skyGrad{transform-box:view-box}
+
+/* 5+1 historische decors */
+#layAfrica,#layParis,#layLondon,#laySea,#layCircus,#layTrack,#layStatue{opacity:0;pointer-events:none}
+#shipGroup,#riders,#circusBlanket,#statueGroup{opacity:0}
+#skyAfrica,#skyLondon,#skySea,#skyCircus,#skyTrack,#skyStatue{opacity:0}
+
+.m-africa #skyAfrica,.m-africa #layAfrica{opacity:1}
+.m-paris #skyLondon,.m-paris #layParis{opacity:1}
+.m-london #skyLondon,.m-london #layLondon{opacity:1}
+.m-sea #skySea,.m-sea #laySea,.m-sea #shipGroup{opacity:1}
+.m-circus #skyCircus,.m-circus #layCircus{opacity:1}
+.m-track #skyTrack,.m-track #layTrack{opacity:1}
+.m-statue #skyStatue,.m-statue #layStatue,.m-statue #statueGroup{opacity:1}
+
+/* Jumbo positie en schaal per levensfase */
+#jumbo{transform:translate(470px,305px) scale(.48)}
+.m-paris #jumbo{transform:translate(470px,296px) scale(.62)}
+.m-london #jumbo{transform:translate(470px,292px) scale(.74)}
+.m-london.is-big #jumbo{transform:translate(470px,268px) scale(1.06)}
+.m-london.has-riders #riders{opacity:1}
+.m-sea #jumbo{opacity:0}
+.m-circus #jumbo{transform:translate(495px,270px) scale(1.02)}
+.m-circus.has-blanket #circusBlanket{opacity:1}
+.m-track #jumbo{opacity:0}
+.m-statue #jumbo{opacity:0}
+
+/* Interactieve poort-toestanden in de SVG */
+#londonSkyline{opacity:.32}
+#panoVista{opacity:0;pointer-events:none;transition:opacity .75s ease}
+.cam-pano #panoVista{opacity:1}
+.cam-pano #panoWorld{animation:panoSweep 11s ease-in-out infinite alternate}
+@keyframes panoSweep{0%{transform:translateX(0)}100%{transform:translateX(-160px)}}
+.cam-pano .hs-pin{opacity:0;pointer-events:none;transition:opacity .35s}
+#shedDark{opacity:0;pointer-events:none;transition:opacity .35s}
+.cam-dark #shedDark{opacity:.58}
+
+#jumboJet{opacity:0;pointer-events:none}
+.jet-go #jumboJet{opacity:1;animation:jetFly 3.4s linear forwards}
+@keyframes jetFly{0%{transform:translate(-220px,95px) scale(.85)}50%{transform:translate(420px,58px) scale(1)}100%{transform:translate(1140px,38px) scale(.9)}}
+
+#dockStage{opacity:0;pointer-events:none}
+.gate-dock #dockStage{opacity:1}
+.gate-dock #shipGroup{animation:none;transform:translate(115px,0)}
+
+#circusEasel{opacity:0;pointer-events:none}
+.gate-easel #circusEasel{opacity:1}
+.gate-easel #jumbo{transform:translate(365px,274px) scale(.94)}
+
+.gate-plaque #statueGroup{transform:translate(500px,195px);transition:transform .55s cubic-bezier(.4,0,.2,1)}
+
+#jumboBody.shake{animation:shake .45s 3}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.m-sea #shipGroup{animation:bobship 4.2s ease-in-out infinite}
+@keyframes bobship{0%,100%{transform:translate(0,0) rotate(-.8deg)}50%{transform:translate(0,6px) rotate(.8deg)}}
+.m-circus .spot{animation:spot 4s ease-in-out infinite alternate}
+@keyframes spot{from{opacity:.22}to{opacity:.44}}
+
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx span{position:absolute;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.v-star{display:block;width:24px;height:24px;background:#ffd54a;clip-path:polygon(50% 0%,62% 35%,98% 35%,69% 57%,80% 91%,50% 70%,20% 91%,31% 57%,2% 35%,38% 35%)}
+.v-conf{display:block;width:14px;height:10px;border-radius:3px}
+.bubble{position:absolute;background:#fff;color:var(--purple);font-weight:900;border-radius:16px;padding:6px 14px;font-size:clamp(17px,2.4vw,27px);box-shadow:0 6px 16px rgba(0,0,0,.2);animation:bub 2s forwards;letter-spacing:.4px}
+@keyframes bub{0%{transform:scale(.3) rotate(-8deg);opacity:0}15%{transform:scale(1.08) rotate(-3deg);opacity:1}25%{transform:scale(1) rotate(-3deg)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px) rotate(-3deg)}}
+.a-pop{animation:popfx 1.6s ease-out forwards}
+@keyframes popfx{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.2);opacity:1}100%{transform:scale(1) translateY(-30px);opacity:0}}
+.a-confetti{animation:conf 2.6s ease-in forwards}
+@keyframes conf{0%{transform:translateY(-40px) rotate(0);opacity:1}100%{transform:translateY(110%) rotate(540deg);opacity:0}}
+
+.text-card{position:relative;flex:1;min-height:0;margin-top:-14px;background:#fff;border-radius:26px;box-shadow:var(--shadow);overflow:auto;padding:34px clamp(20px,5vw,64px) 30px;scroll-behavior:smooth}
+.story-title{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;color:var(--purple);margin-bottom:10px}
+.text{font-size:var(--rs);line-height:1.85;max-width:34em}
+.para{margin:0 0 .85em}
+.para:last-child{margin-bottom:0}
+.w{position:relative;color:#3f434d;border-radius:8px;padding:1px 3px;margin:0 -1px;transition:color .3s ease,background .35s ease,box-shadow .35s ease;cursor:pointer}
+.w.read{color:#767b87}
+.w.in-sent{color:var(--ink);background:rgba(217,241,251,.78);box-shadow:5px 0 0 rgba(217,241,251,.78),-5px 0 0 rgba(217,241,251,.78)}
+.w.in-sent.read{color:var(--ink)}
+.w.cur{color:inherit;background:transparent;box-shadow:none}
+.w.in-sent.cur{color:var(--ink);background:rgba(217,241,251,.78);box-shadow:5px 0 0 rgba(217,241,251,.78),-5px 0 0 rgba(217,241,251,.78)}
+.w.stuck{background:#fff0b3;color:var(--ink);box-shadow:inset 0 -4px 0 #f0a945;animation:stuck 1s ease-in-out infinite}
+@keyframes stuck{50%{background:#fff0b3}}
+.w.clue{background:#fff3bf;box-shadow:inset 0 -3px 0 #f0a945;color:var(--ink)}
+.w .ico{display:none;position:absolute;top:-.95em;left:50%;transform:translateX(-50%);font-size:.62em}
+.w.fired .ico{display:block;animation:popico .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popico{from{transform:translateX(-50%) scale(0)}}
+.w.cue{text-decoration:underline dotted transparent;text-underline-offset:6px;text-decoration-thickness:2px}
+body.preview-cues .w.cue{text-decoration-color:rgba(150,25,130,.55)}
+body.preview-cues .w.cue .ico{display:block;opacity:.45;filter:saturate(.6)}
+body.preview-cues .w.cue.fired .ico{opacity:1;filter:none}
+
+/* instellingen */
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.tg{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13.5px;color:var(--ink-soft);white-space:nowrap}
+.tg:hover{border-color:var(--zblue)}
+.tg.on{background:var(--sky);border-color:var(--zblue);color:var(--zblue-2)}
+.choose{background:var(--sand);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.choose b{display:block;margin-bottom:8px;font-size:15px}
+.vol input:disabled{opacity:.35}
+
+/* woordmenu */
+.wordmenu{position:absolute;z-index:6;display:flex;gap:6px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 28px rgba(30,30,40,.22);animation:pop .18s ease-out}
+.wordmenu button{border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:15px;background:var(--sand);white-space:nowrap}
+.wordmenu button:first-child{background:var(--purple);color:#fff}
+.wordmenu button:hover{filter:brightness(.95)}
+
+/* animaties uit */
+body.no-anim .scene-wrap{display:none}
+body.no-anim .text-card{margin-top:0}
+body.no-anim .fx{display:none}
+body.no-anim .scene-wrap svg *{transition:none!important}
+body.no-anim #jumboBody,body.no-anim #shipGroup,body.no-anim .spot{animation:none!important}
+body.no-anim .w.stuck{animation:none;background:#fff0b3}
+body.no-anim .w.fired .ico{animation:none}
+
+.controls{flex:none;margin-top:12px;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:10px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mic{width:62px;height:62px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:26px;display:grid;place-items:center;flex:none;position:relative;box-shadow:0 6px 16px rgba(150,25,130,.35)}
+.mic:hover{background:var(--purple-2)}
+.mic[disabled]{background:#c9c9cf;box-shadow:none;cursor:not-allowed}
+.mic.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--purple);animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.3);opacity:0}}
+.status{flex:1;min-width:200px}
+.status b{display:block;font-size:16px}
+.status small{display:block;color:var(--ink-soft);font-size:13.5px;font-weight:700;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46ch}
+.prog{height:8px;border-radius:99px;background:var(--sand);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:800;padding:9px 16px;font-size:15px}
+.btn:hover{background:#fbf3fa}
+.btn.primary{background:var(--purple);color:#fff}
+.btn.primary:hover{background:var(--purple-2)}
+.btn.small{padding:6px 12px;font-size:13.5px;border-width:2px}
+.vol{display:flex;align-items:center;gap:6px;font-size:18px}
+.vol input{width:90px;accent-color:var(--purple)}
+select{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;color:var(--ink)}
+
+.modal{position:fixed;inset:68px 0 0 0;background:rgba(40,10,40,.45);display:grid;place-items:center;padding:18px;z-index:20;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.card{background:#fff;border-radius:28px;max-width:650px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden;animation:pop .3s cubic-bezier(.2,1.4,.4,1);max-height:100%;overflow:auto}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.card-top{background:var(--sky);padding:22px 28px 18px;display:flex;gap:16px;align-items:center}
+.card-top .big{font-size:64px;line-height:1}
+.eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px;color:var(--purple)}
+.card h1{font-size:32px;margin-top:4px}
+.card-body{padding:22px 28px 26px}
+.card-body p{font-size:16.5px;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.step{background:var(--sand);border-radius:16px;padding:12px;text-align:center;font-weight:800;font-size:14px}
+.step span{display:block;font-size:28px;margin-bottom:4px}
+.tip{display:flex;gap:10px;align-items:flex-start;background:#eef8dc;color:#2f6a0d;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14.5px;margin-bottom:14px}
+.warn{background:#fdeee4;color:#a3420a}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .btn{padding:12px 20px;font-size:16.5px}
+.linkish{background:none;border:0;color:var(--ink-soft);font-weight:800;text-decoration:underline;padding:8px 4px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--sand);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--zblue);font-weight:900}
+.stat span{font-size:13px;font-weight:800;color:var(--ink-soft)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.badge{display:flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;background:var(--sky);font-weight:800;font-size:14px}
+.badge.miss{background:var(--sand);opacity:.5}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2f2f36;color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;z-index:40;max-width:92vw;box-shadow:var(--shadow)}
+
+@media (max-width:760px){
+  :root{--rs:21px}
+  .brand-sub{display:none}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .vol input{width:70px}
+  .scene-wrap{height:clamp(170px,28vh,280px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ================= BEGRIPSPOORTEN (rustige 2-zone HUD in de animatie) ================= */
+.lock{display:inline-block;font-size:.76em;margin:0 3px;vertical-align:.1em;transition:transform .4s}
+.lock.open{transform:scale(1.15) rotate(-8deg)}
+.scene-wrap.gate-anim{transition:top .6s cubic-bezier(.4,0,.2,1),left .6s cubic-bezier(.4,0,.2,1),width .6s cubic-bezier(.4,0,.2,1),height .6s cubic-bezier(.4,0,.2,1),border-radius .6s}
+.scene-wrap.gate-big{position:fixed!important;z-index:30;margin:0}
+.gate{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(10px,2vw,20px);opacity:0;transition:opacity .35s;font-family:inherit;pointer-events:none;overflow:hidden}
+.gate.show{opacity:1}
+.gate::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,28,.22) 0%,rgba(16,12,28,0) 24%);pointer-events:none;z-index:-1}
+
+/* Zone 1: Slanke zwevende bovenbalk */
+.gate-bar{pointer-events:auto;position:relative;z-index:5;max-width:min(860px,100%);width:100%;margin:0 auto;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 10px 7px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 26px rgba(0,0,0,.18);animation:pop .32s cubic-bezier(.2,1.4,.4,1)}
+.g-read{width:36px;height:36px;border-radius:50%;border:0;background:var(--sky);color:var(--zblue-2);font-size:17px;display:grid;place-items:center;flex:none}
+.g-read:hover{background:#c5e9f9}
+.g-prompt{flex:1;min-width:0;font-size:clamp(14.5px,1.75vw,18.5px);font-weight:800;line-height:1.25;color:var(--ink)}
+.g-prompt b{color:var(--purple)}
+.g-size{flex:none;white-space:nowrap}
+.g-size.hint-btn{border-color:#ffd54a;background:#fffdf0;box-shadow:0 0 0 4px rgba(255,213,74,.75);animation:hintpulse 1.1s ease-in-out infinite}
+
+/* Gekrompen toestand bij 'Tekst' */
+.gate.mini{justify-content:flex-end;padding:10px 14px 20px}
+.gate.mini::before{background:linear-gradient(180deg,rgba(16,12,28,0),rgba(16,12,28,.36))}
+.gate.mini .gate-arena,.gate.mini .gate-fb-pill{display:none!important}
+.gate.mini .gate-bar{max-width:100%;padding:6px 8px 6px 10px}
+.gate.mini .g-prompt{font-size:clamp(13.5px,1.5vw,16px)}
+
+/* Open middenvlak voor interactie in de scène */
+.gate-arena{position:relative;flex:1;min-height:120px;pointer-events:none}
+.gate-arena.popup-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:10px}
+
+/* Zone 2: Feedback-pil onderin (alleen zichtbaar na actie) */
+.gate-fb-pill{pointer-events:none;position:relative;z-index:5;opacity:0;transform:translateY(16px);transition:opacity .26s,transform .26s;max-width:min(780px,96%);width:100%;margin:0 auto;background:rgba(255,255,255,.96);border-radius:20px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.gate-fb-pill.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.gate-fb-pill.good{background:#effbd9;color:#2d5a05}
+.gate-fb-pill .fb-txt{font-weight:700;font-size:clamp(14px,1.55vw,16.5px);line-height:1.35}
+.gate-fb-pill .g-next{flex:none;white-space:nowrap}
+
+/* Poort 1: Hotspots direct in Londen Zoo */
+.hs-pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;z-index:2}
+.hs-dot{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);border:3px solid var(--purple);display:grid;place-items:center;font-size:21px;box-shadow:0 6px 18px rgba(0,0,0,.28);position:relative;transition:transform .2s,background .2s,border-color .2s}
+.hs-dot::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:2.5px solid rgba(255,255,255,.85);animation:ring 1.8s ease-out infinite}
+.hs-pin:hover .hs-dot{transform:scale(1.1)}
+.hs-lbl{background:rgba(255,255,255,.94);color:var(--ink);font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2);white-space:nowrap}
+.hs-pin.wrong{opacity:.38;filter:grayscale(1);pointer-events:none}
+.hs-pin.wrong .hs-dot::after{animation:none;opacity:0}
+.hs-pin.right .hs-dot{background:#e4f7c5;border-color:#5ba308;transform:scale(1.14)}
+.hs-pin.right .hs-dot::after{animation:none;opacity:0}
+.hs-pin.hint .hs-dot{box-shadow:0 0 0 5px #ffd54a,0 0 22px #ffd54a}
+.hs-pin.shake{animation:gshake .45s}
+
+/* Poort 2: Zwevende naamkaartjes onder figuren op de kade */
+.dock-tag{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.95);border:2.5px solid var(--purple);border-radius:999px;padding:6px 13px;font-weight:800;font-size:clamp(12.5px,1.35vw,15px);color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.24);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:transform .2s,opacity .25s,border-color .2s,background .2s;z-index:2}
+.dock-tag:hover{transform:translate(-50%,-55%) scale(1.05);background:#fff}
+.dock-tag.wrong{opacity:.38;filter:grayscale(1);pointer-events:none}
+.dock-tag.right{background:#e4f7c5;border-color:#5ba308;color:#2d5a05;transform:translate(-50%,-55%) scale(1.08)}
+.dock-tag.hint{box-shadow:0 0 0 5px #ffd54a,0 0 20px #ffd54a}
+.dock-tag.shake{animation:gshake .45s}
+
+/* Poort 3: Tekenbord-keuzes in het circus */
+.chip-row{pointer-events:auto;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(820px,96vw);z-index:3}
+.choice-chip{background:rgba(255,255,255,.96);border:2.5px solid var(--purple);border-radius:999px;padding:9px 18px;font-weight:800;font-size:clamp(13.5px,1.4vw,16px);color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:7px;transition:transform .2s,opacity .25s,background .2s}
+.choice-chip:hover{transform:translateY(-3px);background:#fff}
+.choice-chip.wrong{opacity:.38;filter:grayscale(1);pointer-events:none}
+.choice-chip.right{background:#e4f7c5;border-color:#5ba308;color:#2d5a05;transform:scale(1.06)}
+.choice-chip.hint{box-shadow:0 0 0 5px #ffd54a,0 0 20px #ffd54a}
+.choice-chip.shake{animation:gshake .45s}
+
+/* Poort 4: Bronzen plakkaat op de sokkel + locatie-fiches zonder emoji's */
+.plaque-bar{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:min(520px,90vw);display:flex;gap:6px;align-items:stretch;background:linear-gradient(180deg,#8c6c4a,#6b4f33);border:3px solid #d8c38a;border-radius:16px;padding:6px;box-shadow:0 10px 26px rgba(0,0,0,.32);z-index:2}
+.pq-seg{border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12px;line-height:1.2}
+.pq-seg b{font-size:14px;display:block}
+.pq-seg.sm-l{flex:4 1 76px;background:rgba(255,244,218,.9);color:#5c3a1a}
+.pq-seg.sm-r{flex:3 1 70px;background:rgba(255,244,218,.9);color:#5c3a1a}
+.pq-seg.pq-drop{flex:17 1 190px;border:2.5px dashed #ffe6a3;background:rgba(255,249,232,.2);color:#fff6d6;transition:background .2s,transform .2s}
+.pq-seg.pq-drop.over{background:rgba(255,249,232,.42);border-style:solid;transform:scale(1.03)}
+.pq-seg.pq-drop.filled{border-style:solid;border-color:#93D00F;background:#effbd9;color:#2d5a05}
+.chip-bar{pointer-events:auto;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(740px,96vw);z-index:3}
+.drag-chip{position:relative;background:rgba(255,255,255,.96);border:2.5px solid var(--purple);border-radius:999px;padding:8px 18px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(13.5px,1.4vw,16px);color:var(--ink);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.24);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .25s,opacity .25s}
+.drag-chip:hover{border-color:var(--zblue)}
+.drag-chip.dragging{transition:none;z-index:9;filter:drop-shadow(0 14px 14px rgba(0,0,0,.4))}
+.drag-chip.wrong{opacity:.38;filter:grayscale(1);pointer-events:none}
+.drag-chip.right{background:#e4f7c5;border-color:#5ba308;color:#2d5a05}
+.drag-chip.hint{box-shadow:0 0 0 5px #ffd54a,0 0 20px #ffd54a}
+.drag-chip.shake{animation:gshake .45s}
+
+/* Popup / alleen-tekst fallback zonder SVG-coördinaten */
+.gate-arena.popup-fallback .hs-pin,
+.gate-arena.popup-fallback .dock-tag,
+.gate-arena.popup-fallback .plaque-bar,
+.gate-arena.popup-fallback .chip-row,
+.gate-arena.popup-fallback .chip-bar{position:static;transform:none}
+.fb-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+
+.hs-pin:focus-visible,.dock-tag:focus-visible,.choice-chip:focus-visible,.drag-chip:focus-visible{outline:4px solid #f0a945;outline-offset:4px}
+@keyframes gshake{25%{transform:translate(-50%,-50%) translateX(-9px)}75%{transform:translate(-50%,-50%) translateX(9px)}}
+.choice-chip.shake,.drag-chip.shake{animation:cshake .45s!important}
+@keyframes cshake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes hintpulse{50%{transform:scale(1.05);opacity:.78}}
+
+.gate .boom{position:absolute;pointer-events:none;font-size:32px;z-index:8}
+body.gate-on .toast{bottom:96px}
+
+/* optionele popup-fallback (als animatie uitstaat of ?weergave=popup) */
+#gateModal .card{max-width:840px}
+.gate-stage{position:relative;min-height:min(58vh,420px);background:linear-gradient(180deg,#bfe3f2 0%,#d9f1fb 55%,#a6dec1 100%);display:flex}
+
+@media (max-width:680px){
+  .gate-bar{border-radius:20px;padding:7px 10px}
+  .plaque-bar{flex-direction:column;width:min(300px,88vw)}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">🎧</div>
+    <div>
+      <div class="brand-title">Lees &amp; Luister</div>
+      <div class="brand-sub">Estafette E5 · tekstbegrip &amp; zinsfocus</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="pill" id="restartTop">↺ Opnieuw</button>
+    <button class="pill" id="infoTop">❓ Uitleg</button>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="scene-wrap m-africa" id="scene">
+    <svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gAfrica" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset=".65" stop-color="#f7d794"/><stop offset="1" stop-color="#fce9b8"/></linearGradient>
+        <linearGradient id="gLondon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87ceeb"/><stop offset="1" stop-color="#e3f5fc"/></linearGradient>
+        <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6084a3"/><stop offset="1" stop-color="#b8d0e0"/></linearGradient>
+        <linearGradient id="gCircus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1d4c"/><stop offset="1" stop-color="#63336e"/></linearGradient>
+        <linearGradient id="gTrack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232c4c"/><stop offset="1" stop-color="#5d6389"/></linearGradient>
+        <linearGradient id="gStatue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#89cff0"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
+      </defs>
+
+      <!-- Luchten per decor -->
+      <rect id="skyAfrica" width="1000" height="420" fill="url(#gAfrica)"/>
+      <rect id="skyLondon" width="1000" height="420" fill="url(#gLondon)"/>
+      <rect id="skySea" width="1000" height="420" fill="url(#gSea)"/>
+      <rect id="skyCircus" width="1000" height="420" fill="url(#gCircus)"/>
+      <rect id="skyTrack" width="1000" height="420" fill="url(#gTrack)"/>
+      <rect id="skyStatue" width="1000" height="420" fill="url(#gStatue)"/>
+
+      <!-- 1. Oost-Afrika 1860 -->
+      <g id="layAfrica">
+        <circle cx="790" cy="110" r="56" fill="#ffdf85" opacity=".9"/>
+        <path d="M0 285 Q180 240 360 275 T720 265 T1000 280 V420 H0Z" fill="#d9a14a"/>
+        <path d="M0 320 Q240 295 500 318 T1000 310 V420 H0Z" fill="#b78034"/>
+        <!-- Acaciabomen -->
+        <g fill="#5b4125"><rect x="135" y="195" width="14" height="125"/><rect x="830" y="215" width="12" height="105"/></g>
+        <g fill="#4f7736"><ellipse cx="142" cy="192" rx="92" ry="22"/><ellipse cx="836" cy="212" rx="74" ry="18"/></g>
+      </g>
+
+      <!-- 2a. Parijs tussendecor -->
+      <g id="layParis">
+        <circle cx="830" cy="82" r="42" fill="#fff7d1"/>
+        <g fill="#6d7c90" opacity=".65">
+          <path d="M210 290 L225 140 L235 140 L250 290 H238 L230 220 L222 290Z"/>
+          <rect x="226" y="110" width="8" height="32"/>
+          <rect x="218" y="205" width="24" height="7"/>
+        </g>
+        <path d="M0 280 Q250 250 520 278 T1000 268 V420 H0Z" fill="#63ab62"/>
+        <path d="M0 322 H1000 V420 H0Z" fill="#4f9451"/>
+        <g fill="#5b3b25"><rect x="75" y="160" width="16" height="145"/><rect x="890" y="170" width="16" height="140"/></g>
+        <g fill="#3f8745"><circle cx="83" cy="150" r="48"/><circle cx="898" cy="160" r="44"/></g>
+      </g>
+
+      <!-- 2b. Dierentuin van Londen -->
+      <g id="layLondon">
+        <circle cx="830" cy="82" r="42" fill="#fff7d1"/>
+        <!-- Verre skyline van Londen (licht op bij panoramisch uitzicht vanaf Jumbo's rug) -->
+        <g id="londonSkyline" fill="#6f87a1">
+          <path d="M290 250 V165 H322 V250 M332 250 V185 H376 V250 M475 250 Q505 170 535 250 M600 250 V172 H634 V250 M645 250 V158 H675 V250"/>
+          <path d="M510 175 L510 155" stroke="#6f87a1" stroke-width="4"/>
+          <path d="M385 240 Q430 205 475 240" fill="none" stroke="#6f87a1" stroke-width="5"/>
+          <ellipse cx="420" cy="82" rx="54" ry="16" fill="#fff" opacity=".82"/>
+          <ellipse cx="640" cy="68" rx="68" ry="18" fill="#fff" opacity=".82"/>
+        </g>
+        <!-- Big Ben & Londen-silhouet -->
+        <g fill="#8395a7" opacity=".62">
+          <rect x="135" y="150" width="38" height="140"/>
+          <polygon points="135,150 154,95 173,150"/>
+          <circle cx="154" cy="175" r="11" fill="#fff8d6"/>
+          <rect x="180" y="215" width="95" height="75"/>
+          <rect x="760" y="210" width="140" height="80" rx="6"/>
+        </g>
+        <path d="M0 282 Q250 255 500 280 T1000 272 V420 H0Z" fill="#5da85e"/>
+        <path d="M0 322 H1000 V420 H0Z" fill="#4c934d"/>
+        <!-- Dierentuinhekje -->
+        <g stroke="#3d4450" stroke-width="4" opacity=".65">
+          <line x1="0" y1="305" x2="1000" y2="305"/>
+          <line x1="80" y1="276" x2="80" y2="322"/><line x1="140" y1="276" x2="140" y2="322"/><line x1="200" y1="276" x2="200" y2="322"/>
+          <line x1="800" y1="276" x2="800" y2="322"/><line x1="860" y1="276" x2="860" y2="322"/><line x1="920" y1="276" x2="920" y2="322"/>
+        </g>
+        <!-- Donker dierentuin-hokje rechts (hotspot 3 voor Poort 1) -->
+        <g id="zooShed" transform="translate(806,232)">
+          <polygon points="-8,18 40,-12 88,18" fill="#6b4b32"/>
+          <rect x="0" y="18" width="80" height="62" rx="3" fill="#8b6445"/>
+          <rect x="24" y="34" width="32" height="46" rx="2" fill="#23252c"/>
+        </g>
+        <g fill="#5b3b25"><rect x="70" y="140" width="18" height="165"/><rect x="895" y="150" width="18" height="160"/></g>
+        <g fill="#3a7f41"><circle cx="79" cy="130" r="52"/><circle cx="904" cy="140" r="48"/></g>
+        <!-- Ankers voor Poort 1 -->
+        <circle id="zooFenceAnchor" cx="205" cy="316" r="6" fill="transparent"/>
+        <circle id="zooShedAnchor" cx="846" cy="278" r="6" fill="transparent"/>
+      </g>
+
+      <!-- 3. Overtocht per boot naar Amerika -->
+      <g id="laySea">
+        <path d="M0 285 Q120 265 250 285 T500 285 T750 285 T1000 285 V420 H0Z" fill="#2c6f96"/>
+        <path d="M0 335 Q120 315 250 335 T500 335 T750 335 T1000 335 V420 H0Z" fill="#205b7d"/>
+        <path d="M90 365 q35 -10 70 0 M420 385 q35 -10 70 0 M760 360 q35 -10 70 0" stroke="#9fd3ea" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="shipGroup">
+        <!-- Stoomboot -->
+        <rect x="440" y="140" width="28" height="72" fill="#3a3d45"/>
+        <rect x="440" y="140" width="28" height="14" fill="#c84b31"/>
+        <circle cx="458" cy="118" r="14" fill="#e5edf2" opacity=".75"/>
+        <circle cx="478" cy="96" r="18" fill="#e5edf2" opacity=".55"/>
+        <!-- Achterdek reling -->
+        <g stroke="#e7e3d8" stroke-width="3">
+          <line x1="650" y1="230" x2="710" y2="230"/>
+          <line x1="665" y1="230" x2="665" y2="246"/><line x1="695" y1="230" x2="695" y2="246"/>
+        </g>
+        <rect x="330" y="195" width="320" height="58" rx="8" fill="#f7f4ec"/>
+        <rect x="360" y="210" width="24" height="22" rx="4" fill="#7bb6d4"/><rect x="398" y="210" width="24" height="22" rx="4" fill="#7bb6d4"/>
+        <!-- Houten transportkist met Jumbo die erbovenuit kijkt -->
+        <g transform="translate(515,172)">
+          <circle cx="45" cy="12" r="21" fill="#8e909c"/>
+          <ellipse cx="32" cy="14" rx="12" ry="16" fill="#a2a4b0"/>
+          <path d="M62 12 Q78 26 70 42" stroke="#8e909c" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <circle cx="53" cy="6" r="3" fill="#222"/>
+          <rect x="0" y="22" width="90" height="52" rx="4" fill="#b9834c" stroke="#7d5228" stroke-width="3"/>
+          <line x1="0" y1="40" x2="90" y2="40" stroke="#7d5228" stroke-width="3"/>
+          <line x1="0" y1="56" x2="90" y2="56" stroke="#7d5228" stroke-width="3"/>
+        </g>
+        <!-- Verzorger stevig op het achterdek van de boot (binnen #shipGroup) -->
+        <g id="charKeeper" transform="translate(678,202)">
+          <ellipse cx="0" cy="-18" rx="14" ry="6" fill="#2f5275"/>
+          <rect x="-10" y="-23" width="20" height="8" rx="3" fill="#3a6691"/>
+          <circle cx="0" cy="-6" r="11" fill="#fbd2b0"/>
+          <rect x="-11" y="6" width="22" height="38" rx="6" fill="#4c8c5e"/>
+        </g>
+        <path d="M270 250 L730 250 L680 315 L315 315Z" fill="#414854"/>
+        <rect x="285" y="246" width="430" height="12" fill="#c84b31"/>
+      </g>
+      <!-- Kade & personen voor Poort 2 (verkoop) -->
+      <g id="dockStage">
+        <rect x="0" y="278" width="375" height="142" fill="#7a5638"/>
+        <rect x="0" y="270" width="380" height="14" rx="4" fill="#a2744c"/>
+        <rect x="352" y="262" width="84" height="10" rx="3" transform="rotate(-11 352 262)" fill="#b98a5b"/>
+        <!-- 1. Koningin & boze mensen met bordje -->
+        <g id="charCrowd" transform="translate(122,226)">
+          <rect x="-46" y="-44" width="44" height="24" rx="4" fill="#fff8e6" stroke="#c84b31" stroke-width="2.5"/>
+          <text x="-24" y="-28" font-size="11" font-weight="900" text-anchor="middle" fill="#c84b31">BLIJF!</text>
+          <line x1="-24" y1="-20" x2="-24" y2="16" stroke="#6b4423" stroke-width="3"/>
+          <circle cx="8" cy="-14" r="12" fill="#fbd2b0"/>
+          <polygon points="-2,-25 4,-36 8,-27 12,-36 18,-25" fill="#f7cf46"/>
+          <path d="M-8 40 L2 0 L14 0 L24 40Z" fill="#961982"/>
+          <circle cx="-26" cy="-8" r="10" fill="#f5c6a5"/><rect x="-35" y="2" width="18" height="36" rx="5" fill="#4d648d"/>
+        </g>
+        <!-- 2. Amerikaanse circusdirecteur met hoge hoed en contract/geldzak -->
+        <g id="charDirector" transform="translate(306,220)">
+          <rect x="-12" y="-36" width="24" height="18" rx="2" fill="#23252c"/>
+          <rect x="-18" y="-19" width="36" height="4" rx="2" fill="#23252c"/>
+          <circle cx="0" cy="-7" r="12" fill="#fbd2b0"/>
+          <path d="M-14 44 L-10 6 L10 6 L14 44Z" fill="#c84b31"/>
+          <rect x="-5" y="8" width="10" height="34" fill="#f7cf46"/>
+          <rect x="14" y="14" width="18" height="22" rx="3" fill="#fff7dc" stroke="#d8b24c" stroke-width="2"/>
+          <circle cx="-18" cy="28" r="9" fill="#f2c14e"/>
+        </g>
+        <circle id="anchorCrowd" cx="122" cy="316" r="6" fill="transparent"/>
+        <circle id="anchorDirector" cx="306" cy="316" r="6" fill="transparent"/>
+        <circle id="anchorKeeper" cx="793" cy="290" r="6" fill="transparent"/>
+      </g>
+
+      <!-- 4. Amerikaans circus -->
+      <g id="layCircus">
+        <g fill="#ffe985" opacity=".7">
+          <circle cx="140" cy="65" r="3"/><circle cx="310" cy="45" r="2.5"/><circle cx="710" cy="55" r="3"/><circle cx="880" cy="85" r="2.5"/>
+        </g>
+        <!-- Circustent -->
+        <polygon points="500,60 170,220 830,220" fill="#d63a2f"/>
+        <polygon points="500,60 280,220 390,220" fill="#fff7ea"/>
+        <polygon points="500,60 500,220 610,220" fill="#fff7ea"/>
+        <polygon points="500,60 720,220 830,220" fill="#fff7ea"/>
+        <rect x="190" y="220" width="620" height="125" fill="#9c251d"/>
+        <rect x="260" y="220" width="80" height="125" fill="#f7eedc"/>
+        <rect x="460" y="220" width="80" height="125" fill="#f7eedc"/>
+        <rect x="660" y="220" width="80" height="125" fill="#f7eedc"/>
+        <rect x="496" y="25" width="8" height="38" fill="#f7cf46"/>
+        <polygon points="504,26 544,36 504,46" fill="#f7cf46"/>
+        <!-- Piste & schijnwerpers -->
+        <ellipse cx="500" cy="365" rx="340" ry="52" fill="#e6b87d" stroke="#c83d2e" stroke-width="10"/>
+        <polygon class="spot" points="220,75 420,380 580,380" fill="#fff6bd" opacity=".3"/>
+        <polygon class="spot" points="780,75 430,380 590,380" fill="#fff6bd" opacity=".3"/>
+        <!-- Tekenbord / schildersezel voor Poort 3 (tekeningen i.p.v. foto's) -->
+        <g id="circusEasel" transform="translate(655,172)">
+          <line x1="25" y1="108" x2="2" y2="178" stroke="#7d5228" stroke-width="8" stroke-linecap="round"/>
+          <line x1="95" y1="108" x2="118" y2="178" stroke="#7d5228" stroke-width="8" stroke-linecap="round"/>
+          <line x1="60" y1="22" x2="60" y2="174" stroke="#623e1d" stroke-width="7" stroke-linecap="round"/>
+          <rect x="6" y="14" width="108" height="92" rx="6" fill="#fff7e2" stroke="#8b5a2b" stroke-width="6"/>
+          <!-- Sepia-tekening van Jumbo -->
+          <g fill="#7c6854">
+            <ellipse cx="56" cy="56" rx="28" ry="18"/>
+            <circle cx="84" cy="48" r="13"/>
+            <path d="M95 50 Q104 64 98 76" stroke="#7c6854" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="34" y="66" width="8" height="20" rx="2"/><rect x="46" y="66" width="8" height="20" rx="2"/>
+            <rect x="66" y="66" width="8" height="20" rx="2"/><rect x="78" y="66" width="8" height="20" rx="2"/>
+          </g>
+          <rect x="0" y="102" width="120" height="10" rx="4" fill="#9c6a38"/>
+        </g>
+      </g>
+
+      <!-- 5a. Spoorbaan bij schemering (kalm en respectvol, zonder botsing) -->
+      <g id="layTrack">
+        <g fill="#fff8d6" opacity=".65">
+          <circle cx="160" cy="70" r="2.5"/><circle cx="340" cy="52" r="2"/><circle cx="640" cy="64" r="3"/><circle cx="840" cy="90" r="2"/>
+        </g>
+        <path d="M0 285 Q280 260 540 282 T1000 272 V420 H0Z" fill="#323b56"/>
+        <path d="M0 330 H1000 V420 H0Z" fill="#2a3044"/>
+        <!-- Spoorbielzen in de verte -->
+        <g stroke="#6a7188" stroke-width="5" opacity=".75">
+          <line x1="0" y1="358" x2="1000" y2="358"/>
+          <line x1="0" y1="376" x2="1000" y2="376"/>
+        </g>
+        <g fill="#4c5368" opacity=".8">
+          <rect x="80" y="352" width="14" height="30"/><rect x="180" y="352" width="14" height="30"/><rect x="280" y="352" width="14" height="30"/>
+          <rect x="380" y="352" width="14" height="30"/><rect x="480" y="352" width="14" height="30"/><rect x="580" y="352" width="14" height="30"/>
+          <rect x="680" y="352" width="14" height="30"/><rect x="780" y="352" width="14" height="30"/><rect x="880" y="352" width="14" height="30"/>
+        </g>
+      </g>
+
+      <!-- 5b. Levensgroot standbeeld op een zonnig plein -->
+      <g id="layStatue">
+        <circle cx="820" cy="85" r="46" fill="#ffe999"/>
+        <path d="M0 290 Q240 265 500 286 T1000 278 V420 H0Z" fill="#63aa5c"/>
+        <path d="M0 326 H1000 V420 H0Z" fill="#e5dccb"/>
+        <g fill="#5b3b25"><rect x="115" y="165" width="18" height="150"/><rect x="865" y="165" width="18" height="150"/></g>
+        <g fill="#428e48"><circle cx="124" cy="152" r="52"/><circle cx="874" cy="152" r="52"/></g>
+      </g>
+      <g id="statueGroup" transform="translate(500,245)">
+        <!-- Stenen sokkel -->
+        <rect x="-135" y="72" width="270" height="46" rx="6" fill="#9ea4ae"/>
+        <rect x="-150" y="110" width="300" height="18" rx="4" fill="#7d8490"/>
+        <rect x="-56" y="84" width="112" height="18" rx="4" fill="#d8c38a"/>
+        <rect id="plaqueAnchor" x="-140" y="74" width="280" height="52" fill="transparent"/>
+        <!-- Bronzen standbeeld op ware grootte -->
+        <g fill="#7d5c3e" stroke="#5d422a" stroke-width="2">
+          <ellipse cx="-10" cy="0" rx="70" ry="44"/>
+          <circle cx="54" cy="-18" r="33"/>
+          <path d="M82 -10 Q106 24 92 54" stroke="#7d5c3e" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <rect x="-56" y="22" width="20" height="50" rx="7"/><rect x="-26" y="24" width="20" height="48" rx="7"/>
+          <rect x="14" y="22" width="20" height="50" rx="7"/><rect x="38" y="20" width="19" height="52" rx="7"/>
+          <ellipse cx="40" cy="-12" rx="22" ry="29" fill="#946e4b"/>
+          <path d="M72 -2 Q90 6 98 -4" stroke="#e9dec4" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- Jumbo zelf (groeit mee door de levensfasen) -->
+      <g id="jumbo">
+        <g id="jumboBody">
+          <circle id="zooBackAnchor" cx="0" cy="-84" r="6" fill="transparent"/>
+          <!-- Zadel / bezoekers op zijn rug (alleen zichtbaar na 'ritje' in Londen) -->
+          <g id="riders" transform="translate(-8,-42)">
+            <rect x="-34" y="-12" width="68" height="18" rx="6" fill="#b84b36"/>
+            <rect x="-30" y="-20" width="60" height="10" rx="4" fill="#e5b34b"/>
+            <!-- Twee blije bezoekers -->
+            <circle cx="-12" cy="-32" r="10" fill="#fbd2b0"/><circle cx="14" cy="-30" r="9" fill="#fbd2b0"/>
+            <path d="M-22 -22 Q-12 -14 -2 -22" fill="#2c6eb5"/>
+            <path d="M4 -21 Q14 -14 24 -21" fill="#d84f8e"/>
+            <circle cx="-14" cy="-34" r="1.6" fill="#222"/><circle cx="12" cy="-32" r="1.6" fill="#222"/>
+          </g>
+          <!-- Olifantenlichaam -->
+          <g fill="#848894">
+            <ellipse cx="0" cy="0" rx="66" ry="42"/>
+            <circle cx="58" cy="-17" r="31"/>
+            <path d="M84 -10 Q106 24 92 54" stroke="#848894" stroke-width="13" fill="none" stroke-linecap="round"/>
+            <rect x="-52" y="18" width="19" height="45" rx="7"/><rect x="-24" y="20" width="19" height="43" rx="7"/>
+            <rect x="14" y="18" width="19" height="45" rx="7"/><rect x="38" y="16" width="18" height="45" rx="7"/>
+            <path d="M-66 -6 q-14 12 -8 30" stroke="#848894" stroke-width="4" fill="none"/>
+          </g>
+          <!-- Circusdeken in Amerika -->
+          <g id="circusBlanket">
+            <path d="M-38 -36 Q0 -44 36 -34 L30 8 L-32 8Z" fill="#d63a2f" stroke="#f7cf46" stroke-width="4"/>
+            <polygon points="0,-24 4,-14 14,-14 6,-8 9,2 0,-4 -9,2 -6,-8 -14,-14 -4,-14" fill="#f7cf46"/>
+          </g>
+          <ellipse cx="44" cy="-10" rx="21" ry="27" fill="#9ea2ae"/>
+          <path d="M74 -3 Q92 4 98 -6" stroke="#f6edd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="71" cy="-23" r="4" fill="#222"/><circle cx="72.5" cy="-24.5" r="1.4" fill="#fff"/>
+          <ellipse cx="63" cy="-2" rx="5" ry="3" fill="#e9a0b0" opacity=".65"/>
+        </g>
+      </g>
+      <!-- SVG Jumbojet (vliegt over bij 'jumbojet') -->
+      <g id="jumboJet">
+        <path d="M-120 18 L0 18" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-24 20 L8 -10 L26 -10 L12 20Z" fill="#0069B4"/>
+        <path d="M40 24 L20 44 L44 44 L76 24Z" fill="#cbd6e2"/>
+        <path d="M2 16 Q60 12 96 14 Q112 6 126 10 Q144 16 144 22 Q144 28 118 28 L10 26 Q-4 25 2 16Z" fill="#ffffff"/>
+        <path d="M4 21 L136 22" stroke="#0069B4" stroke-width="3.5"/>
+        <rect x="122" y="13" width="12" height="5" rx="2" fill="#2f3a4a"/>
+        <g fill="#5b7896"><circle cx="96" cy="14" r="1.6"/><circle cx="102" cy="14" r="1.6"/><circle cx="108" cy="14" r="1.6"/><circle cx="44" cy="18" r="1.5"/><circle cx="52" cy="18" r="1.5"/><circle cx="60" cy="18" r="1.5"/><circle cx="68" cy="18" r="1.5"/><circle cx="76" cy="18" r="1.5"/></g>
+        <ellipse cx="62" cy="31" rx="8" ry="4" fill="#9fb0c2"/>
+      </g>
+
+      <!-- Eigen panoramische POV-scène voor Poort 1 (uitzicht vanaf Jumbo's rug) -->
+      <g id="panoVista">
+        <defs>
+          <linearGradient id="gPanoSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60b6e8"/><stop offset=".6" stop-color="#c9ecfa"/><stop offset="1" stop-color="#ffe7b5"/></linearGradient>
+        </defs>
+        <rect width="1000" height="420" fill="url(#gPanoSky)"/>
+        <g id="panoWorld">
+          <circle cx="910" cy="84" r="46" fill="#fff4bd"/>
+          <ellipse cx="220" cy="76" rx="68" ry="18" fill="#fff" opacity=".85"/>
+          <ellipse cx="580" cy="64" rx="76" ry="20" fill="#fff" opacity=".82"/>
+          <ellipse cx="1040" cy="92" rx="64" ry="17" fill="#fff" opacity=".8"/>
+          <!-- Verre horizon & skyline van Londen -->
+          <path d="M0 245 Q220 218 460 236 T920 226 T1200 240 V420 H0Z" fill="#9bc2d4"/>
+          <g fill="#6d86a1">
+            <rect x="160" y="156" width="24" height="84"/><polygon points="160,156 172,118 184,156"/>
+            <circle cx="172" cy="174" r="6" fill="#fff6c9"/>
+            <path d="M350 238 Q388 176 426 238Z"/>
+            <rect x="385" y="164" width="6" height="16"/>
+            <rect x="590" y="160" width="22" height="78"/><rect x="650" y="148" width="22" height="90"/>
+            <path d="M612 204 Q631 182 650 204" fill="none" stroke="#6d86a1" stroke-width="4"/>
+            <rect x="860" y="170" width="38" height="68"/>
+            <path d="M970 238 Q1010 182 1050 238Z"/>
+          </g>
+          <!-- Rivier de Theems ver beneden -->
+          <path d="M0 258 Q300 244 600 264 T1200 252 V284 Q900 296 600 282 T0 288Z" fill="#5da6ca"/>
+          <!-- Uitgestrekte boomtoppen van de dierentuin -->
+          <path d="M0 295 Q160 268 340 288 T700 278 T1200 292 V420 H0Z" fill="#549d56"/>
+          <g fill="#3f8746">
+            <circle cx="110" cy="316" r="46"/><circle cx="230" cy="326" r="52"/><circle cx="380" cy="312" r="44"/>
+            <circle cx="540" cy="324" r="54"/><circle cx="710" cy="314" r="48"/><circle cx="880" cy="322" r="50"/><circle cx="1060" cy="316" r="46"/>
+          </g>
+        </g>
+        <!-- Voorgrond: Jumbo's kop en grote oren onderaan in beeld (jij zit hoog op zijn rug!) -->
+        <g id="panoFore">
+          <rect x="370" y="378" width="260" height="44" rx="18" fill="#b84b36"/>
+          <rect x="390" y="368" width="220" height="18" rx="9" fill="#e5b34b"/>
+          <ellipse cx="426" cy="402" rx="64" ry="34" transform="rotate(-14 426 402)" fill="#969aa6"/>
+          <ellipse cx="574" cy="402" rx="64" ry="34" transform="rotate(14 574 402)" fill="#969aa6"/>
+          <ellipse cx="500" cy="410" rx="72" ry="44" fill="#848894"/>
+        </g>
+      </g>
+      <rect id="shedDark" width="1000" height="420" fill="#0d111a"/>
+    </svg>
+    <div class="fx" id="fx"></div>
+  </div>
+
+  <div class="text-card" id="textCard">
+    <div class="story-title">Estafette · E5 A · Dieren · Jumbo een superster</div>
+    <div class="text" id="text"></div>
+  </div>
+
+  <div class="controls">
+    <button class="mic" id="micBtn" aria-label="Microfoon aan of uit" disabled>🎤</button>
+    <div class="status"><b id="statusTitle">Microfoon wordt gecontroleerd…</b><small id="statusSub">&nbsp;</small><div class="prog"><i id="progBar"></i></div></div>
+    <div class="ctl">
+      <div class="toggles" role="group" aria-label="Instellingen">
+        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button>
+      </div>
+      <button class="btn small" id="prevSent" title="Ga terug naar het begin van de zin">⏮ Vorige zin</button>
+      <button class="btn small" id="demoBtn">▶️ Demo</button>
+      <select id="speedSel" aria-label="Leestempo van de demo"><option value="1.35">🐢 Rustig</option><option value="1" selected>🚶 Gemiddeld</option><option value=".72">🐇 Vlot</option></select>
+      <label class="vol" title="Volume van de geluiden">🔈<input type="range" id="vol" min="0" max="1" step=".05" value=".7"></label>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="startModal">
+  <div class="card">
+    <div class="card-top"><div class="big">🐘</div><div><div class="eyebrow">Estafette E5 · Lees &amp; Luister</div><h1>Jumbo een superster</h1></div></div>
+    <div class="card-body">
+      <p>Lees het waargebeurde verhaal over de beroemde olifant Jumbo hardop voor. De computer luistert mee en brengt zijn reis van Afrika naar Londen, Amerika en zijn standbeeld tot leven.</p>
+      <div class="steps"><div class="step"><span>🎤</span>Lees hardop voor</div><div class="step"><span>🧭</span>Beantwoord 4 vragen in het beeld</div><div class="step"><span>📖</span>Kijk bij twijfel terug in de tekst</div></div>
+      <div class="choose"><b>Kies zelf hoe je wilt lezen</b><div class="toggles">
+        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button></div></div>
+      <div class="tip">🎧 <span>Tip: gebruik een koptelefoon zodat de microfoon alleen jouw stem hoort. Wil je ergens opnieuw beginnen? Tik op een woord en kies <b>Lees vanaf hier</b>.</span></div>
+      <div class="tip">🧭 <span>Bij elk <b>kompasje</b> groeit het plaatje groot over het scherm en speel je de vraag direct in de scène. Even teruglezen? Klik rechtsboven op <b>📖 Tekst</b>!</span></div>
+      <div class="tip warn hidden" id="micWarn"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="startMic" disabled>🎤 Ik ga zelf lezen</button>
+        <button class="btn" id="startDemo">▶️ Bekijk de demo</button>
+      </div>
+      <button class="linkish" id="startManual">Zonder microfoon: zelf doorklikken met de spatiebalk</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="gateModal" role="dialog" aria-label="Begripsvraag"><div class="card"><div class="gate-stage" id="gateStage"></div></div></div>
+
+<div class="modal hidden" id="endModal">
+  <div class="card">
+    <div class="card-top"><div class="big">🏆</div><div><div class="eyebrow">Verhaal uit!</div><h1>Knap gelezen!</h1></div></div>
+    <div class="card-body">
+      <div class="stats" id="stats"></div>
+      <p style="margin-bottom:6px"><b>Momenten die jij tot leven hebt gelezen:</b></p>
+      <div class="badges" id="badges"></div>
+      <div class="btn-row"><button class="btn primary" id="again">↺ Nog een keer lezen</button><button class="btn" id="close">Bekijk het verhaal</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   VERHAAL – Echte tekst uit Zwijsen Estafette E5 A (Dieren)
+   {woord|cue} koppelt een geluid/animatie aan een woord.
+   \n start een nieuwe alinea. [[poort:id]] plaatst een begripspoort.
+   ================================================================ */
+const STORY=[
+ 'Jumbo is een wereldberoemde {olifant|intro}.',
+ 'Hij is de grootste olifant die ooit in gevangenschap heeft geleefd.',
+ 'Hier lees je in het kort zijn legendarische levensverhaal.',
+ '\n{Eind|savanna} 1860 werd tijdens een ontdekkingsreis een olifantje gevangengenomen.',
+ 'Dat gebeurde in Oost-Afrika, in een land dat toen Frans-Soedan heette.',
+ '{Het|paris} Afrikaanse dier werd eerst naar een dierentuin in Parijs gebracht.',
+ '{Toen|london} het vier jaar was, verhuisde het olifantje naar de dierentuin van Londen.',
+ 'Daar kreeg het de naam ‘Jumbo’.',
+ '\nJumbo {groeide|grow} uit tot een enorm grote olifant.',
+ 'Daarom betekent tegenwoordig ‘jumbo’ hetzelfde als groot.',
+ 'Een {jumbojet|plane} is dus een heel groot vliegtuig.',
+ '\nBezoekers van de dierentuin in Londen konden in die tijd een panoramisch {ritje|ride} maken op de olifant.',
+ 'Hoog boven op zijn rug hadden ze een prachtig uitzicht.',
+ 'Zo werd Jumbo een echte {ster|star}.',
+ 'Kun je je voorstellen dat je zomaar in een dierentuin op een olifant mag rijden?',
+ '\n[[poort:panoramisch]] Zeventien jaar lang was Jumbo er te bewonderen en hij was heel geliefd.',
+ 'De mensen konden zich onmogelijk voorstellen dat hij ooit verkocht zou worden.',
+ 'Toch gebeurde dat.',
+ 'Een directeur van een circus uit Amerika wilde de olifant bij hem laten optreden.',
+ '\n{Veel|protest} mensen waren boos en de Engelse koningin probeerde de verkoop nog tegen te houden.',
+ 'Maar de protesten hadden geen enkele zin.',
+ '{Jumbo|ship} werd in een kist geladen en hij reisde samen met zijn verzorger per boot naar Amerika.',
+ '\n[[poort:verkoop]] {Fotograferen|circus} gebeurde in die tijd nog niet zo veel.',
+ 'Daarom zijn er fotografische tekeningen van Jumbo gemaakt.',
+ 'Daarop zie je volwassen mensen (en zelfs paarden en wagens) onder de gigantische olifant doorlopen.',
+ 'Deze tekeningen waren bedoeld om reclame te maken voor het circus.',
+ 'Jumbo was een {superster|superstar}: hij heeft er drie jaar opgetreden.',
+ '\n[[poort:tekeningen]] Jumbo is op een tragische manier overleden.',
+ '{Op|track} een dag lag het terrein waar het circus stond vlak naast een spoorbaan.',
+ 'Jumbo moest de spoorbaan oversteken om van de tent naar zijn kooi te gaan.',
+ 'Er gebeurde een vreselijk ongeluk: Jumbo werd overreden door een {locomotief|train}.',
+ 'De beroemde olifant is 24 jaar geworden.',
+ '{In|statue} het stadje waar hij stierf, staat nu een standbeeld van Jumbo.',
+ 'Dit beeld is precies zo groot als Jumbo was. [[poort:tijdlijn]]'
+];
+
+const CUES={
+  intro:{ico:'🐘',name:'Jumbo'}, savanna:{ico:'🌍',name:'Oost-Afrika'}, paris:{ico:'🗼',name:'Parijs'},
+  london:{ico:'🎡',name:'Londen'}, grow:{ico:'📏',name:'Enorm groot'}, plane:{ico:'✈️',name:'Jumbojet'},
+  ride:{ico:'🎠',name:'Ritje op zijn rug'}, star:{ico:'⭐',name:'Echte ster'}, protest:{ico:'📣',name:'Protesten'},
+  ship:{ico:'🚢',name:'Per boot'}, circus:{ico:'🎪',name:'Circus'}, superstar:{ico:'🌟',name:'Superster'},
+  track:{ico:'🛤️',name:'Spoorbaan'}, train:{ico:'🚂',name:'Locomotief'}, statue:{ico:'🏛️',name:'Standbeeld'}
+};
+
+/* ---------- tokens & alinea's ---------- */
+const NUM={'1':'een','2':'twee','3':'drie','4':'vier','5':'vijf','17':'zeventien','24':'24','vierentwintig':'24','1860':'1860','achttienhonderdzestig':'1860','achttienzestig':'1860'};
+const norm=s=>{ s=String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''); return NUM[s]||s; };
+const TOK=[]; // {text,norm,cues,el,si}
+const GATES=[]; // {id,tok,lockEl}
+
+function buildText(){
+  const box=document.getElementById('text'); box.innerHTML=''; TOK.length=0; GATES.length=0; let pend=null;
+  let para=document.createElement('p'); para.className='para'; box.appendChild(para);
+  const attachLock=(id,targetPara)=>{
+    const lk=document.createElement('span'); lk.className='lock'; lk.textContent='🧭'; lk.title='Begripsvraag';
+    targetPara.appendChild(lk); GATES.push({id,tok:TOK.length,lockEl:lk});
+  };
+  STORY.forEach((raw,si)=>{
+    let sent=raw;
+    if(sent.startsWith('\n')){ sent=sent.slice(1); if(para.childNodes.length){ para=document.createElement('p'); para.className='para'; box.appendChild(para); } }
+    const parts=sent.replace(/\{([^}|]+)\|([^}]+)\}/g,(m,w,c)=>`\u0001${w}\u0002${c}\u0003`).split(/\s+/).filter(Boolean);
+    parts.forEach(p=>{
+      const gm=p.match(/^\[\[poort:(\w+)\]\]$/); if(gm){ pend=gm[1]; return; }
+      let cues=[], text=p;
+      const m=p.match(/^(.*)\u0001(.*)\u0002(.*)\u0003(.*)$/);
+      if(m){ text=m[1]+m[2]+m[4]; cues=m[3].split(','); }
+      const n=norm(text); if(!n){ para.append(text+' '); return; }
+      if(pend){ attachLock(pend,para); para.append(' '); pend=null; }
+      const sp=document.createElement('span'); sp.className='w'+(cues.length?' cue':''); sp.textContent=text;
+      if(cues.length){ const ic=document.createElement('span'); ic.className='ico'; ic.textContent=cues.map(c=>CUES[c].ico).join(''); sp.appendChild(ic); }
+      const i=TOK.length; sp.dataset.i=i; sp.onclick=()=>onWordClick(i);
+      TOK.push({text,norm:n,cues,el:sp,si}); para.appendChild(sp); para.append(' ');
+    });
+  });
+  if(pend){ attachLock(pend,para); pend=null; }
+}
+
+/* ================================================================
+   GELUIDEN – volledig gegenereerd met Web Audio API
+   ================================================================ */
+const Snd={
+  ctx:null, master:null, noise:null, loops:{}, vol:.7,
+  init(){
+    if(this.ctx){ if(this.ctx.state==='suspended') this.ctx.resume(); return; }
+    const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+    this.ctx=new C(); this.master=this.ctx.createGain(); this.master.gain.value=SET.sound?this.vol:0; this.master.connect(this.ctx.destination);
+    const len=this.ctx.sampleRate*2, b=this.ctx.createBuffer(1,len,this.ctx.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1; this.noise=b;
+  },
+  setVol(v){ this.vol=v; this.applyVol(); },
+  applyVol(){ if(this.master) this.master.gain.setTargetAtTime(SET.sound?this.vol:0,this.ctx.currentTime,.08); },
+  t(){ return this.ctx.currentTime; },
+  ns(){ const s=this.ctx.createBufferSource(); s.buffer=this.noise; s.loop=true; s.loopStart=Math.random(); return s; },
+  out(node,pan=0){ if(this.ctx.createStereoPanner){ const p=this.ctx.createStereoPanner(); p.pan.value=pan; node.connect(p); p.connect(this.master); } else node.connect(this.master); },
+  env(g,t,a,h,r,peak){ g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.setValueAtTime(peak,t+a+h); g.gain.exponentialRampToValueAtTime(.0001,t+a+h+r); },
+  filt(type,f,q=1){ const b=this.ctx.createBiquadFilter(); b.type=type; b.frequency.value=f; b.Q.value=q; return b; },
+  every(fn,min,max){ let alive=true; const tick=()=>{ if(!alive) return; fn(); setTimeout(tick,min+Math.random()*(max-min)); }; setTimeout(tick,min*Math.random()); return ()=>{alive=false}; },
+  loop(name,on,level){
+    if(!this.ctx) return; const L=this.loops[name];
+    if(on){ if(L){ L.g.gain.setTargetAtTime(level??L.level,this.t(),.8); return; } const g=this.ctx.createGain(); g.gain.value=.0001; g.connect(this.master);
+      const made=this['mk_'+name](g); const lv=level??made.level; g.gain.setTargetAtTime(lv,this.t(),.9); this.loops[name]={g,level:lv,stop:made.stop}; }
+    else if(L){ L.g.gain.setTargetAtTime(.0001,this.t(),.7); const st=L.stop; delete this.loops[name]; setTimeout(()=>{ try{st&&st();}catch(e){} try{L.g.disconnect();}catch(e){} },3500); }
+  },
+  mk_savanna(g){ const s=this.ns(), lp=this.filt('lowpass',480,.7), lfo=this.ctx.createOscillator(), lg=this.ctx.createGain();
+    lfo.frequency.value=.16; lg.gain.value=180; lfo.connect(lg); lg.connect(lp.frequency); s.connect(lp); lp.connect(g); s.start(); lfo.start();
+    const stopBirds=this.every(()=>this.chirps(2,.07,Math.random()*1.4-.7),2200,5200);
+    return {level:.22,stop:()=>{s.stop();lfo.stop();stopBirds();}}; },
+  mk_zoo(g){ const s=this.ns(), lp=this.filt('lowpass',750,.6); s.connect(lp); lp.connect(g); s.start();
+    const stopBirds=this.every(()=>this.chirps(3,.06,Math.random()*1.6-.8),2400,5500);
+    return {level:.16,stop:()=>{s.stop();stopBirds();}}; },
+  mk_sea(g){ const s=this.ns(), lp=this.filt('lowpass',620,.8), lfo=this.ctx.createOscillator(), lg=this.ctx.createGain();
+    lfo.frequency.value=.18; lg.gain.value=320; lfo.connect(lg); lg.connect(lp.frequency); s.connect(lp); lp.connect(g); s.start(); lfo.start();
+    return {level:.34,stop:()=>{s.stop();lfo.stop();}}; },
+  mk_circus(g){ const stop=this.every(()=>{ const t=this.t(); [261.6,329.6,392].forEach((f,i)=>{ const o=this.ctx.createOscillator(), gg=this.ctx.createGain(); o.type='triangle'; o.frequency.value=f;
+      this.env(gg,t+i*.28,.02,.12,.14,.06); o.connect(gg); gg.connect(g); o.start(t+i*.28); o.stop(t+i*.28+.32); }); },1200,1500);
+    return {level:.6,stop}; },
+  /* losse geluiden */
+  chirps(n=4,vol=.12,pan=0){ if(!this.ctx) return; const t0=this.t();
+    for(let i=0;i<n;i++){ const t=t0+i*(.11+Math.random()*.2), o=this.ctx.createOscillator(), g=this.ctx.createGain(), f=2100+Math.random()*2200;
+      o.type='sine'; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*(Math.random()<.5?1.5:.7),t+.07);
+      this.env(g,t,.008,.03,.06,vol); o.connect(g); this.out(g,pan); o.start(t); o.stop(t+.18); } },
+  trumpet(){ if(!this.ctx) return; const t=this.t(), ws=this.ctx.createWaveShaper(), curve=new Float32Array(256); for(let i=0;i<256;i++){ const x=i/128-1; curve[i]=Math.tanh(x*3); } ws.curve=curve;
+    const bp=this.filt('bandpass',1050,1.1), g=this.ctx.createGain(), vib=this.ctx.createOscillator(), vg=this.ctx.createGain(); vib.frequency.value=6.5; vg.gain.value=12; vib.connect(vg);
+    [1,1.007].forEach(det=>{ const o=this.ctx.createOscillator(); o.type='sawtooth'; const f=x=>x*det;
+      o.frequency.setValueAtTime(f(360),t); o.frequency.exponentialRampToValueAtTime(f(610),t+.18); o.frequency.exponentialRampToValueAtTime(f(560),t+.65); o.frequency.exponentialRampToValueAtTime(f(430),t+1.15);
+      vg.connect(o.frequency); o.connect(ws); o.start(t); o.stop(t+1.35); });
+    ws.connect(bp); bp.connect(g); this.env(g,t,.06,.85,.32,.26); this.out(g,-.05); vib.start(t); vib.stop(t+1.35); },
+  paris(){ if(!this.ctx) return; const t=this.t(); [392,493.88,587.33].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='triangle'; o.frequency.value=f;
+    this.env(g,t+i*.14,.02,.18,.35,.16); o.connect(g); this.out(g); o.start(t+i*.14); o.stop(t+i*.14+.6); }); },
+  london(){ if(!this.ctx) return; const t=this.t(); [659.25,587.33,523.25,392].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='sine'; o.frequency.value=f;
+    this.env(g,t+i*.34,.01,.18,.65,.22); o.connect(g); this.out(g); o.start(t+i*.34); o.stop(t+i*.34+.9); }); },
+  grow(){ if(!this.ctx) return; const t=this.t(); [110,164.8,220,329.6].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='triangle';
+    o.frequency.setValueAtTime(f*.85,t+i*.15); o.frequency.exponentialRampToValueAtTime(f*1.2,t+i*.15+.5);
+    this.env(g,t+i*.15,.04,.22,.32,.18); o.connect(g); this.out(g); o.start(t+i*.15); o.stop(t+i*.15+.65); }); },
+  plane(){ if(!this.ctx) return; const t=this.t(), s=this.ns(), bp=this.filt('bandpass',450,1.2), g=this.ctx.createGain();
+    bp.frequency.setValueAtTime(280,t); bp.frequency.exponentialRampToValueAtTime(950,t+.8); bp.frequency.exponentialRampToValueAtTime(260,t+1.9);
+    s.connect(bp); bp.connect(g); this.env(g,t,.25,.9,.75,.34); this.out(g); s.start(t); s.stop(t+2.1); },
+  sparkle(){ if(!this.ctx) return; const t=this.t(); [523.25,659.25,783.99,1046.5].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='triangle'; o.frequency.value=f;
+    this.env(g,t+i*.1,.01,.05,.4,.17); o.connect(g); this.out(g); o.start(t+i*.1); o.stop(t+i*.1+.5); }); },
+  protest(){ if(!this.ctx) return; const t=this.t(); [196,233.1,293.7].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(), lp=this.filt('lowpass',750);
+    o.type='sawtooth'; o.frequency.setValueAtTime(f,t+i*.18); o.frequency.linearRampToValueAtTime(f*.92,t+i*.18+.35);
+    o.connect(lp); lp.connect(g); this.env(g,t+i*.18,.04,.15,.22,.13); this.out(g,(i-1)*.4); o.start(t+i*.18); o.stop(t+i*.18+.5); }); },
+  shipHorn(){ if(!this.ctx) return; const t=this.t(), lp=this.filt('lowpass',720), g=this.ctx.createGain();
+    [98,123.5,146.8].forEach(f=>{ const o=this.ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.connect(lp); o.start(t); o.stop(t+1.8); });
+    lp.connect(g); this.env(g,t,.12,1.1,.5,.2); this.out(g); },
+  circusFanfare(){ if(!this.ctx) return; const t=this.t(); [392,523.25,659.25,783.99].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='triangle'; o.frequency.value=f;
+    this.env(g,t+i*.11,.01,.14,.32,.2); o.connect(g); this.out(g); o.start(t+i*.11); o.stop(t+i*.11+.5); }); },
+  applause(){ if(!this.ctx) return; const t=this.t(), s=this.ns(), bp=this.filt('bandpass',1700,.7), g=this.ctx.createGain();
+    s.connect(bp); bp.connect(g); this.env(g,t,.15,1.1,.8,.28); this.out(g); s.start(t); s.stop(t+2.2); this.circusFanfare(); },
+  train(){ if(!this.ctx) return; const t=this.t(); [587.33,739.99].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='sine'; o.frequency.value=f;
+    this.env(g,t+i*.08,.06,.55,.55,.11); o.connect(g); this.out(g,-.2); o.start(t+i*.08); o.stop(t+1.3); }); },
+  statue(){ if(!this.ctx) return; const t=this.t(); [261.63,329.63,392.0,523.25].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='sine'; o.frequency.value=f;
+    this.env(g,t+i*.06,.04,.45,1.0,.14); o.connect(g); this.out(g); o.start(t+i*.06); o.stop(t+1.6); }); },
+  happy(){ this.sparkle(); },
+  duck(on){ if(!this.ctx) return; Object.values(this.loops).forEach(L=>L.g.gain.setTargetAtTime(on?L.level*.28:L.level,this.t(),.4)); },
+  stopAll(){ Object.keys(this.loops).forEach(k=>this.loop(k,false)); }
+};
+const playSnd=n=>{ Snd.init(); ({circusFanfare:()=>Snd.circusFanfare(),protest:()=>Snd.protest(),shipHorn:()=>Snd.shipHorn()})[n](); };
+
+/* ================================================================
+   SCÈNE – 5+1 historische fasen + effecten
+   ================================================================ */
+const scene=$('scene'), fx=$('fx');
+function $(id){ return document.getElementById(id); }
+function spawnVec(cls,style,ms=3400){ if(!SET.anim) return null; const s=document.createElement('span'); s.className=cls; Object.assign(s.style,style); fx.appendChild(s); setTimeout(()=>s.remove(),ms); return s; }
+function bubble(txt,x,y){ if(!SET.anim) return; const b=document.createElement('div'); b.className='bubble'; b.textContent=txt; b.style.left=x; b.style.top=y; fx.appendChild(b); setTimeout(()=>b.remove(),2100); }
+function shakeJumbo(){ if(!SET.anim) return; const o=$('jumboBody'); o.classList.remove('shake'); void o.getBoundingClientRect(); o.classList.add('shake'); }
+
+const WORLD0=()=>({mode:'africa',big:false,riders:false,blanket:false,loops:{savanna:.22}});
+const REDUCE={
+  savanna:w=>{ w.mode='africa'; w.loops={savanna:.3}; },
+  paris:w=>{ w.mode='paris'; w.loops={zoo:.14}; },
+  london:w=>{ w.mode='london'; w.loops={zoo:.18}; },
+  grow:w=>{ w.big=true; },
+  ride:w=>{ w.riders=true; },
+  ship:w=>{ w.mode='sea'; w.riders=false; w.loops={sea:.32}; },
+  circus:w=>{ w.mode='circus'; w.blanket=true; w.loops={circus:.55}; },
+  track:w=>{ w.mode='track'; w.blanket=false; w.loops={}; },
+  statue:w=>{ w.mode='statue'; w.loops={}; }
+};
+function worldAt(p){ const w=WORLD0(); for(let i=0;i<p&&i<TOK.length;i++) TOK[i].cues.forEach(c=>REDUCE[c]&&REDUCE[c](w)); return w; }
+function syncWorld(){
+  const w=S.world;
+  scene.classList.remove('m-africa','m-paris','m-london','m-sea','m-circus','m-track','m-statue');
+  scene.classList.add('m-'+w.mode);
+  scene.classList.toggle('is-big',!!w.big);
+  scene.classList.toggle('has-riders',!!w.riders);
+  scene.classList.toggle('has-blanket',!!w.blanket);
+  if(Snd.ctx) ['savanna','zoo','sea','circus'].forEach(n=> w.loops[n]?Snd.loop(n,true,w.loops[n]):Snd.loop(n,false));
+}
+
+const SCENE={
+  intro:()=>{ Snd.trumpet(); shakeJumbo(); bubble('Jumbo!','56%','24%'); },
+  savanna:()=>{ Snd.chirps(4,.14,.2); bubble('Oost-Afrika · 1860','14%','14%'); },
+  paris:()=>{ Snd.paris(); bubble('Parijs','30%','16%'); },
+  london:()=>{ Snd.london(); bubble('Londen','14%','14%'); },
+  grow:()=>{ Snd.grow(); bubble('ENORM GROOT!','56%','18%'); },
+  plane:()=>{ Snd.plane(); if(SET.anim){ scene.classList.remove('jet-go'); void scene.offsetWidth; scene.classList.add('jet-go'); setTimeout(()=>scene.classList.remove('jet-go'),3600); } },
+  ride:()=>{ Snd.sparkle(); bubble('Prachtig uitzicht!','56%','16%'); },
+  star:()=>{ Snd.sparkle(); for(let i=0;i<6;i++) spawnVec('v-star a-pop',{left:(38+i*5)+'%',top:(22+Math.random()*25)+'%',animationDelay:(i*.1)+'s'},2100); },
+  protest:()=>{ Snd.protest(); bubble('Nee! Blijf hier!','20%','18%'); },
+  ship:()=>{ Snd.shipHorn(); bubble('TOEEET! Naar Amerika','18%','14%'); },
+  circus:()=>{ Snd.circusFanfare(); bubble('Circus!','18%','16%'); },
+  superstar:()=>{ Snd.applause(); shakeJumbo(); bubble('SUPERSTER!','56%','18%');
+    const cols=['#961982','#0069B4','#f7cf46','#93D00F','#eb5a0a'];
+    for(let i=0;i<18;i++) spawnVec('v-conf a-confetti',{left:(Math.random()*94)+'%',top:'-8%',background:cols[i%cols.length],animationDelay:(Math.random()*.7)+'s'},3200); },
+  track:()=>{ bubble('Spoorbaan…','18%','18%'); },
+  train:()=>{ Snd.train(); },
+  statue:()=>{ Snd.statue(); bubble('Levensgroot standbeeld','56%','14%');
+    for(let i=0;i<6;i++) spawnVec('v-star a-pop',{left:(40+i*4)+'%',top:(28+Math.random()*24)+'%',transform:'scale(.75)',animationDelay:(i*.15)+'s'},2400); }
+};
+
+/* ---------- instellingen ---------- */
+const SET={sound:true,anim:true,preview:false,popup:false};
+try{ Object.assign(SET,JSON.parse(localStorage.getItem('ll-jumbo-zinsfocus-settings')||'{}')); }catch(e){}
+if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('ll-jumbo-zinsfocus-settings')) SET.anim=false;
+const VIEW_PARAM=new URLSearchParams(location.search).get('weergave');
+if(VIEW_PARAM) SET.popup=VIEW_PARAM==='popup';
+const usePopup=()=>SET.popup || !SET.anim;
+
+const SET_LABEL={ sound:['🔊 Geluid aan','🔇 Geluid uit'], anim:['🖼️ Plaatjes aan','📄 Alleen tekst'], preview:['👀 Icoontjes vooraf aan','🙈 Icoontjes vooraf uit'] };
+const SET_TIP={ sound:'Zet alle geluiden aan of uit', anim:'Laat het plaatje zien, of lees alleen de tekst', preview:'Laat vooraf zien bij welke woorden iets gebeurt' };
+function applySettings(){
+  document.body.classList.toggle('no-anim',!SET.anim); document.body.classList.toggle('preview-cues',SET.preview);
+  document.querySelectorAll('[data-setting]').forEach(b=>{ const k=b.dataset.setting; if(!SET_LABEL[k]) return; const on=!!SET[k]; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=SET_LABEL[k][on?0:1]; b.title=SET_TIP[k]; });
+  const v=$('vol'); if(v) v.disabled=!SET.sound;
+  Snd.applyVol(); if(!SET.anim) fx.innerHTML='';
+  try{ localStorage.setItem('ll-jumbo-zinsfocus-settings',JSON.stringify(SET)); }catch(e){}
+}
+function toggleSetting(k){
+  if(G.cur && k==='anim'){ toast('🧭 Beantwoord eerst deze vraag voordat je de weergave wisselt.'); return; }
+  SET[k]=!SET[k]; if(k==='sound') Snd.init(); applySettings();
+  toast({sound:SET.sound?'🔊 De geluiden staan aan.':'🔇 De geluiden staan uit. Je leest in stilte.',anim:SET.anim?'🖼️ De plaatjes staan aan.':'📄 Je ziet nu alleen de tekst, zonder plaatjes.',preview:SET.preview?'👀 Je ziet nu vooraf bij welke woorden iets gebeurt.':'🙈 De icoontjes verschijnen pas als je het woord leest.'}[k]);
+}
+
+/* ================================================================
+   MEELEZEN – spraakuitlijning + zinsfocus
+   ================================================================ */
+const S={ pos:0, phraseStart:0, mode:null, fired:new Set(), startTime:0, endTime:0, lastMove:0, demoTimer:null, stuckTimer:null, world:WORLD0(), skipWords:0, partialCount:0 };
+
+function lev(a,b){ if(a===b) return 0; const m=a.length,n=b.length; if(!m||!n) return m||n; let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; } return prev[n]; }
+function sim(r,e){
+  if(!r||!e) return false; if(r===e) return true;
+  if(e==='1860' && ['achttien','zestig','achttienzestig','achttienhonderdzestig','1860'].includes(r)) return true;
+  if(e==='24' && ['vierentwintig','24'].includes(r)) return true;
+  const mn=Math.min(r.length,e.length), mx=Math.max(r.length,e.length);
+  if(mn>=4 && (e.startsWith(r)||r.startsWith(e)) && mn>=.7*mx) return true;
+  const tol=e.length>=8?2 : e.length>=4?1 : 0; return tol>0 && lev(r,e)<=tol;
+}
+function align(start,words){
+  let p=start;
+  for(let i=0;i<words.length;i++){
+    const tryMatch=w=>{ for(let k=0;k<=4;k++){ const j=p+k; if(j>=TOK.length) break; const e=TOK[j].norm; if(e.length<=3 && k>1) continue; if(sim(w,e)) return j; } return -1; };
+    let j=tryMatch(words[i]);
+    if(j<0 && i+1<words.length){ j=tryMatch(words[i]+words[i+1]); if(j>=0) i++; }
+    if(j>=0) p=j+1;
+  }
+  return p;
+}
+const toWords=t=>String(t).split(/[\s\-–]+/).map(norm).filter(Boolean);
+
+function updateSentenceFocus(p){
+  const activeSent=p<TOK.length?TOK[p].si:-1;
+  TOK.forEach((t,i)=>{
+    t.el.classList.toggle('read',i<p);
+    t.el.classList.toggle('cur',i===p);
+    t.el.classList.toggle('in-sent',activeSent>=0 && t.si===activeSent);
+  });
+  if(p<TOK.length) scrollToWord(TOK[p].el);
+}
+
+function _setPos(p,{silent=false}={}){
+  p=Math.max(0,Math.min(TOK.length,p)); const old=S.pos; if(p===old) return;
+  if(!S.startTime && p>0) S.startTime=performance.now();
+  if(p>old){
+    for(let i=Math.max(0,old);i<p;i++){
+      TOK[i].el.classList.remove('stuck');
+      if(!silent) TOK[i].cues.forEach(c=>fire(c,i));
+    }
+  }
+  if(old>=0 && old<TOK.length) TOK[old].el.classList.remove('stuck');
+  S.pos=p; S.lastMove=performance.now();
+  updateSentenceFocus(p);
+  $('progBar').style.width=(p/TOK.length*100)+'%';
+  const endGatePending=GATES.some(g=>g.tok>=TOK.length && !G.done.has(g.id));
+  if(p>=TOK.length && !S.endTime && !G.cur && !endGatePending){ S.endTime=performance.now(); setTimeout(finish,2200); }
+}
+function setPos(p,o={}){
+  if(G.cur && !o.silent) return;
+  const q=Math.max(0,Math.min(TOK.length,p));
+  const g=!o.silent && gateAt(S.pos,q);
+  if(g){ _setPos(g.tok,o); openGate(g); return; }
+  _setPos(p,o);
+}
+
+function scrollToWord(el){ const card=$('textCard'); const top=el.offsetTop - card.clientHeight*.38; if(Math.abs(card.scrollTop-top)>card.clientHeight*.18) card.scrollTop=Math.max(0,top); }
+function fire(c,i){ if(S.fired.has(c+'@'+i)) return; S.fired.add(c+'@'+i); TOK[i].el.classList.add('fired');
+  if(REDUCE[c]){ REDUCE[c](S.world); syncWorld(); } try{ SCENE[c]&&SCENE[c](); }catch(e){ console.warn(e); } }
+
+function onWordClick(i){ openWordMenu(i); }
+function openWordMenu(i){
+  closeWordMenu(); const el=TOK[i].el, card=$('textCard'), m=document.createElement('div');
+  m.className='wordmenu'; m.id='wordMenu';
+  m.innerHTML=(G.cur?'':'<button data-a="here">▶ Lees vanaf hier</button>')+'<button data-a="say">🔊 Hoor dit woord</button>';
+  card.appendChild(m);
+  m.style.top=(el.offsetTop+el.offsetHeight+6)+'px';
+  m.style.left=Math.max(8,Math.min(el.offsetLeft-10,card.clientWidth-m.offsetWidth-8))+'px';
+  const here=m.querySelector('[data-a=here]'); if(here) here.onclick=()=>{ if(!S.mode) beginMode('manual'); jumpTo(i); };
+  m.querySelector('[data-a=say]').onclick=()=>{ speakWord(TOK[i].text); closeWordMenu(); };
+  m.querySelector('button').focus({preventScroll:true});
+}
+function closeWordMenu(){ const m=$('wordMenu'); if(m) m.remove(); }
+
+function jumpTo(p){
+  closeWordMenu(); Snd.init(); p=Math.max(0,Math.min(TOK.length-1,p));
+  if(S.endTime){ S.endTime=0; hideModal('endModal'); }
+  const keep=new Set();
+  TOK.forEach((t,i)=>{ t.el.classList.remove('stuck'); const f=i<p&&t.cues.length>0; t.el.classList.toggle('fired',f); if(f) t.cues.forEach(c=>keep.add(c+'@'+i)); });
+  S.fired=keep; S.world=worldAt(p); fx.innerHTML=''; scene.classList.remove('jet-go'); syncWorld();
+  S.pos=p; S.phraseStart=p; S.skipWords=S.partialCount; S.lastMove=performance.now(); if(!S.startTime) S.startTime=performance.now();
+  updateSentenceFocus(p); $('progBar').style.width=(p/TOK.length*100)+'%';
+  toast('⏪ Je leest verder vanaf “'+TOK[p].text.replace(/[‘’,.!?:()]/g,'')+'”');
+  if(S.mode==='demo' && S.demoTimer){ clearTimeout(S.demoTimer); S.demoTimer=setTimeout(demoStep,900); }
+}
+function sentenceStart(si){ return TOK.findIndex(t=>t.si===si); }
+function prevSentence(){ const p=Math.min(S.pos,TOK.length-1); let si=TOK[p].si, st=sentenceStart(si);
+  if(S.pos-st<=1 && si>0) st=sentenceStart(si-1); jumpTo(st); }
+function speakWord(w){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(w.replace(/[‘’!?,.:()]/g,'')); u.lang='nl-NL'; u.rate=.75;
+  const v=speechSynthesis.getVoices().find(v=>/^nl/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); }
+
+/* ---------- spraakherkenning: browser SpeechRecognition ---------- */
+const Rec={ kind:null, d:null, sr:null, want:false,
+  async detect(){
+    try{ if(window.claude && claude.use){ const d=await claude.use('dictation'); if(d){ this.kind='dictation'; this.d=d; this.wire(); return; } } }catch(e){}
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(SR){ this.kind='browser'; this.SR=SR; }
+  },
+  wire(){ const d=this.d;
+    d.onPartial(({text})=>{ if(text) hear(text,false); });
+    d.onFinal(({text})=>hear(text,true));
+    d.onState(({state,reason})=>{ if(state==='listening') listeningUI(true); if(state==='idle'){ listeningUI(false); if(reason&&!['stopped','viewer_stopped'].includes(reason)) explainReason(reason); } });
+  },
+  start(){
+    this.want=true;
+    if(this.kind==='dictation'){ setStatus('Microfoon starten…','Geef toestemming als daarom gevraagd wordt.');
+      const lang=this.langFailed?undefined:{language:'nl'};
+      this.d.start(lang).catch(err=>{ const c=err&&err.code; if(c==='unavailable' && !this.langFailed){ this.langFailed=true; setStatus('Nog één keer drukken','Probeer de microfoon opnieuw.'); } else explainReason(c||'upstream_error'); listeningUI(false); });
+      return; }
+    if(this.kind==='browser'){ const r=new this.SR(); this.sr=r; r.lang='nl-NL'; r.continuous=true; r.interimResults=true;
+      r.onresult=e=>{ let interim=''; for(let i=e.resultIndex;i<e.results.length;i++){ const res=e.results[i]; if(res.isFinal) hear(res[0].transcript,true); else interim+=res[0].transcript+' '; } if(interim.trim()) hear(interim,false); };
+      r.onstart=()=>listeningUI(true);
+      r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ this.want=false; explainReason('not_granted'); } };
+      r.onend=()=>{ if(this.want){ try{ r.start(); }catch(e){} } else listeningUI(false); };
+      try{ r.start(); }catch(e){ explainReason('upstream_error'); } }
+  },
+  stop(){ this.want=false; if(this.kind==='dictation') this.d.stop().catch(()=>{}); if(this.sr){ try{ this.sr.stop(); }catch(e){} } listeningUI(false); },
+  active(){ return this.want; }
+};
+let lastHeard='';
+function hear(text,final){
+  if(G.cur){ S.partialCount=final?0:toWords(text).length; return; }
+  const all=toWords(text); S.partialCount=final?0:all.length;
+  const words=S.skipWords?all.slice(S.skipWords):all; if(final) S.skipWords=0;
+  if(!words.length && !final) return;
+  const p=align(S.phraseStart,words); if(p>S.pos) setPos(p);
+  if(final) S.phraseStart=S.pos;
+  lastHeard=text.trim(); if(lastHeard) $('statusSub').textContent='Ik hoor: “'+lastHeard.split(/\s+/).slice(-8).join(' ')+'”';
+}
+function listeningUI(on){
+  if(G.cur){ $('micBtn').classList.toggle('on',on); return; }
+  $('micBtn').classList.toggle('on',on);
+  if(on){ setStatus('Ik lees met je mee…','Lees rustig hardop. Lukt een woord niet? Tik erop.'); startStuckWatch(); }
+  else if(S.mode==='mic' && S.pos<TOK.length){ setStatus('Microfoon staat uit','Druk op de microfoon om verder te lezen.'); stopStuckWatch(); }
+}
+function explainReason(r){
+  const msg={ not_granted:'De microfoon mag niet gebruikt worden. Sta de microfoon toe, of bekijk de demo.', dismissed:'Je hebt de vraag om de microfoon gesloten. Druk nog eens op de microfoon.',
+    unavailable:'Meelezen met de microfoon werkt niet in deze browser. Gebruik Chrome of Edge, of bekijk de demo.', rate_limited:'De microfoon is even bezet. Probeer het zo nog eens.',
+    hidden:'Het lezen is gepauzeerd omdat je het venster verliet.', time_limit:'De microfoon is na een uur gestopt.', upstream_error:'Er ging iets mis met de microfoon. Probeer het nog eens.' }[r] || 'Er ging iets mis met de microfoon.';
+  setStatus('Microfoon gestopt',msg); toast('🎤 '+msg);
+}
+function setStatus(t,s){ $('statusTitle').textContent=t; $('statusSub').textContent=s||'\u00a0'; }
+function startStuckWatch(){ stopStuckWatch(); S.lastMove=performance.now();
+  S.stuckTimer=setInterval(()=>{ if(S.pos<TOK.length && performance.now()-S.lastMove>7000) TOK[S.pos].el.classList.add('stuck'); },1000); }
+function stopStuckWatch(){ clearInterval(S.stuckTimer); }
+
+/* ---------- demo & handmatig ---------- */
+function demoStep(){
+  if(G.cur) return;
+  if(S.mode!=='demo' || S.pos>=TOK.length){ stopDemo(); return; }
+  const t=TOK[S.pos]; setPos(S.pos+1); S.phraseStart=S.pos;
+  if(G.cur) return;
+  const mult=parseFloat($('speedSel').value); let ms=(200+t.text.length*45)*mult;
+  if(/[.!?]['’]?$/.test(t.text)) ms+=460*mult; else if(/[,:]['’]?$/.test(t.text)) ms+=220*mult;
+  if(t.cues.length) ms+=850;
+  S.demoTimer=setTimeout(demoStep,ms);
+}
+function stopDemo(){ clearTimeout(S.demoTimer); S.demoTimer=null; $('demoBtn').innerHTML='▶️ Demo'; if(S.mode==='demo' && S.pos<TOK.length) setStatus('Demo gepauzeerd','Druk op Demo om verder te gaan, of tik op een woord.'); }
+function beginMode(m){
+  if(S.mode==='mic' && m!=='mic') Rec.stop();
+  if(S.mode==='demo' && m!=='demo') stopDemo();
+  S.mode=m;
+  if(m==='manual') setStatus('Zelf doorklikken','Druk op de spatiebalk of → voor het volgende woord, ← om terug te gaan.');
+}
+
+/* ---------- start, einde, opnieuw ---------- */
+function resetStory(){
+  resetGates();
+  stopDemo(); if(Rec.active()) Rec.stop(); stopStuckWatch(); Snd.stopAll();
+  S.fired.clear(); S.startTime=0; S.endTime=0; S.phraseStart=0;
+  S.skipWords=0; S.partialCount=0; closeWordMenu();
+  TOK.forEach(t=>t.el.classList.remove('read','cur','in-sent','fired','stuck')); S.pos=-1; _setPos(0,{silent:true});
+  S.world=WORLD0(); fx.innerHTML=''; scene.classList.remove('jet-go'); syncWorld(); $('textCard').scrollTop=0;
+}
+function ambienceStart(){ Snd.init(); syncWorld(); }
+function startMic(){ if(!Rec.kind) return; ambienceStart(); hideModal('startModal'); beginMode('mic'); Rec.start(); }
+function startDemo(){ ambienceStart(); hideModal('startModal'); beginMode('demo'); $('demoBtn').innerHTML='⏸ Pauze'; setStatus('Demo: zo leest een kind mee','De computer doet alsof iemand hardop leest.'); demoStep(); }
+function startManual(){ ambienceStart(); hideModal('startModal'); beginMode('manual'); }
+function finish(){
+  const bl=$('bagLine'); if(bl) bl.remove();
+  stopDemo(); if(Rec.active()) Rec.stop(); stopStuckWatch();
+  const secs=Math.max(1,Math.round(((S.endTime||performance.now())-(S.startTime||performance.now()))/1000));
+  const cueTypes=[...new Set(TOK.flatMap(t=>t.cues))], found=new Set([...S.fired].map(k=>k.split('@')[0]));
+  $('stats').innerHTML=`<div class="stat"><b>${TOK.length}</b><span>woorden gelezen</span></div>
+    <div class="stat"><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><span>minuten</span></div>
+    <div class="stat"><b>${found.size}/${cueTypes.length}</b><span>momenten beleefd</span></div>
+    <div class="stat"><b>${G.done.size}/${GATES.length}</b><span>begripsvragen goed</span></div>
+    <div class="stat"><b>${G.firstTry}/${GATES.length}</b><span>in één keer goed</span></div>`;
+  $('badges').innerHTML=cueTypes.map(c=>`<span class="badge ${found.has(c)?'':'miss'}">${CUES[c].ico} ${CUES[c].name}</span>`).join('');
+  $('badges').insertAdjacentHTML('afterend',`<p id="bagLine" style="margin:12px 0 6px"><b>📘 Jumbo's Levensboek:</b> ${G.stempels.length?G.stempels.map(s=>s.ico+' '+s.naam).join(' → '):'nog geen stempels'}</p>`);
+  setStatus('Verhaal uit! 🎉','Wil je het nog een keer lezen?'); showModal('endModal');
+}
+function showModal(id){ $(id).classList.remove('hidden'); }
+function hideModal(id){ $(id).classList.add('hidden'); }
+let tt; function toast(m){ let t=document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); } t.textContent=m; clearTimeout(tt); tt=setTimeout(()=>t.remove(),4200); }
+
+/* ================================================================
+   4 BEGRIPSPOORTEN (Estafette E5 · Interactie IN de animatie)
+   ================================================================ */
+const POORTEN={
+  panoramisch:{ type:'viewpoint', sceneCls:'gate-pano', stempel:{ico:'🎡',naam:'Londen: panoramisch uitzicht'}, bewijs:[11,12],
+    vraag:'Waar heb je een <b>panoramisch</b> uitzicht? Tik in het plaatje!',
+    hint:'Lees zin 12 en 13: waar zaten de bezoekers toen ze een prachtig uitzicht hadden?',
+    uitleg:'Precies! Hoog op Jumbo’s rug heb je een <b>prachtig, wijd uitzicht</b> — dát betekent panoramisch!',
+    opties:[
+      {id:'rug', anchor:'zooBackAnchor', ico:'🔭', label:'Op Jumbo’s rug', goed:true},
+      {id:'hek', anchor:'zooFenceAnchor', ico:'🌿', label:'Achter het hek', fout:'Laag achter het hek zie je vooral gras en spijlen, geen wijd uitzicht.'},
+      {id:'hok', anchor:'zooShedAnchor', ico:'🚪', label:'In het donkere hok', cam:'cam-dark', fout:'In het donkere hok zie je juist niets — een panoramisch uitzicht is wijd en ver!'}
+    ] },
+
+  verkoop:{ type:'dock', sceneCls:'gate-dock', stempel:{ico:'🚢',naam:'Overtocht naar Amerika'}, bewijs:[18,20],
+    vraag:'Londen was boos. <b>Door wie ging Jumbo tóch op de boot?</b> Tik op de juiste persoon!',
+    hint:'Wie wilde Jumbo graag bij hem laten optreden, en hielpen de protesten van de koningin?',
+    uitleg:'Goed gelezen! De <b>Amerikaanse circusdirecteur</b> kocht Jumbo om op te treden, en de protesten hielpen niet.',
+    opties:[
+      {id:'koningin', anchor:'anchorCrowd', snd:'protest', ico:'👑', label:'Koningin &amp; publiek', fout:'Zij protesteerden juist tégen de verkoop — ze wilden Jumbo houden.'},
+      {id:'directeur', anchor:'anchorDirector', snd:'circusFanfare', ico:'🎩', label:'Circusdirecteur', goed:true},
+      {id:'verzorger', anchor:'anchorKeeper', snd:'shipHorn', ico:'🧢', label:'Verzorger', fout:'De verzorger reisde wel mee met Jumbo, maar hij heeft hem niet gekocht.'}
+    ] },
+
+  tekeningen:{ type:'easel', sceneCls:'gate-easel', stempel:{ico:'🎨',naam:'Tekeningen voor het circus'}, bewijs:[22,23],
+    vraag:'Waarom zijn er <b>tekeningen</b> van Jumbo gemaakt, en geen foto’s?',
+    hint:'Lees de eerste twee zinnen van deze alinea en let op het woord ‘Daarom’: wat gebeurde er toen nog niet zo veel?',
+    uitleg:'Precies! <b>Fotograferen gebeurde in die tijd nog niet zo veel</b> — daarom maakten ze tekeningen van Jumbo.',
+    opties:[
+      {id:'weinig', tekst:'Fotograferen gebeurde toen nog weinig', goed:true},
+      {id:'stil', tekst:'Jumbo bleef niet stil staan', fout:'Dat staat niet in de tekst — kijk naar het begin van deze alinea.'},
+      {id:'camera', tekst:'Het circus had geen camera bij zich', fout:'Lees de eerste twee zinnen nog eens goed: waarom werden er geen foto’s gemaakt?'}
+    ] },
+
+  tijdlijn:{ type:'plaque', sceneCls:'gate-plaque', stempel:{ico:'🏛️',naam:'Levenslijn: 17 jaar in Londen'}, bewijs:[6,15,26,31],
+    vraag:'Jumbo werd <b>24 jaar</b>. Graveer op de sokkel waar hij het <b>langst</b> woonde!',
+    hint:'Tel de jaren uit de tekst bij elkaar: 4 jaar Afrika &amp; Parijs, … jaar op één plek, en 3 jaar Amerika.',
+    uitleg:'Top! Jumbo woonde <b>17 van zijn 24 jaar in Londen</b> (4 + 17 + 3 = 24 jaar)!',
+    opties:[
+      {id:'afrika', tekst:'Afrika &amp; Parijs', fout:'Daar was Jumbo alleen zijn eerste 4 jaar, voordat hij naar Londen verhuisde.'},
+      {id:'londen', tekst:'Londen', goed:true},
+      {id:'amerika', tekst:'Amerika', fout:'In Amerika was Jumbo een superster, maar hij heeft er 3 jaar opgetreden.'}
+    ] }
+};
+
+const G={ cur:null, done:new Set(), tries:0, firstTry:0, stempels:[], el:null, timers:[], pins:[], mini:false, busy:false, locked:false };
+
+/* ---------- SVG-ankers projecteren naar HTML-overlays ---------- */
+function pinToSvg(el,svgId,ox=0,oy=0){ G.pins.push({el,svgId,ox,oy}); positionOnePin({el,svgId,ox,oy}); }
+function positionOnePin({el,svgId,ox,oy}){
+  if(usePopup() || !G.el) return;
+  const anchor=$(svgId), arena=G.el.querySelector('.gate-arena'); if(!anchor||!arena) return;
+  const ar=arena.getBoundingClientRect(), r=anchor.getBoundingClientRect();
+  if(!ar.width || (!r.width && !r.height)) return;
+  el.style.left=(r.left+r.width/2-ar.left+ox)+'px';
+  el.style.top=(r.top+r.height/2-ar.top+oy)+'px';
+}
+function repositionPins(){ if(G.cur && !G.mini && !usePopup()) G.pins.forEach(positionOnePin); }
+
+/* ---------- Close Reading: bewijszinnen markeren ---------- */
+function markClues(bewijs){ clearClues(); if(!bewijs||!bewijs.length) return; const set=new Set(bewijs); TOK.forEach(t=>{ if(set.has(t.si)) t.el.classList.add('clue'); }); }
+function clearClues(){ TOK.forEach(t=>t.el.classList.remove('clue')); }
+function scrollToClue(){ const first=document.querySelector('.w.clue'); if(first) scrollToWord(first); }
+
+function gateAt(old,p){ if(G.cur) return null; return GATES.find(g=>!G.done.has(g.id) && old<g.tok && p>=g.tok)||null; }
+
+function clearGateScene(){
+  scene.classList.remove('gate-pano','gate-dock','gate-easel','gate-plaque','cam-pano','cam-dark');
+}
+
+function openGate(g){
+  const P=POORTEN[g.id]; if(!P) return;
+  G.cur=g; G.tries=0; G.locked=false; G.mini=false; G.busy=false; G.pins=[];
+  stopStuckWatch(); fx.innerHTML=''; document.body.classList.add('gate-on'); closeWordMenu(); Snd.init(); Snd.duck(true);
+  if(S.mode==='demo'){ clearTimeout(S.demoTimer); S.demoTimer=null; }
+  clearGateScene();
+  if(!usePopup() && P.sceneCls) scene.classList.add(P.sceneCls);
+  setStatus('Begripsvraag!','Beantwoord de vraag in het plaatje (of klik op 📖 Tekst om terug te lezen).');
+  const box=document.createElement('div'); box.className='gate'; G.el=box;
+  const nextLabel=g.tok>=TOK.length?'Resultaat ▶':'Verder ▶';
+  box.innerHTML=`<div class="gate-bar">
+      <button class="g-read" type="button" aria-label="Lees vraag voor" title="Lees vraag voor">🔊</button>
+      <div class="g-prompt">${P.vraag}</div>
+      <button class="btn small g-size${usePopup()?' hidden':''}" type="button" title="Kijk terug in de tekst">📖 Tekst</button>
+    </div>
+    <div class="gate-arena${usePopup()?' popup-fallback':''}"></div>
+    <div class="gate-fb-pill" aria-live="polite"><span class="fb-txt"></span><button class="btn primary small g-next hidden" type="button">${nextLabel}</button></div>`;
+  const arena=box.querySelector('.gate-arena');
+  ({viewpoint:buildViewpoint,dock:buildDock,easel:buildEasel,plaque:buildPlaque})[P.type](arena,P);
+  box.querySelector('.g-size').onclick=()=>setGateMini(!G.mini);
+  box.querySelector('.g-read').onclick=()=>say(stripTags(box.querySelector('.g-prompt').innerHTML));
+  box.querySelector('.g-next').onclick=closeGate;
+  window.addEventListener('resize',repositionPins);
+  if(usePopup()){
+    const st=$('gateStage'); st.innerHTML=''; st.appendChild(box); showModal('gateModal');
+    requestAnimationFrame(()=>box.classList.add('show'));
+  } else {
+    G.busy=true;
+    document.querySelector('.scene-wrap').appendChild(box);
+    growScene(true,()=>{ G.busy=false; if(G.el===box){ repositionPins(); box.classList.add('show'); } });
+  }
+  if(S.mode==='demo') demoSolve(P);
+}
+
+function setGateMini(mini){
+  if(!G.cur || !G.el || usePopup() || G.busy || G.mini===mini) return;
+  const box=G.el, btn=box.querySelector('.g-size'), P=POORTEN[G.cur.id];
+  G.busy=true; G.mini=mini;
+  if(mini){
+    G.timers.forEach(clearTimeout); G.timers=[];
+    document.body.classList.add('gate-mini');
+    box.classList.add('mini');
+    btn.classList.remove('small','hint-btn'); btn.classList.add('primary');
+    btn.textContent='⛶ Terug'; btn.title='Terug naar de opdracht';
+    const hasClue=!!document.querySelector('.w.clue');
+    setStatus(hasClue?'Zoek de aanwijzing 📖':'Even teruglezen 📖',hasClue?'De geel gemarkeerde zinnen helpen je op weg! Klik daarna op “Terug”.':'Scroll rustig door de tekst. Klik op “Terug” om te antwoorden.');
+    growScene(false,()=>{ G.busy=false; if(hasClue) scrollToClue(); if(G.el===box) btn.focus({preventScroll:true}); });
+  } else {
+    closeWordMenu();
+    document.body.classList.remove('gate-mini');
+    box.classList.remove('show','mini');
+    btn.classList.add('small'); btn.classList.remove('primary');
+    btn.textContent='📖 Tekst'; btn.title='Kijk terug in de tekst';
+    setStatus('Begripsvraag!','Beantwoord de vraag in het plaatje.');
+    growScene(true,()=>{
+      G.busy=false; if(G.el!==box || !G.cur) return;
+      repositionPins(); box.classList.add('show');
+      if(G.locked){
+        if(box.querySelector('.g-next').classList.contains('hidden')) showNext();
+        else if(S.mode==='demo') later(closeGate,1800);
+      } else {
+        if(G.tries>=1) btn.classList.add('hint-btn');
+        if(S.mode==='demo') demoSolve(P);
+      }
+    });
+  }
+}
+
+function closeGate(){
+  const g=G.cur; if(!g || G.busy) return; const P=POORTEN[g.id];
+  G.timers.forEach(clearTimeout); G.timers=[]; closeWordMenu(); clearClues();
+  window.removeEventListener('resize',repositionPins);
+  G.done.add(g.id);
+  if(g.lockEl){ g.lockEl.textContent='✅'; g.lockEl.classList.add('open'); }
+  const box=G.el; G.el=null; G.mini=false; G.pins=[]; document.body.classList.remove('gate-mini'); box.classList.remove('show');
+  clearGateScene();
+  const after=()=>{ box.remove(); G.cur=null; G.busy=false; Snd.duck(false); document.body.classList.remove('gate-on');
+    S.phraseStart=S.pos; S.skipWords=S.partialCount; S.lastMove=performance.now();
+    updateSentenceFocus(S.pos);
+    toast(`${P.stempel.ico} Stempel verdiend: ${P.stempel.naam}!`);
+    if(S.pos>=TOK.length && !S.endTime){ S.endTime=performance.now(); setTimeout(finish,700); return; }
+    if(S.mode==='mic'&&Rec.active()){ listeningUI(true); }
+    else if(S.mode==='demo'){ S.demoTimer=setTimeout(demoStep,700); setStatus('Demo: zo leest een kind mee','De computer doet alsof iemand hardop leest.'); }
+    else if(S.mode==='manual') setStatus('Zelf doorklikken','Druk op de spatiebalk of → voor het volgende woord.');
+    else setStatus('Lees maar verder!',' '); };
+  if(usePopup()){ setTimeout(()=>{ hideModal('gateModal'); after(); },250); }
+  else if(!$('scenePh')){ setTimeout(after,250); }
+  else { G.busy=true; setTimeout(()=>growScene(false,after),250); }
+}
+
+/* ---------- scène groot maken en terug (FLIP) ---------- */
+function growScene(big,done){
+  const w=document.querySelector('.scene-wrap'), svg=w.querySelector('svg');
+  if(big){
+    const r=w.getBoundingClientRect(); const ph=document.createElement('div'); ph.id='scenePh'; ph.style.cssText=`height:${r.height}px;flex:none`; w.after(ph);
+    Object.assign(w.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'}); w.classList.add('gate-big');
+    void w.offsetWidth; w.classList.add('gate-anim'); Object.assign(w.style,{top:'0px',left:'0px',width:'100vw',height:'100vh',borderRadius:'0px'});
+    if(svg) svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+    setTimeout(()=>done&&done(),620);
+  } else {
+    const ph=$('scenePh'); const r=ph.getBoundingClientRect();
+    Object.assign(w.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px',borderRadius:''});
+    setTimeout(()=>{ w.classList.remove('gate-anim','gate-big'); w.removeAttribute('style'); ph.remove(); if(svg) svg.removeAttribute('preserveAspectRatio'); done&&done(); },620);
+  }
+}
+
+/* ---------- de 4 interactieve opdrachten IN de scène ---------- */
+function buildViewpoint(arena,P){
+  const wrap=usePopup()?Object.assign(document.createElement('div'),{className:'fb-row'}):arena;
+  if(wrap!==arena) arena.appendChild(wrap);
+  P.opties.forEach(o=>{
+    const b=document.createElement('button'); b.type='button'; b.className='hs-pin';
+    b.innerHTML=`<span class="hs-dot">${o.ico}</span><span class="hs-lbl">${o.label}</span>`;
+    b.onclick=()=>{
+      if(o.cam==='cam-dark'){ scene.classList.add('cam-dark'); later(()=>scene.classList.remove('cam-dark'),900); }
+      answer(o,b,arena);
+    };
+    o.el=b; wrap.appendChild(b);
+    if(!usePopup()) pinToSvg(b,o.anchor);
+  });
+}
+
+function buildDock(arena,P){
+  const wrap=usePopup()?Object.assign(document.createElement('div'),{className:'fb-row'}):arena;
+  if(wrap!==arena) arena.appendChild(wrap);
+  P.opties.forEach(o=>{
+    const b=document.createElement('button'); b.type='button'; b.className='dock-tag';
+    b.innerHTML=`<span>${o.ico}</span><span>${o.label}</span>`;
+    b.onclick=()=>{
+      playSnd(o.snd);
+      answer(o,b,arena);
+    };
+    o.el=b; wrap.appendChild(b);
+    if(!usePopup()) pinToSvg(b,o.anchor);
+  });
+}
+
+function buildEasel(arena,P){
+  const row=document.createElement('div'); row.className='chip-row'; arena.appendChild(row);
+  P.opties.forEach(o=>{
+    const b=document.createElement('button'); b.type='button'; b.className='choice-chip';
+    b.textContent=o.tekst;
+    b.onclick=()=>answer(o,b,arena);
+    o.el=b; row.appendChild(b);
+  });
+}
+
+function buildPlaque(arena,P){
+  const pq=document.createElement('div'); pq.className='plaque-bar';
+  pq.innerHTML=`<div class="pq-seg sm-l"><b>4 jaar</b><span>0–4 jaar</span></div>
+    <div class="pq-seg pq-drop drop-zone" tabindex="0" role="region" aria-label="Sokkelvak: 17 jaar (het langst)"><b>17 jaar</b><span>Sleep juiste plek hierop</span></div>
+    <div class="pq-seg sm-r"><b>3 jaar</b><span>21–24 jaar</span></div>`;
+  arena.appendChild(pq);
+  const drop=pq.querySelector('.pq-drop'); P.dropEl=drop;
+  if(!usePopup()) pinToSvg(pq,'plaqueAnchor');
+  const bar=document.createElement('div'); bar.className='chip-bar'; arena.appendChild(bar);
+  P.opties.forEach(o=>{
+    const b=document.createElement('button'); b.type='button'; b.className='drag-chip';
+    b.innerHTML=o.tekst;
+    o.el=b; bar.appendChild(b); dragify(b,drop,()=>answer(o,b,arena));
+  });
+}
+
+function dragify(el,target,onDrop){
+  let sx=0,sy=0,dragging=false,moved=false,id=null;
+  const over=e=>{ const r=target.getBoundingClientRect(); return e.clientX>r.left-24&&e.clientX<r.right+24&&e.clientY>r.top-24&&e.clientY<r.bottom+24; };
+  el.addEventListener('pointerdown',e=>{ if(G.locked) return; dragging=true; moved=false; sx=e.clientX; sy=e.clientY; id=e.pointerId; el.setPointerCapture(id); el.classList.add('dragging'); });
+  el.addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>8) moved=true; el.style.transform=`translate(${dx}px,${dy}px) scale(1.05)`; target.classList.toggle('over',over(e)); });
+  const end=e=>{ if(!dragging) return; dragging=false; el.classList.remove('dragging'); target.classList.remove('over');
+    if(!moved || over(e)){ flyTo(el,target); onDrop(); } else el.style.transform=''; };
+  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',()=>{ dragging=false; el.classList.remove('dragging'); el.style.transform=''; });
+  el.addEventListener('click',e=>{ if(e.detail===0){ flyTo(el,target); onDrop(); } });
+}
+function flyTo(el,target){ const a=el.getBoundingClientRect(), b=target.getBoundingClientRect(); const cur=el.style.transform.match(/translate\(([-\d.]+)px, ?([-\d.]+)px/); const ox=cur?+cur[1]:0, oy=cur?+cur[2]:0;
+  el.style.transform=`translate(${ox+(b.left+b.width/2)-(a.left+a.width/2)}px,${oy+(b.top+b.height/2)-(a.top+a.height/2)}px)`; }
+
+/* ---------- antwoord nakijken + Close Reading ---------- */
+function answer(o,el,arena){
+  if(G.locked||!G.cur) return; const P=POORTEN[G.cur.id], pill=G.el.querySelector('.gate-fb-pill'), txt=pill.querySelector('.fb-txt'), sz=G.el.querySelector('.g-size');
+  if(o.goed){
+    G.locked=true; if(G.tries===0) G.firstTry++; el.classList.add('right'); Snd.happy(); boom(arena,el);
+    if(P.type==='viewpoint') scene.classList.add('cam-pano');
+    if(P.type==='plaque'){ P.dropEl.innerHTML='<b>Londen · 17 jaar</b><span>4 + 17 + 3 = 24 jaar</span>'; P.dropEl.classList.add('filled'); }
+    if(sz) sz.classList.remove('hint-btn');
+    G.stempels.push(P.stempel);
+    pill.className='gate-fb-pill show good'; txt.innerHTML='✅ '+P.uitleg;
+    later(showNext,S.mode==='demo'?1400:1600);
+    return;
+  }
+  G.tries++; markClues(P.bewijs); if(sz && !usePopup()) sz.classList.add('hint-btn');
+  el.classList.add('shake'); setTimeout(()=>{ el.classList.remove('shake'); el.classList.add('wrong'); if(P.type==='plaque') el.style.transform=''; },450);
+  if(G.tries>=2){ const goed=P.opties.find(x=>x.goed); goed.el.classList.add('hint'); }
+  pill.className='gate-fb-pill show';
+  txt.innerHTML='🤔 '+o.fout+' <b>Tip:</b> '+P.hint+(usePopup()?'':' Klik op <b>📖 Tekst</b>!');
+}
+function boom(arena,el){ const r=el.getBoundingClientRect(), a=arena.getBoundingClientRect();
+  for(let i=0;i<12;i++){ const s=document.createElement('span'); s.className='boom v-star a-pop';
+    s.style.left=(r.left-a.left+r.width/2+(Math.random()*130-65))+'px'; s.style.top=(r.top-a.top+r.height/2+(Math.random()*90-45))+'px'; s.style.animationDelay=(Math.random()*.3)+'s'; arena.appendChild(s); setTimeout(()=>s.remove(),2100); } }
+function showNext(){ if(!G.el) return; const n=G.el.querySelector('.g-next'); n.classList.remove('hidden'); n.focus({preventScroll:true});
+  if(S.mode==='demo') later(closeGate,2200); }
+
+function demoSolve(P){
+  const goed=P.opties.find(o=>o.goed);
+  if(P.type==='plaque'){
+    later(()=>{ flyTo(goed.el,P.dropEl); answer(goed,goed.el,G.el.querySelector('.gate-arena')); },2400);
+  } else if(P.type==='dock'){
+    later(()=>{ playSnd(goed.snd); answer(goed,goed.el,G.el.querySelector('.gate-arena')); },2300);
+  } else {
+    later(()=>answer(goed,goed.el,G.el.querySelector('.gate-arena')),2200);
+  }
+}
+
+/* ---------- hulpjes ---------- */
+function later(fn,ms){ const t=setTimeout(fn,ms); G.timers.push(t); return t; }
+function stripTags(h){ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; }
+function say(t){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='nl-NL'; u.rate=.92;
+  const v=speechSynthesis.getVoices().find(v=>/^nl/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); }
+function resetGates(){
+  window.removeEventListener('resize',repositionPins);
+  if(G.cur){ G.timers.forEach(clearTimeout); G.timers=[]; if(G.el) G.el.remove(); G.el=null; G.cur=null; G.mini=false; G.busy=false; G.pins=[]; hideModal('gateModal');
+    document.body.classList.remove('gate-on','gate-mini');
+    const w=document.querySelector('.scene-wrap'), svg=w.querySelector('svg'); w.classList.remove('gate-anim','gate-big'); w.removeAttribute('style'); if(svg) svg.removeAttribute('preserveAspectRatio'); const ph=$('scenePh'); if(ph) ph.remove(); Snd.duck(false); }
+  clearGateScene(); clearClues(); G.done.clear(); G.stempels=[]; G.firstTry=0; G.locked=false;
+  GATES.forEach(g=>{ if(g.lockEl){ g.lockEl.textContent='🧭'; g.lockEl.classList.remove('open'); } });
+}
+
+/* ---------- koppelingen ---------- */
+$('micBtn').onclick=()=>{ if(S.mode!=='mic'){ ambienceStart(); beginMode('mic'); }
+  if(Rec.active()) { Rec.stop(); } else { Snd.init(); Rec.start(); } };
+$('startMic').onclick=startMic; $('startDemo').onclick=startDemo; $('startManual').onclick=startManual;
+$('demoBtn').onclick=()=>{ Snd.init();
+  if(G.cur){
+    if(S.mode==='demo' && G.timers.length){ G.timers.forEach(clearTimeout); G.timers=[]; $('demoBtn').innerHTML='▶️ Demo'; setStatus('Demo gepauzeerd','Druk op Demo om verder te gaan.'); return; }
+    beginMode('demo'); $('demoBtn').innerHTML='⏸ Pauze';
+    if(G.mini) setGateMini(false); else if(!G.locked) demoSolve(POORTEN[G.cur.id]); else showNext();
+    return;
+  }
+  if(S.mode==='demo' && S.demoTimer){ stopDemo(); return; } if(S.pos>=TOK.length) resetStory(); syncWorld();
+  hideModal('startModal'); beginMode('demo'); $('demoBtn').innerHTML='⏸ Pauze'; setStatus('Demo: zo leest een kind mee','De computer doet alsof iemand hardop leest.'); demoStep(); };
+$('vol').oninput=e=>Snd.setVol(parseFloat(e.target.value));
+$('again').onclick=()=>{ hideModal('endModal'); resetStory(); showModal('startModal'); };
+$('close').onclick=()=>hideModal('endModal');
+$('restartTop').onclick=()=>{ hideModal('endModal'); resetStory(); showModal('startModal'); };
+$('infoTop').onclick=()=>{ hideModal('endModal'); if(S.mode==='demo') stopDemo(); showModal('startModal'); };
+document.addEventListener('keydown',e=>{
+  if(G.cur){ if(e.key==='Escape') closeWordMenu(); return; }
+  if(!$('startModal').classList.contains('hidden') || !$('endModal').classList.contains('hidden')) return;
+  if(e.key===' '||e.key==='ArrowRight'){ e.preventDefault(); Snd.init(); if(S.mode!=='manual') beginMode('manual'); setPos(S.pos+1); S.phraseStart=S.pos; }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); if(S.mode!=='manual') beginMode('manual'); jumpTo(S.pos-1); }
+  if(e.key==='Escape') closeWordMenu();
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.wordmenu') && !e.target.closest('.w')) closeWordMenu(); });
+document.querySelectorAll('[data-setting]').forEach(b=>b.addEventListener('click',()=>toggleSetting(b.dataset.setting)));
+$('prevSent').onclick=()=>{ if(G.cur){ toast('🧭 Beantwoord eerst de begripsvraag.'); return; } if(!S.mode) beginMode('manual'); prevSentence(); };
+
+/* ---------- init ---------- */
+applySettings();
+buildText(); S.pos=-1; _setPos(0,{silent:true});
+setStatus('Microfoon wordt gecontroleerd…','');
+Rec.detect().then(()=>{
+  const ok=!!Rec.kind; $('micBtn').disabled=!ok; $('startMic').disabled=!ok;
+  if(ok){ setStatus('Klaar om te lezen',Rec.kind==='dictation'?'Druk op de microfoon en lees hardop.':'Druk op de microfoon en lees hardop (spraakherkenning van je browser).'); }
+  else { setStatus('Geen microfoon beschikbaar','Bekijk de demo, of klik zelf door met de spatiebalk.');
+    const w=$('micWarn'); w.classList.remove('hidden'); w.innerHTML='⚠️ <span>Meelezen met de microfoon werkt hier niet. Dat kan in Chrome of Edge (op een Chromebook of laptop). Bekijk hieronder de demo om te zien hoe het werkt.</span>'; }
+});
+</script>
+</body>
+</html>
