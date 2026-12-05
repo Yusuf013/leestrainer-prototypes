@@ -14,6 +14,7 @@ Elk prototype is één los HTML-bestand met alle HTML, CSS en JavaScript erin. J
 | **Woordpoorten – in een pop-up** | Dezelfde opdrachten, in een pop-up | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-opdracht/?weergave=popup) | [README](lees-en-luister-opdracht/README.md) |
 | **Begripspoorten – Jumbo (E5)** | Echte Estafette E5-tekst + 4 begripspoorten in de animatie | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-begrip-jumbo/) | [README](lees-en-luister-begrip-jumbo/README.md) |
 | **Jumbo – Zinsfocus** | Variant van Jumbo met een leesliniaal op zinsniveau (zonder woord-cursor) | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-begrip-jumbo-highlight/) | [README](lees-en-luister-begrip-jumbo-highlight/README.md) |
+| **Jumbo – Prentenboek-hybride** | Donkere scène-adaptieve ondertitels tijdens lezen + warm licht prentenboek-glas voor vragen, modals en teruglezen | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-begrip-jumbo-hybride/) | [README](lees-en-luister-begrip-jumbo-hybride/README.md) |
 | **Lees & Luister – Novo** | Leesmotivatie, officiële spraakherkenning van de opdrachtgever | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-novo/) | [README](lees-en-luister-novo/README.md) |
 
 <!-- Tip: zet hier een screenshot of GIF per prototype, bijvoorbeeld in docs/img/. -->
@@ -30,6 +31,7 @@ leestrainer-prototypes/
 ├── lees-en-luister-opdracht/    Prototype: hardop lezen met woordopdrachten (animatie of pop-up)
 ├── lees-en-luister-begrip-jumbo/ Prototype: echte E5-tekst (Jumbo) met 4 begripspoorten en levenslijn
 ├── lees-en-luister-begrip-jumbo-highlight/ Variant van Jumbo met zinsfocus (leesliniaal)
+├── lees-en-luister-begrip-jumbo-hybride/    Hybride variant (donkere ondertitels + warm licht prentenboek-glas)
 ├── lees-en-luister-novo/        Prototype: leesmotivatie, spraakherkenning van Novo (opdrachtgever)
 ├── token-server/                Cloudflare Worker die de Novo-API-sleutel geheim houdt
 ├── docs/
