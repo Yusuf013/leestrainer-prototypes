@@ -28,6 +28,18 @@ Michael van Haaren (Zwijsen) zei op 7 december dat tekst die omhoog schuift last
 
 - **Terug lezen:** scrollen kan niet meer, want er beweegt niets. Gebruik ← (vorig woord), tik op een woord voor *Lees vanaf hier*, of gebruik 📖 Tekst bij een vraag. Daar staat nog steeds de hele tekst.
 
+## Begripsvragen: vraag en uitleg op de plek van de tekst
+Bij een kompasje 🧭 komt de vraag op de plek van het verhaal, niet meer bovenin. Het kind houdt zo één vaste leesplek: verhaal, vraag, uitleg.
+- **De scène krijgt tijdens de vraag de ruimte boven de vaste tekstlijn.** De antwoorden (tikken of slepen) blijven in het plaatje en worden nooit door de vraag bedekt.
+- **Daaronder, op dezelfde lijn als de verhaaltekst, staat de vraag** (`.qband`): een klein label 🧭 VRAAG, de vraag in de stijl van de ondertitels (donker, wit, 80% van de verhaaltekst), met 🔊 voorlezen en 📖 Tekst ernaast.
+- **Na een antwoord verschijnt de uitleg onder de vraag** met een fade. De vraag blijft altijd staan, iets gedimd.
+  - Goed: groene accentstreep met ✅ en de knop **Verder ▶**.
+  - Fout: amber accentstreep met 🤔 en een tip. Geen rood.
+- **📖 Tekst werkt zoals in de hybride.** Het lichte leesblad komt in beeld, met de vraag als vaste kop erboven.
+- **Kleuren:** vraag en uitleg zijn donker, zodat ze aanvoelen als de volgende ondertitel. Het leesblad blijft licht, omdat lang teruglezen prettiger is met donkere letters op licht. Dit wijkt af van het "melkglas" van de hybride, dus overleg met Jonas.
+- **Pas het op elk scherm?** Ja: op 1024×600, 1280×760 en 1920×1000 passen vraag en uitleg samen in het vlak, met minstens 24 px ruimte onderin.
+- **Onder ⚙️ staat 🧭 Vraag: In tekstvlak / Bovenin** om te vergelijken met de oude manier (vraag bovenin, pop-up onderin).
+
 ## Testen met kinderen
 Onder ⚙️ staat **📌 Tekst: Staat stil / Schuift mee**. Daarmee wissel je zonder te herladen tussen deze variant en het meeschuiven van de hybride.
 
