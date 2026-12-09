@@ -24,7 +24,9 @@ Elk prototype is één los HTML-bestand met alle HTML, CSS en JavaScript erin. J
 
 ```
 leestrainer-prototypes/
-├── index.html                   Overzichtspagina (startpagina op GitHub Pages)
+├── index.html                   Portaal (startpagina op GitHub Pages): Boekenkast, Studio en alle losse prototypes
+├── boekenkast/                  Groepen → Estafette-boekjes → verhalenlijst (E5 A → Jumbo-hybride)
+├── studio/                      Gebouwde versie van leestrainer-studio (niet met de hand aanpassen)
 ├── wereldreis/                  Prototype: woordenschat
 ├── lees-en-luister/             Prototype: leesmotivatie, spraakherkenning van de browser
 ├── lees-en-luister-offline/     Prototype: leesmotivatie, spraakherkenning op het apparaat
@@ -35,7 +37,7 @@ leestrainer-prototypes/
 ├── lees-en-luister-begrip-jumbo-hybride/    Hybride variant (donkere ondertitels + warm licht prentenboek-glas)
 ├── lees-en-luister-novo/        Prototype: leesmotivatie, spraakherkenning van Novo (opdrachtgever)
 ├── token-server/                Cloudflare Worker die de Novo-API-sleutel geheim houdt
-├── leestrainer-studio/          Visuele authoring-tool (Vite/React) voor prototypes en assets
+├── leestrainer-studio/          Visuele authoring-tool (Vite/React); `npm run build:pages` bouwt naar studio/
 ├── docs/
 │   ├── plan-samenvoegen.md      Plan om de prototypes tot één geheel te maken
 │   ├── testplan-jumbo-bieb.md   Testplan voor guerrilla-onderzoek met Jumbo in de bibliotheek

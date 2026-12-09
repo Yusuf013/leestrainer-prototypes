@@ -37,3 +37,14 @@ Kies een AI-provider (Gemini, OpenAI of Claude) via één van deze twee opties:
 npm.cmd test -- --run
 npm.cmd run build
 ```
+
+## Online versie (GitHub Pages)
+
+De gebouwde Studio staat in de map [`/studio/`](../studio/) in de root van de repo en is bereikbaar via het portaal. Die map wordt **niet automatisch** bijgewerkt. Na een wijziging in de Studio opnieuw bouwen en de map `studio/` mee committen:
+
+```powershell
+cd leestrainer-studio
+npm.cmd run build:pages
+```
+
+> In de online versie werken handmatig bewerken en exporteren. De AI-functies werken alleen lokaal via `npm.cmd run dev`, omdat de AI-proxy (`/api/ai/...`) alleen in de dev-server bestaat.

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leestrainer Boekenkast – prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Huisstijl en boekkeuze-scherm overgenomen uit ../wereldreis/ (Zwijsen/Estafette-stijl). */
+:root{
+  --purple:#961982; --purple-2:#7c1269; --zblue:#0069B4; --zblue-2:#00528d; --sky:#D9F1FB;
+  --mint:#A6DEC1; --lime:#93D00F; --zorange:#EB5A0A;
+  --ink:#3c3c3c; --ink-soft:#6a6a6a; --paper:#ffffff; --sand:#F6F6F6; --sand-2:#ececec; --card:#ffffff; --line:#E3E3E3;
+  --shadow:0 10px 30px rgba(30,30,40,.08),0 2px 6px rgba(30,30,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;color:var(--zblue)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #f0a945;outline-offset:2px}
+.hidden{display:none!important}
+.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:12px;font-weight:800;color:var(--purple)}
+.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+
+/* header */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;position:sticky;top:0;z-index:20;background:var(--purple)}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;color:#fff}
+.brand-logo{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:24px}
+.brand-title{font-weight:800;font-size:21px;line-height:1;color:#fff}
+.brand-sub{font-size:13px;color:rgba(255,255,255,.85);font-weight:700}
+.portal-link{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--purple);border-radius:999px;padding:8px 16px;font-weight:800;text-decoration:none}
+.portal-link:hover{background:#fbf3fa}
+main{max-width:1240px;margin:0 auto;padding:18px 22px 60px}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:50px;padding:13px 22px;font-weight:800;font-size:17px;text-decoration:none;transition:transform .12s,background .12s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--purple);color:#fff}
+.btn-primary:hover{background:var(--purple-2)}
+.btn-ghost{background:#fff;border:2px solid var(--purple);color:var(--purple)}
+.btn-ghost:hover{background:#fbf3fa}
+.tool{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:50px;padding:8px 13px;font-weight:800;font-size:15px}
+.tool:hover{border-color:var(--purple);color:var(--purple)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sky);color:var(--zblue-2);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;z-index:60;box-shadow:var(--shadow);max-width:90vw}
+
+/* ---------- boekkeuze (uit wereldreis) ---------- */
+.books-screen{max-width:1120px;margin:0 auto}
+.books-band{background:var(--sky);margin-top:-18px;padding-top:26px}
+.books-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:8px 0 18px}
+.books-head h1{font-size:44px;margin:4px 0 6px}
+.books-sub{margin:0;color:var(--ink);font-size:18px;max-width:560px;line-height:1.5}
+.explain-card{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:#fff;border-radius:22px;padding:18px;margin-bottom:20px;animation:pop .25s}
+.ex-item{display:flex;gap:12px;align-items:flex-start}
+.ex-item b{display:block;margin-bottom:2px}
+.ex-item span:not(.ex-badge){font-size:15px;color:var(--ink-soft);line-height:1.45}
+.ex-badge{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.groep-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.groep-tab{border:0;background:#eef6fa;border-radius:10px 10px 0 0;padding:12px 22px;font-weight:800;font-size:16px;color:var(--ink)}
+.groep-tab.on{background:#fff;color:var(--zblue)}
+.year-track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:28px}
+.year-track::before{content:"";position:absolute;top:35px;left:7px;right:7px;height:3px;background:repeating-linear-gradient(90deg,#cfcfcf 0 10px,transparent 10px 17px)}
+.period{position:relative;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.pdot{width:17px;height:17px;border-radius:50%;background:var(--gc);border:3px solid #fff;box-shadow:0 0 0 2px var(--gc)}
+.book{display:block;width:100%;border:0;background:transparent;padding:0;text-align:left}
+.cover{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:228px;border-radius:8px 18px 18px 8px;padding:18px 18px 18px 28px;color:#fff;
+  background:linear-gradient(140deg,var(--gc),var(--gc2));box-shadow:0 14px 26px rgba(40,30,10,.2),inset 10px 0 0 rgba(0,0,0,.14);transition:transform .2s,box-shadow .2s}
+.cover::before{content:"";position:absolute;top:0;bottom:0;left:13px;width:2px;background:rgba(255,255,255,.28)}
+.book:hover .cover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 20px 34px rgba(40,30,10,.26),inset 10px 0 0 rgba(0,0,0,.14)}
+.bg-emoji{position:absolute;right:-12px;bottom:-18px;font-size:110px;opacity:.16;transform:rotate(-12deg);pointer-events:none}
+.flag{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.book.locked .flag{background:rgba(0,0,0,.28);color:#fff}
+.avi-row{display:flex;align-items:center;gap:8px}
+.avi{font-weight:800;font-size:50px;line-height:.9}
+.pk{background:rgba(255,255,255,.22);border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
+.btitle{font-weight:800;font-size:22px;line-height:1.15;margin:12px 0 4px}
+.bsub{font-size:13px;font-weight:700;opacity:.88}
+.dests{display:flex;gap:6px;margin-top:auto;padding-top:16px}
+.dests span{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.book.locked .cover{filter:grayscale(.8);opacity:.55}
+.book.locked:hover .cover{transform:none}
+.book.ours .cover{outline:4px solid var(--lime);outline-offset:4px}
+.book-foot{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:800;font-size:14px;color:var(--ink-soft);min-height:20px}
+.book-foot .open{color:var(--purple)}
+
+/* ---------- verhalenlijst ---------- */
+.stories-screen{max-width:1000px;margin:0 auto}
+.book-hero{color:#fff;border-radius:0 0 40px 40px;margin-top:-18px;padding-top:30px;padding-bottom:34px;
+  background:linear-gradient(135deg,var(--gc),var(--gc2))}
+.book-hero>div{max-width:1000px;margin:0 auto}
+.bh-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.bh-cover{flex:none;width:112px;height:140px;border-radius:6px 16px 16px 6px;background:rgba(255,255,255,.16);box-shadow:inset 8px 0 0 rgba(0,0,0,.14),0 12px 24px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;justify-content:space-between;padding:12px 12px 12px 20px}
+.bh-cover b{font-size:34px;line-height:.9}
+.bh-cover span{font-size:40px;align-self:flex-end}
+.book-hero .eyebrow{color:rgba(255,255,255,.85)}
+.book-hero h1{color:#fff;font-size:42px;margin:6px 0 8px}
+.book-hero p{margin:0;font-size:18px;opacity:.92;max-width:560px;line-height:1.5}
+.back-link{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.95);color:var(--ink);border:0;border-radius:999px;padding:8px 16px;font-weight:800;margin-bottom:20px}
+.back-link:hover{background:#fff}
+.stories-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
+.stories-head h2{font-size:26px}
+.stories-head span{color:var(--ink-soft);font-weight:700}
+.story-list{display:grid;gap:16px}
+.story{display:block;background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:2px solid transparent;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.story:hover{transform:translateY(-3px);border-color:var(--purple)}
+.story-body{padding:24px 28px;display:flex;flex-direction:column;gap:12px}
+.story-body h3{font-size:28px}
+.story-body p{margin:0;color:var(--ink-soft);font-size:17px;line-height:1.5}
+.story-go{margin-top:4px;align-self:flex-start}
+.more-note{margin-top:18px;text-align:center;color:var(--ink-soft);font-weight:700;border:2px dashed var(--line);border-radius:18px;padding:16px}
+
+@media (max-width:980px){.year-track{grid-template-columns:repeat(2,minmax(0,1fr))}.year-track::before{display:none}.explain-card{grid-template-columns:1fr}}
+@media (max-width:700px){.brand-sub{display:none}.book-hero h1{font-size:32px}}
+@media (max-width:520px){.year-track{grid-template-columns:1fr}.books-head h1{font-size:34px}main{padding:12px 12px 40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" id="homeBtn" aria-label="Naar alle boekjes">
+    <div class="brand-logo" aria-hidden="true">📚</div>
+    <div><div class="brand-title">Leestrainer Boekenkast</div><div class="brand-sub">Concept-uitbreiding voor Estafette · groep 4 t/m 8</div></div>
+  </button>
+  <a class="portal-link" href="../">← Portaal</a>
+</header>
+<main id="app"></main>
+
+<script>
+/* ================================================================
+   DATA – groepen en boekjes zoals in ../wereldreis/.
+   Alleen E5 · Pakket A heeft verhalen; de rest is "binnenkort".
+   ================================================================ */
+const GROEP_COLORS={4:['#EB5A0A','#c44800'],5:['#0069B4','#004f88'],6:['#961982','#73105f'],7:['#4f9a1f','#3a7712'],8:['#00528d','#003a66']};
+const PERIODS=['Periode 1 · aug – okt','Periode 2 · nov – jan','Periode 3 · feb – mrt','Periode 4 · apr – jun'];
+
+const STORIES={
+  jumbo:{
+    id:'jumbo', title:'Jumbo een superster', emoji:'🐘',
+    teaser:'De olifant Jumbo werd wereldberoemd. Lees hardop over zijn reis van Afrika naar Parijs, Londen en Amerika, en beantwoord onderweg vier begripsvragen.',
+    href:'../lees-en-luister-begrip-jumbo-hybride/?van=boekenkast'
+  }
+};
+
+const BOOKS=[
+ {id:'M4A',groep:4,avi:'M4',pk:'A',title:'Op pad met dieren',icon:'🐾',preview:['🐻‍❄️','🦘','🐼']},
+ {id:'M4B',groep:4,avi:'M4',pk:'B',title:'Dierenvrienden',icon:'🐶',preview:['🐄','🦉','🐠']},
+ {id:'E4A',groep:4,avi:'E4',pk:'A',title:'Feest in de stad',icon:'🎈',preview:['🎡','🎪','🏰']},
+ {id:'E4B',groep:4,avi:'E4',pk:'B',title:'Op het water',icon:'⛵',preview:['🚢','🐳','🏝️']},
+ {id:'M5A',groep:5,avi:'M5',pk:'A',title:'Wonen en spelen',icon:'🏠',preview:['🏡','🛝','🏕️']},
+ {id:'M5B',groep:5,avi:'M5',pk:'B',title:'Weer of geen weer',icon:'🌦️',preview:['🌪️','🌈','❄️']},
+ {id:'E5A',groep:5,avi:'E5',pk:'A',title:'Dieren',icon:'🧭',stories:['jumbo']},
+ {id:'E5B',groep:5,avi:'E5',pk:'B',title:'Op avontuur',icon:'🗺️',preview:['🏔️','🏜️','🌊']},
+ {id:'M6A',groep:6,avi:'M6',pk:'A',title:'Slimme uitvinders',icon:'💡',preview:['🤖','🚲','✈️']},
+ {id:'M6B',groep:6,avi:'M6',pk:'B',title:'Sport en spel',icon:'⚽',preview:['🏟️','🏄','⛷️']},
+ {id:'E6A',groep:6,avi:'E6',pk:'A',title:'Wonderlijke dieren',icon:'🦎',preview:['🐙','🦥','🐧']},
+ {id:'E6B',groep:6,avi:'E6',pk:'B',title:'Diep in de oceaan',icon:'🐋',preview:['🐢','🪸','🦈']},
+ {id:'M7A',groep:7,avi:'M7',pk:'A',title:'Wonderen van de wereld',icon:'🌍',preview:['🌳','🏺','🌋']},
+ {id:'M7B',groep:7,avi:'M7',pk:'B',title:'Reis door de ruimte',icon:'🚀',preview:['🪐','🌙','🛰️']},
+ {id:'E7A',groep:7,avi:'E7',pk:'A',title:'Steden van de toekomst',icon:'🏙️',preview:['🌆','🚇','🌱']},
+ {id:'E7B',groep:7,avi:'E7',pk:'B',title:'Natuurkrachten',icon:'⚡',preview:['🌪️','🌊','⛈️']},
+ {id:'M8A',groep:8,avi:'M8',pk:'A',title:'Wereldburgers',icon:'🤝',preview:['🗣️','🏛️','🌐']},
+ {id:'M8B',groep:8,avi:'M8',pk:'B',title:'Media en nieuws',icon:'📰',preview:['📱','🎥','📻']},
+ {id:'E8A',groep:8,avi:'E8',pk:'A',title:'Grote ontdekkingen',icon:'🔭',preview:['🧬','🏺','🧭']},
+ {id:'E8B',groep:8,avi:'E8',pk:'B',title:'Op naar de brugklas',icon:'🎒',preview:['🏫','📚','🚲']}
+];
+const BOOK_BY=Object.fromEntries(BOOKS.map(b=>[b.id,b]));
+const bookLabel=b=>`${b.avi} · Pakket ${b.pk}`;
+
+/* ================================================================
+   HULP
+   ================================================================ */
+const $=(sel,root=document)=>root.querySelector(sel);
+const app=$('#app');
+const state={pickGroep:5};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let toastTimer;
+function toast(msg){ let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)} t.textContent=msg; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.remove(),2600); }
+
+/* ================================================================
+   ROUTER – #E5A opent de verhalenlijst van dat boekje
+   ================================================================ */
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const b=BOOK_BY[id];
+  window.scrollTo({top:0});
+  if(b && b.stories){ state.pickGroep=b.groep; renderStories(b); }
+  else renderBooks();
+}
+window.addEventListener('hashchange',route);
+$('#homeBtn').onclick=()=>{ location.hash=''; };
+
+/* ================================================================
+   SCHERM 1 – groepen en boekjes
+   ================================================================ */
+function renderBooks(){
+  document.title='Leestrainer Boekenkast – kies je boekje';
+  app.innerHTML=`<section class="books-screen"><div class="books-band bleed">
+    <div class="books-head"><div><div class="eyebrow">Jouw Estafette-boek</div><h1>Kies je leesboek</h1>
+      <p class="books-sub">Welk boek lees jij nu in de klas? Open het boekje en kies een verhaal om te lezen.</p></div>
+      <button class="tool" id="helpBtn" aria-expanded="false">❓ Hoe werken de niveaus?</button></div>
+    <div class="explain-card hidden" id="explain">
+      <div class="ex-item"><span class="ex-badge" style="background:#0069B4">M5</span><div><b>M = midden, E = eind</b><span>Het cijfer is je groep. M5 lees je halverwege groep 5, E5 aan het eind van groep 5.</span></div></div>
+      <div class="ex-item"><span class="ex-badge" style="background:#961982">A·B</span><div><b>Pakket A en pakket B</b><span>In pakket A leer je de leesmoeilijkheden van een niveau. In pakket B komt dezelfde leerstof nog een keer terug.</span></div></div>
+      <div class="ex-item"><span class="ex-badge" style="background:#4f9a1f">8 wk</span><div><b>Elk boek duurt 8 weken</b><span>Zo lees je in één schooljaar vier boeken: M-A, M-B, E-A en E-B.</span></div></div>
+    </div>
+    <div class="groep-tabs" role="tablist" aria-label="Kies je groep">${[4,5,6,7,8].map(n=>`<button class="groep-tab" data-g="${n}" role="tab">Groep ${n}</button>`).join('')}</div></div>
+    <div class="year-track" id="track"></div>
+  </section>`;
+  const drawTrack=()=>{
+    const g=state.pickGroep, [c1,c2]=GROEP_COLORS[g];
+    app.querySelectorAll('.groep-tab').forEach(t=>{ const on=+t.dataset.g===g; t.classList.toggle('on',on); t.setAttribute('aria-selected',on); });
+    const track=$('#track'); track.style.setProperty('--gc',c1); track.style.setProperty('--gc2',c2);
+    track.innerHTML=BOOKS.filter(b=>b.groep===g).map((b,i)=>{
+      const ready=!!b.stories;
+      const st=ready?b.stories.map(id=>STORIES[id]):[];
+      const dests=ready?st.map(x=>`<span title="${esc(x.title)}">${x.emoji}</span>`).join(''):b.preview.map(e=>`<span>${e}</span>`).join('');
+      const count=ready?`${st.length} ${st.length===1?'verhaal':'verhalen'}`:'3 verhalen';
+      return `<div class="slot"><div class="period"><span class="pdot"></span>${PERIODS[i]}</div>
+        <button class="book ${ready?'ours':'locked'}" data-id="${b.id}" aria-label="Leesboek ${bookLabel(b)}: ${esc(b.title)}${ready?'':' (binnenkort)'}">
+          <div class="cover"><span class="bg-emoji">${b.icon}</span>
+            ${ready?'<span class="flag">📖 Open</span>':'<span class="flag">🔒 Binnenkort</span>'}
+            <div class="avi-row"><span class="avi">${b.avi}</span><span class="pk">Pakket ${b.pk}</span></div>
+            <div class="btitle">${esc(b.title)}</div><div class="bsub">${b.pk==='A'?'Nieuwe leerstof':'Herhaling'} · ${count}</div>
+            <div class="dests">${dests}</div></div>
+          <div class="book-foot">${ready?'<span class="open">Bekijk de verhalen →</span>':'<span>Komt later in het prototype</span>'}</div>
+        </button></div>`; }).join('');
+    track.querySelectorAll('.book').forEach(btn=>btn.onclick=()=>chooseBook(btn.dataset.id));
+  };
+  drawTrack();
+  app.querySelectorAll('.groep-tab').forEach(t=>t.onclick=()=>{ state.pickGroep=+t.dataset.g; drawTrack(); });
+  $('#helpBtn').onclick=()=>{ const e=$('#explain'), open=e.classList.toggle('hidden'); $('#helpBtn').setAttribute('aria-expanded',!open); };
+}
+function chooseBook(id){
+  const b=BOOK_BY[id];
+  if(!b.stories){ toast(`📚 ${bookLabel(b)} is nog niet klaar in dit prototype. Kies het boekje zonder slotje.`); return; }
+  location.hash=id;
+}
+
+/* ================================================================
+   SCHERM 2 – verhalenlijst van één boekje
+   ================================================================ */
+function renderStories(b){
+  document.title=`${bookLabel(b)} · ${b.title} – Leestrainer Boekenkast`;
+  const [c1,c2]=GROEP_COLORS[b.groep];
+  const st=b.stories.map(id=>STORIES[id]);
+  app.innerHTML=`<section class="book-hero bleed" style="--gc:${c1};--gc2:${c2}"><div>
+      <button class="back-link" id="backBooks">← Alle boekjes</button>
+      <div class="bh-row"><div class="bh-cover" aria-hidden="true"><b>${b.avi}</b><span>${b.icon}</span></div>
+        <div><div class="eyebrow">Groep ${b.groep} · ${bookLabel(b)}</div><h1>${esc(b.title)}</h1>
+        <p>Kies een verhaal uit dit boekje. Je leest het hardop en de leestrainer leest met je mee.</p></div></div>
+    </div></section>
+    <section class="stories-screen">
+      <div class="stories-head"><h2>Verhalen in dit boekje</h2><span>${st.length} ${st.length===1?'verhaal':'verhalen'}</span></div>
+      <div class="story-list">${st.map(s=>`<a class="story" href="${s.href}">
+        <div class="story-body"><h3>${esc(s.title)}</h3><p>${esc(s.teaser)}</p>
+          <span class="btn btn-primary story-go">Lees dit verhaal →</span></div></a>`).join('')}</div>
+      <div class="more-note">✨ Meer verhalen uit dit boekje komen later in het prototype.</div>
+    </section>`;
+  $('#backBooks').onclick=()=>{ location.hash=''; };
+}
+
+route();
+</script>
+</body>
+</html>
