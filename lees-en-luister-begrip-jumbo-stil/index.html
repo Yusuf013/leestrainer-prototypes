@@ -315,8 +315,10 @@ body.imm.no-anim:not(.gate-mini) .text-card{
 }
 
 /* ================= STILSTAANDE ONDERTITELS (twee zinnen, wissel met fade) ================= */
-body.imm.still:not(.gate-mini) .text-card{overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-body.imm.still:not(.gate-mini) .text{padding-top:0!important;padding-bottom:3vh!important;width:100%;transition:opacity .24s ease}
+body.imm.still:not(.gate-mini) .text-card{height:var(--still-h,44%);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:none;mask-image:none}
+body.imm.still.no-anim:not(.gate-mini) .text-card{justify-content:center;height:100%}
+body.imm.still:not(.gate-mini) .text{padding-top:0!important;padding-bottom:max(18px,4.5vh)!important;width:100%;transition:opacity .24s ease;font-size:calc(clamp(24px,3vw,46px) * var(--sfs,1))}
+body.imm.still:not(.gate-mini) .line.blk.hid{display:none}
 body.imm.still:not(.gate-mini) .text.swap{opacity:0}
 body.imm.still:not(.gate-mini) .line{display:none}
 body.imm.still:not(.gate-mini) .line.blk{display:block;opacity:1;transform:none}
@@ -1475,7 +1477,7 @@ const REDUCE={
   statue:w=>{ w.mode='statue'; w.loops={}; }
 };
 function worldAt(p){ const w=WORLD0(); for(let i=0;i<p&&i<TOK.length;i++) TOK[i].cues.forEach(c=>REDUCE[c]&&REDUCE[c](w)); return w; }
-function syncWorld(){
+function syncWorld(){ clearTimeout(St.ft); St.ft=setTimeout(()=>{ if(SET.still) fitStill(); },1050);
   const w=S.world;
   scene.classList.remove('m-africa','m-paris','m-london','m-sea','m-circus','m-track','m-statue');
   scene.classList.add('m-'+w.mode);
@@ -1646,7 +1648,36 @@ function makeBlocks(){
     else { St.blocks.push([i]); i++; }
   }
 }
-function showBlock(b){ [...$('text').children].forEach((l,i)=>l.classList.toggle('blk',St.blocks[b].includes(i))); }
+function showBlock(b){ [...$('text').children].forEach((l,i)=>{ l.classList.toggle('blk',St.blocks[b].includes(i)); l.classList.remove('hid'); }); fitStill(); }
+/* Tekst nooit over de scène: het tekstvlak begint net onder het laagste zichtbare
+   figuur (Jumbo, boot, standbeeld, ruiters), live gemeten per scène en per scherm.
+   De tekst staat onderaan in het vlak. Past een blok niet, dan eerst één zin
+   tegelijk; past dat nog niet, dan wordt de letter iets kleiner (min. 70%). */
+const SAFE_SEL=['#jumbo','#shipGroup','#statueGroup','#riders','#circusBlanket'];
+const SAFE_GAP=22, MIN_TEXT=.34;
+function sceneBottom(){
+  let ob=0;
+  SAFE_SEL.forEach(sel=>{ const e=document.querySelector(sel); if(!e) return;
+    if(parseFloat(getComputedStyle(e).opacity)<.05) return;
+    const r=e.getBoundingClientRect(); if(r.height>0 && r.bottom<innerHeight) ob=Math.max(ob,r.bottom); });
+  return ob;
+}
+function fitStill(){
+  const body=document.body; if(!SET.still || !body.classList.contains('imm') || body.classList.contains('gate-mini')) return;
+  const card=$('textCard'), box=$('text'); let cardH;
+  if(SET.anim){
+    const ob=sceneBottom();
+    const top=Math.min(innerHeight*(1-MIN_TEXT), ob? ob+SAFE_GAP : innerHeight*.56);
+    cardH=Math.round(innerHeight-top); card.style.setProperty('--still-h',cardH+'px');
+  } else { card.style.removeProperty('--still-h'); cardH=innerHeight; }
+  const pad=parseFloat(getComputedStyle(box).paddingBottom)||0, avail=cardH-pad-8;
+  box.style.removeProperty('--sfs');
+  const blk=[...box.querySelectorAll('.line.blk')];
+  blk.forEach(l=>l.classList.remove('hid'));
+  const h=()=>blk.filter(l=>!l.classList.contains('hid')).reduce((a,l)=>a+l.offsetHeight,0);
+  if(h()>avail && blk.length>1) blk.forEach(l=>l.classList.toggle('hid',!l.classList.contains('active')));
+  for(let f=.95; h()>avail && f>=.7; f-=.05) box.style.setProperty('--sfs',f.toFixed(2));
+}
 function stillLyrics(si,instant){
   if(!St.blocks) makeBlocks();
   const card=$('textCard'), box=$('text'); cancelLyricsAnim(); if(Ly.browsing) setLyricsBrowsing(false);
@@ -1663,7 +1694,7 @@ function updateLyrics({instant=false,resume=false}={}){
   const p=Math.max(0,Math.min(S.pos,TOK.length-1)), si=TOK[p].si, lines=[...box.children];
   lines.forEach((l,i)=>{ l.classList.toggle('active',i===si); l.classList.toggle('past',i<si); l.classList.toggle('next',i===si+1); l.classList.toggle('later',i>si+1); });
   if(SET.still){ stillLyrics(si,instant); return; }
-  St.cur=-1; lines.forEach(l=>l.classList.remove('blk')); $('text').classList.remove('swap');
+  St.cur=-1; lines.forEach(l=>l.classList.remove('blk','hid')); $('text').classList.remove('swap'); $('textCard').style.removeProperty('--still-h'); $('text').style.removeProperty('--sfs');
   const target=getActiveTargetTop();
   if(resume && Ly.browsing) setLyricsBrowsing(false);
   if(Ly.browsing){
