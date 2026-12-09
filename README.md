@@ -35,6 +35,7 @@ leestrainer-prototypes/
 ├── lees-en-luister-begrip-jumbo-hybride/    Hybride variant (donkere ondertitels + warm licht prentenboek-glas)
 ├── lees-en-luister-novo/        Prototype: leesmotivatie, spraakherkenning van Novo (opdrachtgever)
 ├── token-server/                Cloudflare Worker die de Novo-API-sleutel geheim houdt
+├── leestrainer-studio/          Visuele authoring-tool (Vite/React) voor prototypes en assets
 ├── docs/
 │   ├── plan-samenvoegen.md      Plan om de prototypes tot één geheel te maken
 │   ├── testplan-jumbo-bieb.md   Testplan voor guerrilla-onderzoek met Jumbo in de bibliotheek
