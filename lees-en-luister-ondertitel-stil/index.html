@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lees &amp; Luister – stilstaande ondertitels</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#961982; --purple-2:#7c1269; --zblue:#0069B4; --zblue-2:#00528d; --sky:#D9F1FB; --mint:#A6DEC1; --lime:#93D00F; --orange:#EB5A0A;
+  --ink:#2f2f36; --ink-soft:#6a6a72; --line:#E3E3E3; --sand:#F6F6F6; --rs:27px;
+  --shadow:0 10px 30px rgba(30,30,40,.08),0 2px 6px rgba(30,30,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f3f7fa;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #f0a945;outline-offset:2px}
+h1,h2{color:var(--zblue);margin:0;line-height:1.1;font-weight:900}
+.hidden{display:none!important}
+
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:var(--purple);color:#fff}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:42px;height:42px;border-radius:13px;background:#fff;display:grid;place-items:center;font-size:22px}
+.brand-title{font-weight:900;font-size:20px;line-height:1}
+.brand-sub{font-size:12.5px;font-weight:700;opacity:.85}
+.top-actions{display:flex;gap:8px}
+.pill{border:0;background:#fff;color:var(--purple);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
+.pill:hover{background:#fbf3fa}
+
+.stage{height:calc(100vh - 68px);display:flex;flex-direction:column;max-width:1120px;margin:0 auto;padding:14px 18px 14px}
+.scene-wrap{position:relative;flex:none;height:clamp(200px,40vh,430px);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#bfe3f2}
+.scene-wrap svg{width:100%;height:100%;display:block}
+.scene-wrap svg *{transition:opacity 1.2s ease, transform 1.6s cubic-bezier(.4,0,.2,1), fill 1.5s}
+#layRiver,#layJungle,#boat,#okki,#frontWave,#stormSky{transform-box:view-box}
+.m-start #layJungle,.m-water #layJungle{opacity:0}
+.m-jungle #layRiver{opacity:0}
+.m-end #layJungle{opacity:.55}
+#boat{transform:translate(560px,0)}
+.m-water #boat,.m-jungle #boat{transform:translate(1250px,0)}
+.m-end #boat{transform:translate(650px,0)}
+#okki{transform:translate(640px,262px) scale(.62)}
+.m-water #okki{transform:translate(430px,338px) scale(.7)}
+.m-jungle #okki{transform:translate(360px,322px) scale(.85)}
+.m-end #okki{transform:translate(470px,300px) scale(.75)}
+#okkiBody.shake{animation:shake .45s 3}
+@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+#stormSky{opacity:0}
+.storm #stormSky{opacity:.75}
+.rain{position:absolute;inset:-40px;pointer-events:none;opacity:0;transition:opacity 1.5s;
+  background-image:repeating-linear-gradient(105deg,rgba(255,255,255,.0) 0 14px,rgba(220,235,255,.55) 14px 15px,rgba(255,255,255,0) 15px 34px);
+  background-size:200px 200px;animation:rain .35s linear infinite}
+.raining .rain{opacity:1}
+@keyframes rain{to{background-position:-60px 200px}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash 1s}
+@keyframes flash{0%,100%{opacity:0}8%{opacity:.85}16%{opacity:.1}24%{opacity:.6}40%{opacity:0}}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx span{position:absolute;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.bubble{position:absolute;background:#fff;color:var(--purple);font-weight:900;border-radius:16px;padding:6px 14px;font-size:clamp(18px,2.6vw,30px);box-shadow:0 6px 16px rgba(0,0,0,.2);animation:bub 1.8s forwards;letter-spacing:1px}
+@keyframes bub{0%{transform:scale(.3) rotate(-10deg);opacity:0}15%{transform:scale(1.1) rotate(-4deg);opacity:1}25%{transform:scale(1) rotate(-4deg)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px) rotate(-4deg)}}
+.a-swing{animation:swing 3s ease-in-out forwards}
+@keyframes swing{0%{transform:translate(-80px,-60px) rotate(-30deg);opacity:0}15%{opacity:1}50%{transform:translate(40vw,10px) rotate(20deg)}100%{transform:translate(85vw,-80px) rotate(-20deg);opacity:0}}
+.a-fly{animation:fly 3.4s linear forwards}
+@keyframes fly{0%{transform:translate(105vw,0) scaleX(1)}25%{transform:translate(75vw,-30px)}50%{transform:translate(45vw,10px)}75%{transform:translate(20vw,-25px)}100%{transform:translate(-120px,5px);}}
+.a-flyr{animation:flyr 3s linear forwards}
+@keyframes flyr{0%{transform:translate(-80px,0)}50%{transform:translate(50vw,-40px)}100%{transform:translate(110vw,-10px)}}
+.a-hop{animation:hop 2.6s ease-in-out forwards}
+@keyframes hop{0%{transform:translateY(40px);opacity:0}15%{transform:translateY(0);opacity:1}30%{transform:translate(20px,-40px)}45%{transform:translate(40px,0)}60%{transform:translate(60px,-35px)}75%{transform:translate(80px,0);opacity:1}100%{transform:translate(90px,10px);opacity:0}}
+.a-pop{animation:popfx 1.6s ease-out forwards}
+@keyframes popfx{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.2);opacity:1}100%{transform:scale(1) translateY(-30px);opacity:0}}
+.a-confetti{animation:conf 2.6s ease-in forwards}
+@keyframes conf{0%{transform:translateY(-40px) rotate(0);opacity:1}100%{transform:translateY(110%) rotate(540deg);opacity:0}}
+
+.text-card{position:relative;flex:1;min-height:0;margin-top:-14px;background:#fff;border-radius:26px;box-shadow:var(--shadow);overflow:auto;padding:36px clamp(20px,5vw,64px) 30px;scroll-behavior:smooth}
+.story-title{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px;color:var(--purple);margin-bottom:8px}
+.text{font-size:var(--rs);line-height:1.95;max-width:30em}
+.w{position:relative;color:#8a8a96;border-radius:8px;padding:1px 3px;margin:0 -1px;transition:color .25s,background .25s,box-shadow .25s;cursor:pointer}
+.w.read{color:var(--ink)}
+.w.cur{color:var(--zblue-2);background:var(--sky);box-shadow:inset 0 -4px 0 var(--purple)}
+.w.stuck{animation:stuck 1s ease-in-out infinite}
+@keyframes stuck{50%{background:#fff0b3}}
+.w .ico{display:none;position:absolute;top:-.95em;left:50%;transform:translateX(-50%);font-size:.62em}
+.w.fired .ico{display:block;animation:popico .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popico{from{transform:translateX(-50%) scale(0)}}
+.w.cue{text-decoration:underline dotted transparent;text-underline-offset:6px;text-decoration-thickness:2px}
+body.preview-cues .w.cue{text-decoration-color:rgba(150,25,130,.55)}
+body.preview-cues .w.cue .ico{display:block;opacity:.45;filter:saturate(.6)}
+body.preview-cues .w.cue.fired .ico{opacity:1;filter:none}
+/* instellingen */
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.tg{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13.5px;color:var(--ink-soft);white-space:nowrap}
+.tg:hover{border-color:var(--zblue)}
+.tg.on{background:var(--sky);border-color:var(--zblue);color:var(--zblue-2)}
+.choose{background:var(--sand);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.choose b{display:block;margin-bottom:8px;font-size:15px}
+.vol input:disabled{opacity:.35}
+/* woordmenu */
+.wordmenu{position:absolute;z-index:6;display:flex;gap:6px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 28px rgba(30,30,40,.22);animation:pop .18s ease-out}
+.wordmenu button{border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:15px;background:var(--sand);white-space:nowrap}
+.wordmenu button:first-child{background:var(--purple);color:#fff}
+.wordmenu button:hover{filter:brightness(.95)}
+/* animaties uit */
+body.no-anim .scene-wrap{display:none}
+body.no-anim .text-card{margin-top:0}
+body.no-anim .fx,body.no-anim .flash{display:none}
+body.no-anim .rain{display:none}
+body.no-anim .scene-wrap svg *{transition:none!important}
+body.no-anim #okkiBody{animation:none!important}
+body.no-anim .w.stuck{animation:none;background:#fff0b3}
+body.no-anim .w.fired .ico{animation:none}
+
+.controls{flex:none;margin-top:12px;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:10px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mic{width:62px;height:62px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:26px;display:grid;place-items:center;flex:none;position:relative;box-shadow:0 6px 16px rgba(150,25,130,.35)}
+.mic:hover{background:var(--purple-2)}
+.mic[disabled]{background:#c9c9cf;box-shadow:none;cursor:not-allowed}
+.mic.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--purple);animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.3);opacity:0}}
+.status{flex:1;min-width:200px}
+.status b{display:block;font-size:16px}
+.status small{display:block;color:var(--ink-soft);font-size:13.5px;font-weight:700;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46ch}
+.prog{height:8px;border-radius:99px;background:var(--sand);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:800;padding:9px 16px;font-size:15px}
+.btn:hover{background:#fbf3fa}
+.btn.primary{background:var(--purple);color:#fff}
+.btn.primary:hover{background:var(--purple-2)}
+.btn.small{padding:6px 12px;font-size:13.5px;border-width:2px}
+.vol{display:flex;align-items:center;gap:6px;font-size:18px}
+.vol input{width:90px;accent-color:var(--purple)}
+select{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;color:var(--ink)}
+
+.modal{position:fixed;inset:68px 0 0 0;background:rgba(40,10,40,.45);display:grid;place-items:center;padding:18px;z-index:20;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.card{background:#fff;border-radius:28px;max-width:640px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden;animation:pop .3s cubic-bezier(.2,1.4,.4,1);max-height:100%;overflow:auto}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.card-top{background:var(--sky);padding:22px 28px 18px;display:flex;gap:16px;align-items:center}
+.card-top .big{font-size:64px;line-height:1}
+.eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px;color:var(--purple)}
+.card h1{font-size:34px;margin-top:4px}
+.card-body{padding:22px 28px 26px}
+.card-body p{font-size:17px;line-height:1.55;margin:0 0 16px;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.step{background:var(--sand);border-radius:16px;padding:12px;text-align:center;font-weight:800;font-size:14.5px}
+.step span{display:block;font-size:30px;margin-bottom:4px}
+.tip{display:flex;gap:10px;align-items:flex-start;background:#eef8dc;color:#2f6a0d;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;margin-bottom:18px}
+.warn{background:#fdeee4;color:#a3420a}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .btn{padding:12px 20px;font-size:16.5px}
+.linkish{background:none;border:0;color:var(--ink-soft);font-weight:800;text-decoration:underline;padding:8px 4px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--sand);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--zblue);font-weight:900}
+.stat span{font-size:13px;font-weight:800;color:var(--ink-soft)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.badge{display:flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;background:var(--sky);font-weight:800;font-size:14px}
+.badge.miss{background:var(--sand);opacity:.5}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2f2f36;color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;z-index:40;max-width:92vw;box-shadow:var(--shadow)}
+.hint-row{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-soft);font-weight:700}
+.hint-row input{accent-color:var(--purple)}
+
+/* ================= ONDERTITEL-MODUS (zoals songteksten in Spotify/Apple Music) ================= */
+body.imm .topbar{display:none}
+body.imm .stage{position:fixed;inset:0;max-width:none;height:100vh;height:100dvh;padding:0;background:radial-gradient(circle at 30% 20%,#3b1d5a,#0d1220 70%)}
+body.imm .scene-wrap{position:absolute;inset:0;height:auto;border-radius:0;box-shadow:none;background:#0d1a1a}
+body.imm .fx{inset:0 0 32% 0}
+body.imm .text-card{position:absolute;left:0;right:0;bottom:0;height:38%;margin:0;border-radius:0;box-shadow:none;overflow:hidden;padding:0 clamp(20px,9vw,160px);
+  background:linear-gradient(to bottom,rgba(6,12,16,0) 0,rgba(6,12,16,.55) 30%,rgba(6,12,16,.82) 100%);scroll-behavior:auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 100%)}
+body.imm .story-title{display:none}
+body.imm .text{position:relative;max-width:1100px;margin:0 auto;font-size:clamp(26px,3.3vw,50px);line-height:1.3;font-weight:900;text-shadow:0 2px 14px rgba(0,0,0,.5);transition:transform .75s cubic-bezier(.22,.8,.2,1);will-change:transform}
+body.imm .line{padding:.12em 0 .38em;transform-origin:left center;transition:opacity .55s,filter .55s,transform .55s}
+body.imm .line.past{opacity:.25;filter:blur(1.5px);transform:scale(.9)}
+body.imm .line.next{opacity:.4;transform:scale(.9)}
+body.imm .line.later{opacity:.2;filter:blur(2px);transform:scale(.86)}
+body.imm .line:not(.active) .w{color:#fff;background:none;box-shadow:none}
+body.imm .w{color:rgba(255,255,255,.62);padding:0 .08em;border-radius:10px}
+body.imm .w.read{color:#fff}
+body.imm .w.cur{color:#fff;background:rgba(150,25,130,.6);box-shadow:inset 0 -.14em 0 #93D00F}
+body.imm .w.stuck{animation:stuckD 1s ease-in-out infinite}
+@keyframes stuckD{50%{background:rgba(240,169,69,.75)}}
+body.imm.no-anim .text-card{height:100%;background:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 75%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 75%,transparent 100%)}
+body.imm .modal{inset:0}
+body.imm .controls{position:fixed;top:12px;left:12px;right:12px;margin:0;padding:0;background:transparent;box-shadow:none;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;z-index:12;pointer-events:none}
+body.imm .controls>*{pointer-events:auto}
+body.imm .controls .grow{flex:1;pointer-events:none}
+body.imm .mic{width:54px;height:54px;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+body.imm .status{flex:0 1 auto;min-width:0;max-width:min(56vw,560px);background:rgba(10,14,24,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:16px;padding:8px 14px}
+body.imm .status b{font-size:15px}
+body.imm .status small{color:rgba(255,255,255,.8);max-width:none}
+body.imm .prog{position:fixed;top:0;left:0;right:0;height:4px;margin:0;border-radius:0;background:rgba(255,255,255,.15)}
+.pill-ic{display:none}
+body.imm .pill-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:rgba(10,14,24,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:20px}
+body.imm .pill-ic:hover{background:rgba(10,14,24,.7)}
+.ctl-row{display:none}
+body.imm .ctl{display:none;position:absolute;top:62px;right:0;width:min(360px,92vw);flex-direction:column;align-items:stretch;gap:10px;background:rgba(14,16,28,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:14px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+body.imm .controls.open .ctl{display:flex}
+body.imm .ctl-row{display:flex;gap:8px}
+body.imm .ctl .toggles{flex-direction:column}
+body.imm .ctl .tg{text-align:left}
+body.imm .wordmenu{position:fixed;z-index:30}
+@media (max-width:640px){ body.imm .status{max-width:44vw} body.imm .status small{display:none} body.imm .text-card{height:44%} }
+
+/* woordpoort tijdens de ondertitel-modus: de scène is al schermvullend */
+body.imm.gate-on .text-card,body.imm.gate-on .controls{opacity:0;pointer-events:none;transition:opacity .35s}
+body.imm .text-card,body.imm .controls{transition:opacity .35s}
+body.imm .gate{z-index:8;padding:clamp(16px,3vw,36px) clamp(16px,4vw,48px)}
+body.imm .lock{font-size:.7em}
+
+/* ================= STILSTAANDE ONDERTITELS (feedback Zwijsen) =================
+   Rustig leesvlak: egale donkere band zonder illustratie erachter, duidelijke rand,
+   hoog contrast en geen bewegende tekst. */
+body.imm.still .text-card{height:40%;background:#0b1719;border-top:3px solid rgba(255,255,255,.14);-webkit-mask-image:none;mask-image:none;display:flex;flex-direction:column;justify-content:center}
+body.imm.still .fx{inset:0 0 40% 0}
+body.imm.still .text{transition:opacity .24s ease;transform:none!important;text-shadow:none;font-size:clamp(24px,2.9vw,44px);line-height:1.4;width:100%}
+body.imm.still .text.swap{opacity:0}
+body.imm.still .line{display:none;opacity:1!important;filter:none!important;transform:none!important;padding:.05em 0 .25em}
+body.imm.still .line.blk{display:block}
+body.imm.still .w,body.imm.still .w.read,body.imm.still .line:not(.active) .w{color:#fff}
+body.imm.still .w.cur{background:rgba(150,25,130,.85);box-shadow:inset 0 -.14em 0 #93D00F}
+body.imm.still.no-anim .text-card{height:100%;border-top:0;background:radial-gradient(circle at 30% 20%,#3b1d5a,#0d1220 70%)}
+@media (max-width:640px){ body.imm.still .text-card{height:46%} body.imm.still .fx{inset:0 0 46% 0} }
+
+@media (max-width:760px){
+  :root{--rs:22px}
+  .brand-sub{display:none}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .vol input{width:70px}
+  .scene-wrap{height:clamp(170px,30vh,300px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ================= POORTEN (woordopdrachten in het verhaal) ================= */
+.lock{display:inline-block;font-size:.72em;margin:0 2px 0 4px;vertical-align:.12em;transition:transform .4s}
+.lock.open{transform:scale(1.15) rotate(-8deg)}
+.scene-wrap.gate-anim{transition:top .6s cubic-bezier(.4,0,.2,1),left .6s cubic-bezier(.4,0,.2,1),width .6s cubic-bezier(.4,0,.2,1),height .6s cubic-bezier(.4,0,.2,1),border-radius .6s}
+.scene-wrap.gate-big{position:fixed!important;z-index:30;margin:0}
+.gate{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;gap:10px;padding:clamp(12px,2.6vw,28px);opacity:0;transition:opacity .35s;font-family:inherit}
+.gate.show{opacity:1}
+.gate::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,30,.28),rgba(20,10,30,.05) 40%,rgba(20,10,30,.22));pointer-events:none;z-index:-1}
+.gate.dark::before{background:radial-gradient(circle at 62% 56%,rgba(10,25,45,.25),rgba(4,8,22,.86) 70%)}
+.gate-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gate-say{max-width:min(720px,100%);background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2);display:flex;gap:12px;align-items:center;font-size:clamp(16px,2vw,22px);font-weight:700;line-height:1.35;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.gate-say .who{font-size:clamp(34px,4vw,46px);line-height:1}
+.gate-say b{color:var(--purple)}
+.gate-bag{background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.gate-arena{position:relative;flex:1;min-height:170px}
+.actor{position:absolute;background:none;border:0;padding:0;line-height:1;font-size:clamp(52px,7.5vw,100px);cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));touch-action:none;user-select:none;-webkit-user-select:none}
+.actor:focus-visible,.snd-card button:focus-visible{outline:4px solid #f0a945;outline-offset:6px;border-radius:16px}
+.actor.wrong{opacity:.35;filter:grayscale(1);pointer-events:none}
+.actor.hint::after{content:'';position:absolute;inset:-16px;border-radius:50%;border:5px solid #ffd54a;box-shadow:0 0 24px #ffd54a;animation:hintpulse 1s ease-in-out infinite}
+@keyframes hintpulse{50%{transform:scale(1.12);opacity:.5}}
+.actor.right{animation:yay .7s cubic-bezier(.2,1.6,.4,1)!important}
+@keyframes yay{40%{transform:scale(1.35) rotate(-10deg)}}
+.actor.shake{animation:gshake .45s}
+@keyframes gshake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* drie apen */
+.g-swing{transform-origin:50% -150px;animation:gswing 2.4s ease-in-out infinite}
+.g-swing::before{content:'';position:absolute;bottom:88%;left:50%;width:4px;height:150px;margin-left:-2px;background:linear-gradient(#3d6b2a,#6a9f45);border-radius:2px}
+@keyframes gswing{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}}
+.g-sit{animation:gbob 3s ease-in-out infinite}
+.g-sit::after{content:'';position:absolute;top:82%;left:-30%;width:160%;height:12px;background:#7a5230;border-radius:8px;z-index:-1}
+@keyframes gbob{50%{transform:translateY(-4px)}}
+.g-run{animation:grun 3.2s linear infinite}
+@keyframes grun{0%{transform:translateX(-60px)}48%{transform:translateX(60px)}52%{transform:translateX(60px) scaleX(-1)}96%{transform:translateX(-60px) scaleX(-1)}100%{transform:translateX(-60px)}}
+.g-hide{opacity:0}
+/* geluiden */
+.snds{position:absolute;inset:auto 0 6% 0;display:flex;justify-content:center;gap:clamp(10px,2.5vw,22px);flex-wrap:wrap}
+.snd-card{background:#fff;border-radius:22px;padding:14px 14px 12px;width:clamp(140px,18vw,190px);text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.22);transition:opacity .3s,transform .3s}
+.snd-card .play{display:block;width:100%;border:0;background:var(--sky);border-radius:16px;padding:12px 0 8px;font-size:clamp(34px,4vw,46px);cursor:pointer}
+.snd-card .play.playing{animation:gbob .5s infinite}
+.snd-card .lbl{display:block;font-weight:800;margin:8px 0;font-size:15px}
+.snd-card .pick{width:100%;border:2px solid var(--purple);border-radius:999px;background:#fff;color:var(--purple);font-weight:800;padding:8px 0;cursor:pointer;font-size:15px}
+.snd-card .pick:disabled{opacity:.4;cursor:default}
+.snd-card.wrong{opacity:.4;filter:grayscale(1)}
+.snd-card.right{transform:scale(1.08);box-shadow:0 0 0 5px #93D00F,0 10px 26px rgba(0,0,0,.22)}
+.snd-card.hint{box-shadow:0 0 0 5px #ffd54a,0 0 26px #ffd54a}
+/* slepen */
+.drop{position:absolute;width:clamp(110px,13vw,150px);height:clamp(110px,13vw,150px);border-radius:50%;border:5px dashed rgba(255,255,255,.85);display:grid;place-items:center;font-size:clamp(44px,5vw,64px);background:rgba(255,255,255,.12);transform:translate(-50%,-50%);cursor:pointer;color:#fff}
+.drop.over{background:rgba(255,255,255,.35);border-style:solid}
+.drop.filled{border-color:#93D00F;background:rgba(147,208,15,.25)}
+.tray{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;gap:clamp(18px,6vw,60px)}
+.tray .actor{position:relative;transition:transform .3s}
+.tray .actor.dragging{transition:none;z-index:9;filter:drop-shadow(0 16px 16px rgba(0,0,0,.4))}
+.wave{position:absolute;border:3px solid rgba(255,255,255,.7);border-radius:50%;width:60px;height:60px;transform:translate(-50%,-50%);animation:wave 1.4s ease-out forwards;pointer-events:none}
+@keyframes wave{to{width:260px;height:260px;opacity:0}}
+/* onderbalk */
+.gate-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gate-fb{flex:1;min-width:220px;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(15px,1.7vw,18px);line-height:1.4;min-height:46px;display:flex;align-items:center;gap:8px}
+.gate-fb.good{background:#effbd9;color:#2d5a05}
+.gate-fb.say{background:#fff7d6}
+.gate-fb .word{font-size:1.35em;color:var(--purple);font-weight:900;letter-spacing:.5px}
+.gate-foot .btn{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.gate .boom{position:absolute;pointer-events:none;font-size:34px;z-index:8}
+.mic-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e53935;animation:hintpulse 1s infinite}
+body.gate-on .toast{bottom:96px}
+/* popup-weergave */
+#gateModal .card{max-width:820px}
+.gate-stage{position:relative;height:min(62vh,470px);background:linear-gradient(180deg,#bfe3f2 0%,#d9f1fb 45%,#a6dec1 100%);border-radius:0}
+.gate-stage.dark{background:linear-gradient(180deg,#22344d,#3a5b4a)}
+</style>
+</head>
+<body class="imm">
+<header class="topbar">
+  <div class="brand"><div class="brand-logo">🎧</div><div><div class="brand-title">Lees & Luister</div><div class="brand-sub">Concept: hardop lezen + woordopdrachten</div></div></div>
+  <div class="top-actions"><button class="pill" id="restartTop">↺ Opnieuw</button><button class="pill" id="infoTop">❓ Uitleg</button></div>
+</header>
+
+<div class="stage">
+  <div class="scene-wrap m-start" id="scene">
+    <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ee"/><stop offset="1" stop-color="#e5f6fb"/></linearGradient>
+        <linearGradient id="storm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4660"/><stop offset="1" stop-color="#8a96a8"/></linearGradient>
+        <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#245a52"/><stop offset=".35" stop-color="#12302e"/><stop offset="1" stop-color="#081614"/></linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9c9"/><stop offset="1" stop-color="#2f7ea3"/></linearGradient>
+      </defs>
+      <rect width="1000" height="420" fill="url(#sky)"/>
+      <rect y="405" width="1000" height="240" fill="url(#deep)"/>
+      <circle cx="830" cy="80" r="44" fill="#fff6cf"/>
+      <rect id="stormSky" width="1000" height="420" fill="url(#storm)"/>
+      <path d="M0 250 Q80 170 170 210 T340 190 T520 205 T700 180 T880 200 T1000 185 V420 H0Z" fill="#4f9a5e"/>
+      <path d="M0 270 Q120 220 240 250 T480 240 T720 255 T1000 240 V420 H0Z" fill="#3f8a4f"/>
+      <g id="layRiver">
+        <path d="M0 300 Q250 285 500 300 T1000 296 V420 H0Z" fill="url(#water)"/>
+        <path d="M60 330 q30 -8 60 0 M300 360 q30 -8 60 0 M620 340 q30 -8 60 0 M820 380 q30 -8 60 0" stroke="#b8e2f2" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="boat">
+        <path d="M-10 300 L230 300 L200 345 L20 345Z" fill="#8a5a36"/>
+        <rect x="20" y="300" width="190" height="10" fill="#a8744a"/>
+        <rect x="140" y="250" width="56" height="50" rx="6" fill="#f3efe6"/><rect x="152" y="262" width="14" height="14" rx="3" fill="#7fb8d6"/><rect x="172" y="262" width="14" height="14" rx="3" fill="#7fb8d6"/>
+        <rect x="160" y="226" width="12" height="26" fill="#c8553d"/>
+        <path d="M30 296 L30 210 L100 290Z" fill="#fffaf0" stroke="#d9cfbf" stroke-width="2"/>
+      </g>
+      <g id="okki"><g id="okkiBody">
+        <g fill="#8e909c">
+          <ellipse cx="0" cy="0" rx="62" ry="40"/><circle cx="56" cy="-16" r="30"/>
+          <path d="M80 -10 Q100 25 88 52" stroke="#8e909c" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <rect x="-48" y="18" width="18" height="42" rx="7"/><rect x="-22" y="20" width="18" height="40" rx="7"/><rect x="14" y="18" width="18" height="42" rx="7"/><rect x="36" y="16" width="17" height="42" rx="7"/>
+          <path d="M-62 -6 q-14 12 -8 30" stroke="#8e909c" stroke-width="4" fill="none"/>
+        </g>
+        <ellipse cx="42" cy="-10" rx="20" ry="26" fill="#a5a7b2"/>
+        <circle cx="68" cy="-22" r="4" fill="#2a2a2a"/><circle cx="69.5" cy="-23.5" r="1.4" fill="#fff"/>
+        <ellipse cx="60" cy="-2" rx="5" ry="3" fill="#e9a0b0" opacity=".7"/>
+      </g></g>
+      <path id="frontWave" d="M0 352 Q120 340 240 352 T480 350 T720 354 T1000 348 V420 H0Z" fill="#2f7ea3" opacity="0"/>
+      <g id="layJungle">
+        <path d="M0 420 V300 Q40 250 90 290 Q120 230 180 280 Q230 240 260 300 V420Z" fill="#2d6b3b"/>
+        <path d="M740 420 V290 Q790 240 840 280 Q880 220 930 270 Q970 240 1000 280 V420Z" fill="#2d6b3b"/>
+        <g fill="#5b3b25"><rect x="70" y="40" width="26" height="300"/><rect x="890" y="30" width="30" height="320"/><rect x="200" y="100" width="18" height="240"/></g>
+        <g fill="#2f7a40"><ellipse cx="83" cy="60" rx="120" ry="60"/><ellipse cx="905" cy="50" rx="130" ry="64"/><ellipse cx="210" cy="110" rx="80" ry="40"/><ellipse cx="780" cy="90" rx="90" ry="40"/></g>
+        <g fill="#3f9452"><ellipse cx="40" cy="30" rx="80" ry="40"/><ellipse cx="960" cy="20" rx="90" ry="40"/><ellipse cx="160" cy="70" rx="70" ry="32"/></g>
+        <path d="M130 70 Q140 160 120 250 M240 120 Q250 190 236 240 M840 80 Q860 170 846 260" stroke="#3d7a2a" stroke-width="5" fill="none"/>
+        <g fill="#4aa35b"><path d="M0 420 Q30 340 70 360 Q60 390 0 420Z"/><path d="M1000 420 Q960 330 920 360 Q940 400 1000 420Z"/><path d="M300 420 Q330 370 370 380 Q350 405 300 420Z"/><path d="M700 420 Q670 368 630 380 Q650 405 700 420Z"/></g>
+        <g fill="#e2557a"><circle cx="150" cy="320" r="7"/><circle cx="860" cy="330" r="7"/><circle cx="330" cy="395" r="6"/></g>
+      </g>
+    </svg>
+    <div class="rain"></div><div class="flash" id="flash"></div><div class="fx" id="fx"></div>
+  </div>
+
+  <div class="text-card" id="textCard">
+    <div class="story-title">Estafette · M5 · lees hardop</div>
+    <div class="text" id="text"></div>
+  </div>
+
+  <div class="controls">
+    <button class="mic" id="micBtn" aria-label="Microfoon aan of uit" disabled>🎤</button>
+    <div class="status"><b id="statusTitle">Microfoon wordt gecontroleerd…</b><small id="statusSub">&nbsp;</small><div class="prog"><i id="progBar"></i></div></div>
+    <span class="grow"></span>
+    <button class="pill-ic" id="fsBtn" title="Volledig scherm" aria-label="Volledig scherm">⛶</button>
+    <button class="pill-ic" id="ctlToggle" title="Instellingen" aria-label="Instellingen" aria-expanded="false">⚙️</button>
+    <div class="ctl">
+      <div class="ctl-row"><button class="btn small" id="restart2">↺ Opnieuw</button><button class="btn small" id="info2">❓ Uitleg</button></div>
+      <div class="toggles" role="group" aria-label="Instellingen">
+        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button><button class="tg" data-setting="popup"></button><button class="tg" data-setting="still"></button>
+      </div>
+      <button class="btn small" id="prevSent" title="Ga terug naar het begin van de zin">⏮ Vorige zin</button>
+      <button class="btn small" id="demoBtn">▶️ Demo</button>
+      <select id="speedSel" aria-label="Leestempo van de demo"><option value="1.35">🐢 Rustig</option><option value="1" selected>🚶 Gemiddeld</option><option value=".72">🐇 Vlot</option></select>
+      <label class="vol" title="Volume van de geluiden">🔈<input type="range" id="vol" min="0" max="1" step=".05" value=".7"></label>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="startModal">
+  <div class="card">
+    <div class="card-top"><div class="big">🐘</div><div><div class="eyebrow">Lees & Luister · leesmotivatie</div><h1>Okki is de weg kwijt</h1></div></div>
+    <div class="card-body">
+      <p>Je zit zo midden in het verhaal: de tekst staat als ondertitel onder in beeld. Je ziet steeds twee zinnen, die blijven stilstaan tot je ze gelezen hebt. Lees hardop voor. De computer luistert mee en weet precies waar je bent. Lees je over apen? Dan hoor je ze ook. Begint het te regenen? Dan regent het om je heen!</p>
+      <div class="steps"><div class="step"><span>🎤</span>Druk op de microfoon</div><div class="step"><span>📖</span>Lees hardop</div><div class="step"><span>🐒</span>Hoor het verhaal tot leven komen</div></div>
+      <div class="choose"><b>Kies zelf hoe je wilt lezen</b><div class="toggles">
+        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button><button class="tg" data-setting="popup"></button><button class="tg" data-setting="still"></button></div></div>
+      <div class="tip">🎧 <span>Tip: gebruik een koptelefoon. Dan hoort de microfoon alleen jouw stem, en niet de geluiden. Wil je ergens opnieuw beginnen? Tik op een woord en kies <b>Lees vanaf hier</b>.</span></div>
+      <div class="tip">🔒 <span>Zie je een <b>slotje</b> in de tekst? Daar heeft Okki jouw hulp nodig. Doe de woordopdracht, dan gaat het slot open en lees je verder. Werkt ook zonder microfoon.</span></div>
+      <div class="tip warn hidden" id="micWarn"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="startMic" disabled>🎤 Ik ga zelf lezen</button>
+        <button class="btn" id="startDemo">▶️ Bekijk de demo</button>
+      </div>
+      <button class="linkish" id="startManual">Zonder microfoon: zelf doorklikken met de spatiebalk</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="gateModal" role="dialog" aria-label="Woordopdracht"><div class="card"><div class="gate-stage" id="gateStage"></div></div></div>
+
+<div class="modal hidden" id="endModal">
+  <div class="card">
+    <div class="card-top"><div class="big">🏆</div><div><div class="eyebrow">Verhaal uit!</div><h1>Knap gelezen!</h1></div></div>
+    <div class="card-body">
+      <div class="stats" id="stats"></div>
+      <p style="margin-bottom:6px"><b>Geluiden die jij tot leven hebt gelezen:</b></p>
+      <div class="badges" id="badges"></div>
+      <div class="btn-row"><button class="btn primary" id="again">↺ Nog een keer lezen</button><button class="btn" id="close">Bekijk het verhaal</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   VERHAAL – {woord|cue} koppelt een geluid/animatie aan een woord.
+   De cue start zodra de lezer dat woord heeft uitgesproken.
+   ================================================================ */
+const STORY=[
+ 'Okki de olifant zat op een grote boot, die langzaam over de {rivier|river} voer.',
+ 'Ineens kwam er een hoge golf. De boot schommelde heen en weer en {plons|splash}! Okki viel in het water.',
+ 'Met haar sterke poten zwom ze naar de kant. Daar begon een groot, donker {bos|jungle}.',
+ 'Het was het Amazoneregenwoud. Overal hoorde Okki {vogels|birds} fluiten.',
+ '[[poort:slingeren]] Hoog boven haar hoofd slingerden {apen|monkeys} van tak naar tak. Oe oe, aa aa, riepen ze.',
+ '‘Hallo,’ zei Okki zacht. ‘Weten jullie de weg naar de rivier?’ Maar de apen lachten haar alleen uit.',
+ 'Okki liep verder het bos in. {Krak|crack}! Onder haar grote voeten braken takjes.',
+ 'Een bonte {papegaai|parrot} vloog krijsend voorbij.',
+ 'Toen werd de lucht donker. Het begon te {regenen|rain}, eerst zacht en toen heel hard.',
+ '[[poort:rommelen]] {Boem|thunder}! Daar rommelde de donder.',
+ 'Okki was bang. Ze stak haar slurf omhoog en {toeterde|trumpet} zo hard als ze kon.',
+ '[[poort:gekwaak]] Toen hoorde ze iets terug: het gekwaak van heel veel {kikkers|frogs}.',
+ '‘Kikkers wonen bij het water!’ dacht Okki. Ze liep op het geluid af.',
+ 'De regen {stopte|rainstop} en daar was de {rivier|riverback}! Op het water lag de boot.',
+ '‘Okki!’ riep de kapitein blij. Hij liet de {hoorn|horn} van de boot klinken.',
+ 'Okki toeterde nog één keer. Dit keer niet van angst, maar van {geluk|happy}.'
+];
+const CUES={
+  river:{ico:'🌊',name:'Rivier'}, splash:{ico:'💦',name:'Plons'}, jungle:{ico:'🌳',name:'Regenwoud'}, birds:{ico:'🐦',name:'Vogels'},
+  monkeys:{ico:'🐒',name:'Apen'}, crack:{ico:'🪵',name:'Takjes'}, parrot:{ico:'🦜',name:'Papegaai'}, rain:{ico:'🌧️',name:'Regen'},
+  thunder:{ico:'⚡',name:'Donder'}, trumpet:{ico:'🐘',name:'Getoeter'}, frogs:{ico:'🐸',name:'Kikkers'}, rainstop:{ico:'🌤️',name:'Zon'},
+  riverback:{ico:'🛶',name:'Terug bij de boot'}, horn:{ico:'📯',name:'Scheepshoorn'}, happy:{ico:'🎉',name:'Feest'}
+};
+
+/* ---------- tokens ---------- */
+const NUM={'1':'een','2':'twee','3':'drie','4':'vier','5':'vijf','300':'driehonderd'};
+const norm=s=>{ s=String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,''); return NUM[s]||s; };
+const TOK=[]; // {text,norm,cues,el,si}
+function buildText(){
+  const box=document.getElementById('text'); box.innerHTML=''; TOK.length=0; GATES.length=0; let pend=null;
+  STORY.forEach((sent,si)=>{
+    const line=document.createElement('div'); line.className='line'; line.dataset.si=si; box.appendChild(line);
+    const parts=sent.replace(/\{([^}|]+)\|([^}]+)\}/g,(m,w,c)=>`\u0001${w}\u0002${c}\u0003`).split(/\s+/);
+    parts.forEach(p=>{
+      const gm=p.match(/^\[\[poort:(\w+)\]\]$/); if(gm){ pend=gm[1]; return; }
+      let cues=[], text=p;
+      const m=p.match(/^(.*)\u0001(.*)\u0002(.*)\u0003(.*)$/);
+      if(m){ text=m[1]+m[2]+m[4]; cues=m[3].split(','); }
+      const n=norm(text); if(!n) { line.append(text+' '); return; }
+      const sp=document.createElement('span'); sp.className='w'+(cues.length?' cue':''); sp.textContent=text;
+      if(cues.length){ const ic=document.createElement('span'); ic.className='ico'; ic.textContent=cues.map(c=>CUES[c].ico).join(''); sp.appendChild(ic); }
+      if(pend){ const lk=document.createElement('span'); lk.className='lock'; lk.textContent='🔒'; lk.title='Woordopdracht'; line.appendChild(lk); GATES.push({id:pend,tok:TOK.length}); pend=null; }
+      const i=TOK.length; sp.dataset.i=i; sp.onclick=()=>onWordClick(i);
+      TOK.push({text,norm:n,cues,el:sp,si}); line.appendChild(sp); line.append(' ');
+    });
+  });
+}
+
+/* ================================================================
+   GELUIDEN – volledig gegenereerd met Web Audio (geen bestanden)
+   ================================================================ */
+const Snd={
+  ctx:null, master:null, noise:null, loops:{}, timers:[], vol:.7,
+  init(){
+    if(this.ctx){ if(this.ctx.state==='suspended') this.ctx.resume(); return; }
+    const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+    this.ctx=new C(); this.master=this.ctx.createGain(); this.master.gain.value=SET.sound?this.vol:0; this.master.connect(this.ctx.destination);
+    const len=this.ctx.sampleRate*2, b=this.ctx.createBuffer(1,len,this.ctx.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1; this.noise=b;
+  },
+  setVol(v){ this.vol=v; this.applyVol(); },
+  applyVol(){ if(this.master) this.master.gain.setTargetAtTime(SET.sound?this.vol:0,this.ctx.currentTime,.08); },
+  t(){ return this.ctx.currentTime; },
+  ns(){ const s=this.ctx.createBufferSource(); s.buffer=this.noise; s.loop=true; s.loopStart=Math.random(); return s; },
+  out(node,pan=0){ if(this.ctx.createStereoPanner){ const p=this.ctx.createStereoPanner(); p.pan.value=pan; node.connect(p); p.connect(this.master); } else node.connect(this.master); },
+  env(g,t,a,h,r,peak){ g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.setValueAtTime(peak,t+a+h); g.gain.exponentialRampToValueAtTime(.0001,t+a+h+r); },
+  filt(type,f,q=1){ const b=this.ctx.createBiquadFilter(); b.type=type; b.frequency.value=f; b.Q.value=q; return b; },
+  every(fn,min,max){ let alive=true; const tick=()=>{ if(!alive) return; fn(); setTimeout(tick,min+Math.random()*(max-min)); }; setTimeout(tick,min*Math.random()); return ()=>{alive=false}; },
+  /* ---- doorlopende sferen ---- */
+  loop(name,on,level){
+    if(!this.ctx) return; const L=this.loops[name];
+    if(on){ if(L){ L.g.gain.setTargetAtTime(level??L.level,this.t(),.8); return; } const g=this.ctx.createGain(); g.gain.value=.0001; g.connect(this.master);
+      const made=this['mk_'+name](g); const lv=level??made.level; g.gain.setTargetAtTime(lv,this.t(),.9); this.loops[name]={g,level:lv,stop:made.stop}; }
+    else if(L){ L.g.gain.setTargetAtTime(.0001,this.t(),.7); const st=L.stop; delete this.loops[name]; setTimeout(()=>{ try{st&&st();}catch(e){} try{L.g.disconnect();}catch(e){} },3500); }
+  },
+  mk_river(g){ const s=this.ns(), lp=this.filt('lowpass',650,.7), lfo=this.ctx.createOscillator(), lg=this.ctx.createGain();
+    lfo.frequency.value=.13; lg.gain.value=260; lfo.connect(lg); lg.connect(lp.frequency); s.connect(lp); lp.connect(g); s.start(); lfo.start();
+    const s2=this.ns(), bp=this.filt('bandpass',1800,1.5), g2=this.ctx.createGain(); g2.gain.value=.15; s2.connect(bp); bp.connect(g2); g2.connect(g); s2.start();
+    return {level:.32,stop:()=>{s.stop();s2.stop();lfo.stop();}}; },
+  mk_jungle(g){ const s=this.ns(), bp=this.filt('bandpass',5200,9), am=this.ctx.createGain(), lfo=this.ctx.createOscillator(), lg=this.ctx.createGain();
+    am.gain.value=.5; lfo.frequency.value=27; lg.gain.value=.5; lfo.connect(lg); lg.connect(am.gain); s.connect(bp); bp.connect(am); am.connect(g); s.start(); lfo.start();
+    const stopBirds=this.every(()=>this.chirps(1+Math.floor(Math.random()*3),.07,Math.random()*1.6-.8),1400,4200);
+    return {level:.35,stop:()=>{s.stop();lfo.stop();stopBirds();}}; },
+  mk_rain(g){ const s=this.ns(), hp=this.filt('highpass',900), lp=this.filt('lowpass',7500); s.connect(hp); hp.connect(lp); lp.connect(g); s.start();
+    const s2=this.ns(), lp2=this.filt('lowpass',400), g2=this.ctx.createGain(); g2.gain.value=.6; s2.connect(lp2); lp2.connect(g2); g2.connect(g); s2.start();
+    const stopDrops=this.every(()=>this.drop(),40,160);
+    return {level:.42,stop:()=>{s.stop();s2.stop();stopDrops();}}; },
+  mk_frogs(g){ const stop=this.every(()=>this.croak(g),110,420); return {level:1,stop}; },
+  /* ---- losse geluiden ---- */
+  chirps(n=8,vol=.18,pan=0){ const t0=this.t();
+    for(let i=0;i<n;i++){ const t=t0+i*(.09+Math.random()*.25), o=this.ctx.createOscillator(), g=this.ctx.createGain(), f=2200+Math.random()*2600;
+      o.type='sine'; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*(Math.random()<.5?1.6:.6),t+.07);
+      this.env(g,t,.008,.03,.06,vol); o.connect(g); this.out(g,pan+(Math.random()-.5)*.6); o.start(t); o.stop(t+.2); } },
+  birds(){ this.chirps(10,.2,-.5); setTimeout(()=>this.chirps(8,.16,.6),700); setTimeout(()=>this.chirps(6,.14,0),1500); },
+  monkeys(){ const call=(t,pan,base)=>{ const seq=['oe','oe','aa','aa','aa'];
+      seq.forEach((v,i)=>{ const ti=t+i*.26, o=this.ctx.createOscillator(), g=this.ctx.createGain(), f1=this.filt('bandpass',v==='oe'?450:850,5), f2=this.filt('bandpass',v==='oe'?900:1300,6), mix=this.ctx.createGain();
+        o.type='sawtooth'; const b=base*(v==='oe'?1:1.35); o.frequency.setValueAtTime(b*.8,ti); o.frequency.exponentialRampToValueAtTime(b*1.5,ti+.12); o.frequency.exponentialRampToValueAtTime(b*1.1,ti+.22);
+        o.connect(f1); o.connect(f2); f1.connect(mix); f2.connect(mix); mix.gain.value=1.4; mix.connect(g); this.env(g,ti,.02,.1,.1,.5); this.out(g,pan); o.start(ti); o.stop(ti+.3); }); };
+    const t=this.t(); call(t,-.5,330); call(t+.9,.6,420); call(t+1.9,.1,360); },
+  splash(){ const t=this.t(), s=this.ns(), bp=this.filt('bandpass',3000,.8), g=this.ctx.createGain();
+    bp.frequency.setValueAtTime(3500,t); bp.frequency.exponentialRampToValueAtTime(400,t+.7); s.connect(bp); bp.connect(g); this.env(g,t,.005,.05,.8,.9); this.out(g); s.start(t); s.stop(t+1.2);
+    const o=this.ctx.createOscillator(), g2=this.ctx.createGain(); o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(40,t+.35); this.env(g2,t,.005,.02,.35,.7); o.connect(g2); this.out(g2); o.start(t); o.stop(t+.5);
+    for(let i=0;i<14;i++) setTimeout(()=>this.drop(.25),300+Math.random()*900); },
+  drop(vol=.12){ const t=this.t(), o=this.ctx.createOscillator(), g=this.ctx.createGain(), f=1500+Math.random()*2500;
+    o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.5,t+.03); this.env(g,t,.002,.005,.03,vol*Math.random()); o.connect(g); this.out(g,Math.random()*1.8-.9); o.start(t); o.stop(t+.06); },
+  crack(){ [0,.2,.33,.6].forEach((d,i)=>{ const t=this.t()+d, s=this.ns(), hp=this.filt('highpass',1200), g=this.ctx.createGain();
+      s.connect(hp); hp.connect(g); this.env(g,t,.001,.012,.07,.9-i*.15); this.out(g,(Math.random()-.5)*.6); s.start(t); s.stop(t+.12);
+      const o=this.ctx.createOscillator(), g2=this.ctx.createGain(); o.type='triangle'; o.frequency.value=700+Math.random()*500; this.env(g2,t,.001,.005,.05,.3); o.connect(g2); this.out(g2); o.start(t); o.stop(t+.08); });
+    [0,.7].forEach(d=>{ const t=this.t()+d+.05, o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.frequency.setValueAtTime(70,t); o.frequency.exponentialRampToValueAtTime(35,t+.2); this.env(g,t,.01,.02,.2,.6); o.connect(g); this.out(g); o.start(t); o.stop(t+.3); }); },
+  parrot(){ [0,.45,.8].forEach((d,i)=>{ const t=this.t()+d, o=this.ctx.createOscillator(), m=this.ctx.createOscillator(), mg=this.ctx.createGain(), bp=this.filt('bandpass',1900,2), g=this.ctx.createGain();
+      o.type='sawtooth'; o.frequency.setValueAtTime(1500-i*100,t); o.frequency.exponentialRampToValueAtTime(950,t+.3); m.frequency.value=55; mg.gain.value=320; m.connect(mg); mg.connect(o.frequency);
+      o.connect(bp); bp.connect(g); this.env(g,t,.01,.15,.12,.32); this.out(g,.8-i*.8); o.start(t); m.start(t); o.stop(t+.35); m.stop(t+.35); }); },
+  thunder(){ const t=this.t(), s=this.ns(), hp=this.filt('highpass',700), g=this.ctx.createGain(); s.connect(hp); hp.connect(g); this.env(g,t,.003,.05,.4,.55); this.out(g); s.start(t); s.stop(t+.6);
+    const r=this.ns(), lp=this.filt('lowpass',220,.8), g2=this.ctx.createGain(); lp.frequency.setValueAtTime(260,t); lp.frequency.exponentialRampToValueAtTime(80,t+4);
+    r.connect(lp); lp.connect(g2); g2.gain.setValueAtTime(.0001,t); g2.gain.exponentialRampToValueAtTime(1.4,t+.15);
+    for(let k=1;k<18;k++) g2.gain.linearRampToValueAtTime((1.4-k*.07)*(.5+Math.random()*.6),t+.15+k*.2);
+    g2.gain.exponentialRampToValueAtTime(.0001,t+4.6); this.out(g2); r.start(t); r.stop(t+4.8); },
+  trumpet(){ const t=this.t(), ws=this.ctx.createWaveShaper(), curve=new Float32Array(256); for(let i=0;i<256;i++){ const x=i/128-1; curve[i]=Math.tanh(x*3); } ws.curve=curve;
+    const bp=this.filt('bandpass',1100,1.1), g=this.ctx.createGain(), vib=this.ctx.createOscillator(), vg=this.ctx.createGain(); vib.frequency.value=7; vg.gain.value=14; vib.connect(vg);
+    [1,1.007].forEach(det=>{ const o=this.ctx.createOscillator(); o.type='sawtooth'; const f=x=>x*det;
+      o.frequency.setValueAtTime(f(380),t); o.frequency.exponentialRampToValueAtTime(f(640),t+.18); o.frequency.exponentialRampToValueAtTime(f(590),t+.7); o.frequency.exponentialRampToValueAtTime(f(450),t+1.25);
+      vg.connect(o.frequency); o.connect(ws); o.start(t); o.stop(t+1.5); });
+    ws.connect(bp); bp.connect(g); this.env(g,t,.06,.95,.35,.32); this.out(g,-.1); vib.start(t); vib.stop(t+1.5); },
+  croak(dest){ const t=this.t(), o=this.ctx.createOscillator(), am=this.ctx.createOscillator(), ag=this.ctx.createGain(), g=this.ctx.createGain(), lp=this.filt('lowpass',900), f=110+Math.random()*90;
+    o.type='square'; o.frequency.value=f; am.type='square'; am.frequency.value=18+Math.random()*10; ag.gain.value=.5; am.connect(ag); ag.connect(g.gain);
+    o.connect(lp); lp.connect(g); const out=this.ctx.createGain(); this.env(out,t,.01,.12+Math.random()*.15,.06,.09); g.connect(out);
+    if(this.ctx.createStereoPanner){ const p=this.ctx.createStereoPanner(); p.pan.value=Math.random()*1.8-.9; out.connect(p); p.connect(dest||this.master); } else out.connect(dest||this.master);
+    o.start(t); am.start(t); o.stop(t+.4); am.stop(t+.4); },
+  horn(){ const t=this.t(), lp=this.filt('lowpass',800), g=this.ctx.createGain(); [110,138.6,82.4].forEach(f=>{ const o=this.ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.connect(lp); o.start(t); o.stop(t+1.9); });
+    lp.connect(g); this.env(g,t,.12,1.2,.5,.22); this.out(g,.4); },
+  happy(){ const t=this.t(); [523.25,659.25,783.99,1046.5,783.99,1046.5].forEach((f,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='triangle'; o.frequency.value=f;
+      const ti=t+.3+i*.13; this.env(g,ti,.01,.05,.5,.22); o.connect(g); this.out(g); o.start(ti); o.stop(ti+.7); }); },
+  stopAll(){ Object.keys(this.loops).forEach(k=>this.loop(k,false)); }
+};
+
+/* ================================================================
+   SCÈNE – wat er in beeld gebeurt bij elke cue
+   ================================================================ */
+const scene=document.getElementById('scene'), fx=document.getElementById('fx');
+function setMode(m){ scene.classList.remove('m-start','m-water','m-jungle','m-end'); scene.classList.add('m-'+m);
+  document.getElementById('frontWave').style.opacity = m==='water'?'.9':'0'; }
+function spawn(txt,cls,style,ms=3500){ if(!SET.anim) return null; const s=document.createElement('span'); s.textContent=txt; s.className=cls; Object.assign(s.style,style); fx.appendChild(s); setTimeout(()=>s.remove(),ms); return s; }
+function bubble(txt,x,y){ if(!SET.anim) return; const b=document.createElement('div'); b.className='bubble'; b.textContent=txt; b.style.left=x; b.style.top=y; fx.appendChild(b); setTimeout(()=>b.remove(),1900); }
+function shakeOkki(){ if(!SET.anim) return; const o=document.getElementById('okkiBody'); o.classList.remove('shake'); void o.getBoundingClientRect(); o.classList.add('shake'); }
+function flash(){ if(!SET.anim) return; const f=document.getElementById('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+
+/* De "wereld" (welk decor, welke achtergrondgeluiden) volgt uit alle cues vóór een positie.
+   Daardoor klopt alles weer als je terugspringt in de tekst. */
+const WORLD0=()=>({mode:'start',storm:false,loops:{river:.18}});
+const REDUCE={
+  river:w=>{ w.loops.river=.4; },
+  splash:w=>{ w.mode='water'; },
+  jungle:w=>{ w.mode='jungle'; w.loops.jungle=.35; w.loops.river=.08; },
+  rain:w=>{ w.storm=true; w.loops.rain=.42; w.loops.jungle=.15; },
+  frogs:w=>{ w.loops.frogs=1; },
+  rainstop:w=>{ w.storm=false; delete w.loops.rain; },
+  riverback:w=>{ w.mode='end'; w.loops.river=.35; w.loops.jungle=.18; delete w.loops.frogs; }
+};
+function worldAt(p){ const w=WORLD0(); for(let i=0;i<p&&i<TOK.length;i++) TOK[i].cues.forEach(c=>REDUCE[c]&&REDUCE[c](w)); return w; }
+function syncWorld(){ const w=S.world; setMode(w.mode); scene.classList.toggle('storm',w.storm); scene.classList.toggle('raining',w.storm);
+  if(Snd.ctx) ['river','jungle','rain','frogs'].forEach(n=> w.loops[n] ? Snd.loop(n,true,w.loops[n]) : Snd.loop(n,false)); }
+
+/* Eenmalige effecten: geluid + animatie op het moment dat het woord gelezen wordt */
+const SCENE={
+  river:()=>{ bubble('Klots, klots…','62%','12%'); },
+  splash:()=>{ Snd.splash(); bubble('PLONS!','40%','30%'); for(let i=0;i<6;i++) spawn('💧','a-pop',{left:(38+Math.random()*14)+'%',top:(48+Math.random()*20)+'%',fontSize:'34px',animationDelay:(i*.08)+'s'},2200); },
+  birds:()=>{ Snd.birds(); ['🐦','🐦','🐤'].forEach((e,i)=>spawn(e,'a-fly',{top:(10+i*9)+'%',left:'0',fontSize:'34px',animationDelay:(i*.45)+'s'},4800)); },
+  monkeys:()=>{ Snd.monkeys(); spawn('🐒','a-swing',{top:'8%',left:'0',fontSize:'60px'},3300); spawn('🐒','a-swing',{top:'2%',left:'0',fontSize:'46px',animationDelay:'.9s'},4300); bubble('Oe oe, aa aa!','58%','8%'); },
+  crack:()=>{ Snd.crack(); bubble('KRAK!','30%','46%'); },
+  parrot:()=>{ Snd.parrot(); spawn('🦜','a-flyr',{top:'14%',left:'0',fontSize:'58px'},3200); },
+  thunder:()=>{ Snd.thunder(); flash(); bubble('BOEM!','58%','18%'); },
+  trumpet:()=>{ Snd.trumpet(); shakeOkki(); bubble('TOETER!','36%','30%'); },
+  frogs:()=>{ for(let i=0;i<4;i++) spawn('🐸','a-hop',{left:(52+i*9)+'%',bottom:'6%',fontSize:'38px',animationDelay:(i*.35)+'s'},4200); bubble('Kwaak kwaak!','66%','40%'); },
+  horn:()=>{ Snd.horn(); bubble('TOEEET!','70%','18%'); },
+  happy:()=>{ Snd.trumpet(); Snd.happy(); shakeOkki();
+    for(let i=0;i<22;i++) spawn(['🎉','✨','⭐','🎊'][i%4],'a-confetti',{left:(Math.random()*96)+'%',top:'-8%',fontSize:(22+Math.random()*20)+'px',animationDelay:(Math.random()*.8)+'s'},3600); }
+};
+
+/* ---------- instellingen (kind kiest zelf) ---------- */
+const SET={sound:true,anim:true,preview:false,popup:false,still:true};
+try{ Object.assign(SET,JSON.parse(localStorage.getItem('ll-settings')||'{}')); }catch(e){}
+if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('ll-settings')) SET.anim=false;
+const SET_LABEL={ still:['📌 Tekst staat stil','🎞️ Tekst schuift mee'], popup:['🪟 Opdracht in pop-up','🎬 Opdracht in de animatie'], sound:['🔊 Geluid aan','🔇 Geluid uit'], anim:['🖼️ Plaatjes aan','📄 Alleen tekst'], preview:['👀 Icoontjes vooraf aan','🙈 Icoontjes vooraf uit'] };
+const SET_TIP={ still:'Kies of de tekst stil blijft staan, of meeschuift zoals songteksten', popup:'Kies of de woordopdracht groot in de animatie komt, of in een pop-up', sound:'Zet alle geluiden aan of uit', anim:'Laat het plaatje zien, of lees alleen de tekst', preview:'Laat vooraf zien bij welke woorden iets gebeurt' };
+function applySettings(){
+  document.body.classList.toggle('no-anim',!SET.anim); document.body.classList.toggle('preview-cues',SET.preview); document.body.classList.toggle('still',!!SET.still);
+  document.querySelectorAll('[data-setting]').forEach(b=>{ const k=b.dataset.setting, on=!!SET[k]; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=SET_LABEL[k][on?0:1]; b.title=SET_TIP[k]; });
+  const v=document.getElementById('vol'); if(v) v.disabled=!SET.sound;
+  Snd.applyVol(); if(!SET.anim) fx.innerHTML=''; setTimeout(()=>typeof updateLyrics==='function'&&updateLyrics(),30);
+  try{ localStorage.setItem('ll-settings',JSON.stringify(SET)); }catch(e){}
+}
+function toggleSetting(k){ SET[k]=!SET[k]; if(k==='sound') Snd.init(); applySettings();
+  toast({still:SET.still?'📌 De tekst staat nu stil. Je ziet steeds twee zinnen tegelijk.':'🎞️ De tekst schuift nu zin voor zin mee omhoog.',popup:SET.popup?'🪟 De woordopdrachten komen in een pop-up.':'🎬 De woordopdrachten komen groot in de animatie.',sound:SET.sound?'🔊 De geluiden staan aan.':'🔇 De geluiden staan uit. Je leest in stilte.',anim:SET.anim?'🖼️ De plaatjes staan aan.':'📄 Je ziet nu alleen de tekst, zonder plaatjes.',preview:SET.preview?'👀 Je ziet nu vooraf bij welke woorden iets gebeurt.':'🙈 Verrassing! De icoontjes verschijnen pas als je het woord leest.'}[k]); }
+
+/* ================================================================
+   MEELEZEN – positie bijhouden op basis van herkende woorden
+   ================================================================ */
+const S={ pos:0, phraseStart:0, mode:null, fired:new Set(), startTime:0, endTime:0, lastMove:0, demoTimer:null, stuckTimer:null, world:WORLD0(), skipWords:0, partialCount:0 };
+const $=id=>document.getElementById(id);
+
+function lev(a,b){ if(a===b) return 0; const m=a.length,n=b.length; if(!m||!n) return m||n; let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; } return prev[n]; }
+function sim(r,e){ if(!r||!e) return false; if(r===e) return true;
+  const mn=Math.min(r.length,e.length), mx=Math.max(r.length,e.length);
+  if(mn>=4 && (e.startsWith(r)||r.startsWith(e)) && mn>=.7*mx) return true;
+  const tol = e.length>=8?2 : e.length>=4?1 : 0; return tol>0 && lev(r,e)<=tol; }
+function align(start,words){
+  let p=start;
+  for(let i=0;i<words.length;i++){
+    const tryMatch=w=>{ for(let k=0;k<=4;k++){ const j=p+k; if(j>=TOK.length) break; const e=TOK[j].norm; if(e.length<=3 && k>1) continue; if(sim(w,e)) return j; } return -1; };
+    let j=tryMatch(words[i]);
+    if(j<0 && i+1<words.length){ j=tryMatch(words[i]+words[i+1]); if(j>=0) i++; }
+    if(j>=0) p=j+1;
+  }
+  return p;
+}
+const toWords=t=>String(t).split(/[\s\-–]+/).map(norm).filter(Boolean);
+
+function setPos(p,{silent=false}={}){
+  p=Math.max(0,Math.min(TOK.length,p)); const old=S.pos; if(p===old) return;
+  if(!S.startTime && p>0) S.startTime=performance.now();
+  if(p>old){ for(let i=Math.max(0,old);i<p;i++){ TOK[i].el.classList.add('read'); TOK[i].el.classList.remove('cur','stuck');
+      if(!silent) TOK[i].cues.forEach(c=>fire(c,i)); } }
+  else { for(let i=p;i<old;i++) TOK[i].el.classList.remove('read'); }
+  if(old>=0 && old<TOK.length) TOK[old].el.classList.remove('cur','stuck');
+  S.pos=p; S.lastMove=performance.now();
+  if(p<TOK.length){ const el=TOK[p].el; el.classList.add('cur'); scrollToWord(el); }
+  $('progBar').style.width=(p/TOK.length*100)+'%';
+  if(p>=TOK.length && !S.endTime){ S.endTime=performance.now(); setTimeout(finish,2600); }
+}
+/* STILSTAANDE ONDERTITELS (feedback Zwijsen): de tekst beweegt niet.
+   Er staan steeds twee zinnen (een blok) stil in beeld, zodat het kind aan het eind
+   van een zin al vooruit kan kijken naar de volgende. Pas als het blok gelezen is,
+   vervaagt het en verschijnt het volgende blok. Een lange zin krijgt een eigen blok. */
+const BLOCK_MAX=200; // max. aantal tekens voor twee zinnen samen
+let BLOCKS=null, curBlock=-1, swapT=null;
+function makeBlocks(){ BLOCKS=[]; let i=0; while(i<STORY.length){ const len=k=>STORY[k].replace(/\[\[[^\]]*\]\]|[{}]|\|\w+/g,'').length;
+    if(i+1<STORY.length && len(i)+len(i+1)<=BLOCK_MAX){ BLOCKS.push([i,i+1]); i+=2; } else { BLOCKS.push([i]); i++; } } }
+function blockOf(si){ if(!BLOCKS) makeBlocks(); return BLOCKS.findIndex(b=>b.includes(si)); }
+function showBlock(b,si){ const lines=[...$('text').children]; lines.forEach((l,i)=>{ l.classList.toggle('blk',BLOCKS[b].includes(i)); l.classList.toggle('active',i===si); l.classList.remove('past','next','later'); }); }
+function updateLyrics(){
+  const box=$('text'), card=$('textCard'); if(!box.children.length) return;
+  const p=Math.max(0,Math.min(S.pos,TOK.length-1)), si=TOK[p].si, lines=[...box.children];
+  if(SET.still){
+    box.style.transform='none'; const b=blockOf(si);
+    if(b===curBlock || curBlock<0 || matchMedia('(prefers-reduced-motion: reduce)').matches){ clearTimeout(swapT); box.classList.remove('swap'); curBlock=b; showBlock(b,si); return; }
+    curBlock=b; box.classList.add('swap'); clearTimeout(swapT);
+    swapT=setTimeout(()=>{ showBlock(curBlock,TOK[Math.max(0,Math.min(S.pos,TOK.length-1))].si); box.classList.remove('swap'); },240);
+    return;
+  }
+  curBlock=-1; lines.forEach(l=>l.classList.remove('blk'));
+  lines.forEach((l,i)=>{ l.classList.toggle('active',i===si); l.classList.toggle('past',i<si); l.classList.toggle('next',i===si+1); l.classList.toggle('later',i>si+1); });
+  const anchor=card.clientHeight*(SET.anim?.2:.4);
+  box.style.transform=`translateY(${Math.round(anchor-lines[si].offsetTop)}px)`;
+}
+function scrollToWord(el){ if(document.body.classList.contains('imm')) return updateLyrics(); const card=$('textCard'); const top=el.offsetTop - card.clientHeight*.38; if(Math.abs(card.scrollTop-top)>card.clientHeight*.18) card.scrollTop=Math.max(0,top); }
+function fire(c,i){ if(S.fired.has(c+'@'+i)) return; S.fired.add(c+'@'+i); TOK[i].el.classList.add('fired');
+  if(REDUCE[c]){ REDUCE[c](S.world); syncWorld(); } try{ SCENE[c]&&SCENE[c](); }catch(e){ console.warn(e); } }
+
+function onWordClick(i){ openWordMenu(i); }
+function openWordMenu(i){
+  closeWordMenu(); const el=TOK[i].el, card=$('textCard'), m=document.createElement('div');
+  m.className='wordmenu'; m.id='wordMenu';
+  m.innerHTML='<button data-a="here">▶ Lees vanaf hier</button><button data-a="say">🔊 Hoor dit woord</button>';
+  document.body.appendChild(m); const rc=el.getBoundingClientRect();
+  m.style.position='fixed';
+  const top=rc.bottom+8+m.offsetHeight>innerHeight ? rc.top-m.offsetHeight-8 : rc.bottom+8;
+  m.style.top=top+'px'; m.style.left=Math.max(8,Math.min(rc.left-10,innerWidth-m.offsetWidth-8))+'px';
+  m.querySelector('[data-a=here]').onclick=()=>{ if(!S.mode) beginMode('manual'); jumpTo(i); };
+  m.querySelector('[data-a=say]').onclick=()=>{ speakWord(TOK[i].text); closeWordMenu(); };
+  m.querySelector('button').focus({preventScroll:true});
+}
+function closeWordMenu(){ const m=$('wordMenu'); if(m) m.remove(); }
+/* Springen naar een plek: decor en achtergrondgeluid worden opnieuw opgebouwd,
+   en alle geluidsmomenten vanaf die plek kunnen opnieuw afgaan. */
+function jumpTo(p){
+  closeWordMenu(); Snd.init(); p=Math.max(0,Math.min(TOK.length-1,p));
+  if(S.endTime){ S.endTime=0; hideModal('endModal'); }
+  const keep=new Set();
+  TOK.forEach((t,i)=>{ t.el.classList.toggle('read',i<p); t.el.classList.remove('cur','stuck'); const f=i<p&&t.cues.length>0; t.el.classList.toggle('fired',f); if(f) t.cues.forEach(c=>keep.add(c+'@'+i)); });
+  S.fired=keep; S.world=worldAt(p); fx.innerHTML=''; syncWorld();
+  S.pos=p; S.phraseStart=p; S.skipWords=S.partialCount; S.lastMove=performance.now(); if(!S.startTime) S.startTime=performance.now();
+  TOK[p].el.classList.add('cur'); scrollToWord(TOK[p].el); $('progBar').style.width=(p/TOK.length*100)+'%';
+  toast('⏪ Je leest verder vanaf “'+TOK[p].text.replace(/[‘’,.!?:]/g,'')+'”');
+  if(S.mode==='demo' && S.demoTimer){ clearTimeout(S.demoTimer); S.demoTimer=setTimeout(demoStep,900); }
+}
+function sentenceStart(si){ return TOK.findIndex(t=>t.si===si); }
+function prevSentence(){ const p=Math.min(S.pos,TOK.length-1); let si=TOK[p].si, st=sentenceStart(si);
+  if(S.pos-st<=1 && si>0) st=sentenceStart(si-1); jumpTo(st); }
+function speakWord(w){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(w.replace(/[‘’!?,.:]/g,'')); u.lang='nl-NL'; u.rate=.75;
+  const v=speechSynthesis.getVoices().find(v=>/^nl/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); }
+
+/* ---------- spraakherkenning: Claude-dictation, anders browser-spraakherkenning ---------- */
+const Rec={ kind:null, d:null, sr:null, want:false,
+  async detect(){
+    try{ if(window.claude && claude.use){ const d=await claude.use('dictation'); if(d){ this.kind='dictation'; this.d=d; this.wire(); return; } } }catch(e){}
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(SR){ this.kind='browser'; this.SR=SR; }
+  },
+  wire(){ const d=this.d;
+    d.onPartial(({text})=>{ if(text) hear(text,false); });
+    d.onFinal(({text})=>hear(text,true));
+    d.onState(({state,reason})=>{ if(state==='listening') listeningUI(true); if(state==='idle'){ listeningUI(false); if(reason&&!['stopped','viewer_stopped'].includes(reason)) explainReason(reason); } });
+  },
+  start(){ // moet synchroon vanuit de klik
+    this.want=true;
+    if(this.kind==='dictation'){ setStatus('Microfoon starten…','Geef toestemming als daarom gevraagd wordt.');
+      const lang=this.langFailed?undefined:{language:'nl'};
+      this.d.start(lang).catch(err=>{ const c=err&&err.code; if(c==='unavailable' && !this.langFailed){ this.langFailed=true; setStatus('Nog één keer drukken','Probeer de microfoon opnieuw.'); } else explainReason(c||'upstream_error'); listeningUI(false); });
+      return; }
+    if(this.kind==='browser'){ const r=new this.SR(); this.sr=r; r.lang='nl-NL'; r.continuous=true; r.interimResults=true;
+      r.onresult=e=>{ let interim=''; for(let i=e.resultIndex;i<e.results.length;i++){ const res=e.results[i]; if(res.isFinal) hear(res[0].transcript,true); else interim+=res[0].transcript+' '; } if(interim.trim()) hear(interim,false); };
+      r.onstart=()=>listeningUI(true);
+      r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ this.want=false; explainReason('not_granted'); } };
+      r.onend=()=>{ if(this.want){ try{ r.start(); }catch(e){} } else listeningUI(false); };
+      try{ r.start(); }catch(e){ explainReason('upstream_error'); } }
+  },
+  stop(){ this.want=false; if(this.kind==='dictation') this.d.stop().catch(()=>{}); if(this.sr){ try{ this.sr.stop(); }catch(e){} } listeningUI(false); },
+  active(){ return this.want; }
+};
+let lastHeard='';
+function hear(text,final){
+  const all=toWords(text); S.partialCount=final?0:all.length;
+  const words=S.skipWords?all.slice(S.skipWords):all; if(final) S.skipWords=0;
+  if(!words.length && !final) return;
+  const p=align(S.phraseStart,words); if(p>S.pos) setPos(p);
+  if(final) S.phraseStart=S.pos;
+  lastHeard=text.trim(); if(lastHeard) $('statusSub').textContent='Ik hoor: “'+lastHeard.split(/\s+/).slice(-8).join(' ')+'”';
+}
+function listeningUI(on){ $('micBtn').classList.toggle('on',on);
+  if(on){ setStatus('Ik lees met je mee…','Lees rustig hardop. Lukt een woord niet? Tik erop.'); startStuckWatch(); }
+  else if(S.mode==='mic' && S.pos<TOK.length){ setStatus('Microfoon staat uit','Druk op de microfoon om verder te lezen.'); stopStuckWatch(); } }
+function explainReason(r){
+  const msg={ not_granted:'De microfoon mag niet gebruikt worden. Sta de microfoon toe, of bekijk de demo.', dismissed:'Je hebt de vraag om de microfoon gesloten. Druk nog eens op de microfoon.',
+    unavailable:'Meelezen met de microfoon werkt niet in deze browser of dit account. Gebruik Chrome of Edge, of bekijk de demo.', rate_limited:'De microfoon is even bezet. Probeer het zo nog eens.',
+    hidden:'Het lezen is gepauzeerd omdat je het venster verliet.', time_limit:'De microfoon is na een uur gestopt.', upstream_error:'Er ging iets mis met de microfoon. Probeer het nog eens.' }[r] || 'Er ging iets mis met de microfoon.';
+  setStatus('Microfoon gestopt',msg); toast('🎤 '+msg);
+}
+function setStatus(t,s){ $('statusTitle').textContent=t; $('statusSub').textContent=s||' '; }
+function startStuckWatch(){ stopStuckWatch(); S.lastMove=performance.now();
+  S.stuckTimer=setInterval(()=>{ if(S.pos<TOK.length && performance.now()-S.lastMove>7000) TOK[S.pos].el.classList.add('stuck'); },1000); }
+function stopStuckWatch(){ clearInterval(S.stuckTimer); }
+
+/* ---------- demo & handmatig ---------- */
+function demoStep(){
+  if(G.cur) return;
+  if(S.mode!=='demo' || S.pos>=TOK.length){ stopDemo(); return; }
+  const t=TOK[S.pos]; setPos(S.pos+1); S.phraseStart=S.pos;
+  const mult=parseFloat($('speedSel').value); let ms=(230+t.text.length*55)*mult;
+  if(/[.!?]['’]?$/.test(t.text)) ms+=520*mult; else if(/[,:]['’]?$/.test(t.text)) ms+=260*mult;
+  if(t.cues.length) ms+=900; // even tijd om te luisteren
+  S.demoTimer=setTimeout(demoStep,ms);
+}
+function stopDemo(){ clearTimeout(S.demoTimer); S.demoTimer=null; $('demoBtn').innerHTML='▶️ Demo'; if(S.mode==='demo' && S.pos<TOK.length) setStatus('Demo gepauzeerd','Druk op Demo om verder te gaan, of tik op een woord.'); }
+function beginMode(m){
+  if(S.mode==='mic' && m!=='mic') Rec.stop();
+  if(S.mode==='demo' && m!=='demo') stopDemo();
+  S.mode=m;
+  if(m==='manual') setStatus('Zelf doorklikken','Druk op de spatiebalk of → voor het volgende woord, ← om terug te gaan.');
+}
+
+/* ---------- start, einde, opnieuw ---------- */
+function resetStory(){
+  resetGates();
+  stopDemo(); if(Rec.active()) Rec.stop(); stopStuckWatch(); Snd.stopAll();
+  S.fired.clear(); S.startTime=0; S.endTime=0; S.phraseStart=0;
+  S.skipWords=0; S.partialCount=0; closeWordMenu();
+  TOK.forEach(t=>t.el.classList.remove('read','cur','fired','stuck')); S.pos=-1; setPos(0,{silent:true});
+  S.world=WORLD0(); fx.innerHTML=''; syncWorld(); $('textCard').scrollTop=0; updateLyrics();
+}
+function ambienceStart(){ Snd.init(); syncWorld(); }
+function goFull(){ try{ const d=document.documentElement; if(!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(()=>{}); }catch(e){} }
+function startMic(){ // vanuit klik, synchroon
+  if(!Rec.kind) return;
+  ambienceStart(); hideModal('startModal'); beginMode('mic'); Rec.start(); goFull();
+}
+function startDemo(){ goFull(); ambienceStart(); hideModal('startModal'); beginMode('demo'); $('demoBtn').innerHTML='⏸ Pauze'; setStatus('Demo: zo leest een kind mee','De computer doet alsof iemand hardop leest.'); demoStep(); }
+function startManual(){ goFull(); ambienceStart(); hideModal('startModal'); beginMode('manual'); }
+function finish(){
+  const bl=$('bagLine'); if(bl) bl.remove();
+  stopDemo(); if(Rec.active()) Rec.stop(); stopStuckWatch();
+  const secs=Math.max(1,Math.round(((S.endTime||performance.now())-(S.startTime||performance.now()))/1000));
+  const cueTypes=[...new Set(TOK.flatMap(t=>t.cues))], found=new Set([...S.fired].map(k=>k.split('@')[0]));
+  $('stats').innerHTML=`<div class="stat"><b>${TOK.length}</b><span>woorden gelezen</span></div><div class="stat"><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><span>minuten</span></div><div class="stat"><b>${found.size}/${cueTypes.length}</b><span>geluiden ontdekt</span></div>`;
+  $('badges').innerHTML=cueTypes.map(c=>`<span class="badge ${found.has(c)?'':'miss'}">${CUES[c].ico} ${CUES[c].name}</span>`).join('');
+  $('stats').insertAdjacentHTML('beforeend',`<div class="stat"><b>${G.done.size}/${GATES.length}</b><span>woorden geleerd</span></div>`+(G.starTried?`<div class="stat"><b>${'⭐'.repeat(G.stars)||'0'}</b><span>woorden gezegd</span></div>`:''));
+  $('badges').insertAdjacentHTML('afterend',`<p id="bagLine" style="margin:14px 0 6px"><b>Okki's rugzak:</b> ${G.bag.length?G.bag.map(b=>b.ico+' '+b.naam.replace(/^een /,'')).join(' · '):'nog leeg'}</p>`);
+  setStatus('Verhaal uit! 🎉','Wil je het nog een keer lezen?'); showModal('endModal');
+}
+function showModal(id){ $(id).classList.remove('hidden'); }
+function hideModal(id){ $(id).classList.add('hidden'); }
+let tt; function toast(m){ let t=document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); } t.textContent=m; clearTimeout(tt); tt=setTimeout(()=>t.remove(),4200); }
+
+
+/* ================================================================
+   POORTEN: woordopdrachten op vaste plekken in het verhaal
+   ----------------------------------------------------------------
+   Zet in STORY een markering vóór de zin waarin het woord staat:
+     '[[poort:slingeren]] Hoog boven haar hoofd slingerden ...'
+   Het kind kan pas verder lezen als de opdracht is gedaan.
+   Antwoorden gaat altijd met tikken (werkt ook zonder microfoon).
+   Met microfoon mag het kind daarna het woord zeggen voor een extra ster.
+   Weergave: ?weergave=popup  of de knop in het startscherm.
+   ================================================================ */
+const POORTEN={
+  slingeren:{ type:'tik', woord:'slingeren', beloning:{ico:'🌿',naam:'een liaan'},
+    vraag:'Kijk, de apen doen allemaal iets anders! Welke aap <b>slingert</b>?',
+    uitleg:'<b>Slingeren</b> is heen en weer zwaaien terwijl je ergens aan hangt, zoals aan een tak of een touw.',
+    opties:[
+      {id:'zit', ico:'🐒', cls:'g-sit',   x:'16%', y:'52%', fout:'Deze aap zit stil op een tak. Hij slingert niet.'},
+      {id:'slinger', ico:'🐒', cls:'g-swing', x:'46%', y:'30%', goed:true},
+      {id:'ren', ico:'🐒', cls:'g-run',   x:'72%', y:'68%', fout:'Deze aap rent over de grond. Hij slingert niet.'} ] },
+  rommelen:{ type:'geluid', woord:'rommelen', beloning:{ico:'⚡',naam:'een bliksemsteen'},
+    vraag:'Okki hoort drie geluiden in de lucht. Luister goed: welk geluid <b>rommelt</b>?',
+    uitleg:'<b>Rommelen</b> is een laag, dof geluid dat lang doorgaat. Zo klinkt donder die nog ver weg is.',
+    opties:[
+      {id:'fluit', snd:'whistle', ico:'🐦', fout:'Dit geluid is hoog. Dat is fluiten, niet rommelen.'},
+      {id:'rommel', snd:'rumble', ico:'⛈️', goed:true},
+      {id:'krak', snd:'crack', ico:'🌳', fout:'Dit geluid is kort en scherp. Dat is kraken, niet rommelen.'} ] },
+  gekwaak:{ type:'sleep', woord:'gekwaak', donker:true, beloning:{ico:'🐸',naam:'een kikkersticker'},
+    vraag:'Het is donker. Okki hoort iets bij het water… Sleep het dier dat <b>kwaakt</b> naar het geluid.',
+    uitleg:'<b>Gekwaak</b> is het geluid van kikkers: kwaak, kwaak!',
+    doel:{x:'66%', y:'40%'},
+    opties:[
+      {id:'aap', ico:'🐒', fout:'Een aap kwaakt niet. Een aap roept oe oe, aa aa!'},
+      {id:'kikker', ico:'🐸', goed:true},
+      {id:'papegaai', ico:'🦜', fout:'Een papegaai kwaakt niet. Een papegaai krijst!'} ] },
+};
+const GATES=[]; // {id, tok} wordt gevuld door buildText
+const G={ cur:null, done:new Set(), tries:0, stars:0, starTried:0, bag:[], el:null, bonus:null, timers:[], wasMic:false };
+const VIEW_PARAM=new URLSearchParams(location.search).get('weergave');
+// standaard: opdracht schermvullend in de animatie; wisselen kan in het startscherm of onder ⚙️
+const usePopup=()=>SET.popup || !SET.anim;
+
+/* ---------- extra geluiden voor de opdrachten ---------- */
+Snd.rumble=function(){ if(!this.ctx) return; const t=this.t(), s=this.ns(), lp=this.filt('lowpass',150,.8), g=this.ctx.createGain(), lfo=this.ctx.createOscillator(), lg=this.ctx.createGain();
+  lfo.frequency.value=2.6; lg.gain.value=.35; lfo.connect(lg); s.connect(lp); lp.connect(g); const out=this.ctx.createGain(); this.env(out,t,.5,1.3,1.3,1.6); lg.connect(g.gain); g.connect(out); this.out(out);
+  s.start(t); lfo.start(t); s.stop(t+3.3); lfo.stop(t+3.3); };
+Snd.whistle=function(){ if(!this.ctx) return; const t=this.t(); [0,.32,.64].forEach((d,i)=>{ const o=this.ctx.createOscillator(), g=this.ctx.createGain(); o.type='sine';
+  o.frequency.setValueAtTime(1900,t+d); o.frequency.exponentialRampToValueAtTime(i===2?3100:2500,t+d+.22); this.env(g,t+d,.02,.14,.08,.22); o.connect(g); this.out(g,.2); o.start(t+d); o.stop(t+d+.3); }); };
+Snd.croaks=function(){ if(!this.ctx) return; [0,260,520,1300,1560].forEach(d=>setTimeout(()=>this.croak(),d)); };
+Snd.duck=function(on){ if(!this.ctx) return; Object.values(this.loops).forEach(L=>L.g.gain.setTargetAtTime(on?L.level*.3:L.level,this.t(),.4)); };
+const playSnd=n=>{ Snd.init(); ({rumble:()=>Snd.rumble(),whistle:()=>Snd.whistle(),crack:()=>Snd.crack()})[n](); };
+
+/* ---------- wanneer gaat een poort open? ---------- */
+function gateAt(old,p){ if(G.cur) return null; return GATES.find(g=>!G.done.has(g.id) && old<g.tok && p>=g.tok)||null; }
+
+function openGate(g){
+  const P=POORTEN[g.id]; if(!P) return;
+  G.cur=g; G.tries=0; G.locked=false; G.wasMic=S.mode==='mic'&&Rec.active(); stopStuckWatch(); fx.innerHTML=''; document.body.classList.add('gate-on'); closeWordMenu(); Snd.init(); Snd.duck(true);
+  if(S.mode==='demo'){ clearTimeout(S.demoTimer); S.demoTimer=null; }
+  setStatus('Help Okki!','Doe eerst de opdracht, dan kun je verder lezen.');
+  const box=document.createElement('div'); box.className='gate'+(P.donker?' dark':''); G.el=box;
+  box.innerHTML=`<div class="gate-head"><div class="gate-say"><span class="who">🐘</span><span>${P.vraag}</span></div><div class="gate-bag" title="Okki's rugzak">🎒 ${G.bag.map(b=>b.ico).join(' ')||'…'}</div></div>
+    <div class="gate-arena"></div>
+    <div class="gate-foot"><div class="gate-fb" aria-live="polite">Tik op je antwoord.</div>
+      <button class="btn small g-read" type="button">🔊 Lees voor</button><button class="btn primary g-next hidden" type="button">Verder lezen ▶</button></div>`;
+  const arena=box.querySelector('.gate-arena');
+  ({tik:buildTik,geluid:buildGeluid,sleep:buildSleep})[P.type](arena,P);
+  box.querySelector('.g-read').onclick=()=>say(stripTags(P.vraag));
+  box.querySelector('.g-next').onclick=closeGate;
+  if(usePopup()){
+    const st=$('gateStage'); st.innerHTML=''; st.classList.toggle('dark',!!P.donker); st.appendChild(box); showModal('gateModal');
+    requestAnimationFrame(()=>box.classList.add('show'));
+  } else {
+    growScene(true,()=>box.classList.add('show')); document.querySelector('.scene-wrap').appendChild(box);
+  }
+  if(P.type==='sleep') later(()=>Snd.croaks(),700);
+  if(S.mode==='demo') demoSolve(P);
+}
+function closeGate(){
+  const g=G.cur; if(!g) return; const P=POORTEN[g.id];
+  stopBonus(); G.timers.forEach(clearTimeout); G.timers=[];
+  G.done.add(g.id); const lk=TOK[g.tok].el.previousElementSibling; if(lk&&lk.classList.contains('lock')){ lk.textContent='🔓'; lk.classList.add('open'); }
+  const box=G.el; G.el=null; box.classList.remove('show');
+  const after=()=>{ box.remove(); G.cur=null; Snd.duck(false); document.body.classList.remove('gate-on');
+    S.phraseStart=S.pos; S.skipWords=S.partialCount; S.lastMove=performance.now();
+    toast(`${P.beloning.ico} Je hebt ${P.beloning.naam} gekregen voor Okki's rugzak!`);
+    if(S.mode==='mic'&&Rec.active()){ listeningUI(true); }
+    else if(S.mode==='demo'){ S.demoTimer=setTimeout(demoStep,700); setStatus('Demo: zo leest een kind mee','De computer doet alsof iemand hardop leest.'); }
+    else if(S.mode==='manual') setStatus('Zelf doorklikken','Druk op de spatiebalk of → voor het volgende woord.');
+    else setStatus('Lees maar verder!',' '); };
+  if(usePopup()){ setTimeout(()=>{ hideModal('gateModal'); after(); },250); }
+  else setTimeout(()=>growScene(false,after),250);
+}
+
+/* ---------- scène groot maken en terug (FLIP) ---------- */
+function growScene(big,done){
+  if(document.body.classList.contains('imm')){ setTimeout(()=>done&&done(), big?60:0); return; }
+  const w=document.querySelector('.scene-wrap'), svg=w.querySelector('svg');
+  if(big){
+    const r=w.getBoundingClientRect(); const ph=document.createElement('div'); ph.id='scenePh'; ph.style.cssText=`height:${r.height}px;flex:none`; w.after(ph);
+    Object.assign(w.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'}); w.classList.add('gate-big');
+    void w.offsetWidth; w.classList.add('gate-anim'); Object.assign(w.style,{top:'0px',left:'0px',width:'100vw',height:'100vh',borderRadius:'0px'});
+    if(svg) svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+    later(done,620);
+  } else {
+    const ph=$('scenePh'); const r=ph.getBoundingClientRect();
+    Object.assign(w.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px',borderRadius:''});
+    setTimeout(()=>{ w.classList.remove('gate-anim','gate-big'); w.removeAttribute('style'); ph.remove(); if(svg) svg.removeAttribute('preserveAspectRatio'); done&&done(); },620);
+  }
+}
+
+/* ---------- de drie soorten opdrachten ---------- */
+function buildTik(arena,P){
+  P.opties.forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.className='actor '+o.cls; b.textContent=o.ico; b.style.left=o.x; b.style.top=o.y;
+    b.setAttribute('aria-label',o.goed?'aap die heen en weer zwaait aan een liaan':o.id==='zit'?'aap die op een tak zit':'aap die over de grond rent');
+    b.onclick=()=>answer(o,b,arena); o.el=b; arena.appendChild(b); });
+}
+function buildGeluid(arena,P){
+  const row=document.createElement('div'); row.className='snds'; arena.appendChild(row);
+  P.opties.forEach((o,i)=>{ const c=document.createElement('div'); c.className='snd-card'; o.el=c;
+    c.innerHTML=`<button class="play" type="button" aria-label="Speel geluid ${i+1}">🔊</button><span class="lbl">Geluid ${i+1}</span><button class="pick" type="button" disabled>Dit geluid!</button>`;
+    const play=c.querySelector('.play'), pick=c.querySelector('.pick');
+    play.onclick=()=>{ playSnd(o.snd); play.classList.add('playing'); setTimeout(()=>play.classList.remove('playing'),o.snd==='rumble'?3000:1100); pick.disabled=false; };
+    pick.onclick=()=>answer(o,c,arena); row.appendChild(c); });
+}
+function buildSleep(arena,P){
+  const d=document.createElement('button'); d.type='button'; d.className='drop'; d.textContent='❔'; d.style.left=P.doel.x; d.style.top=P.doel.y; d.setAttribute('aria-label','Hoor het geluid nog een keer');
+  d.onclick=()=>{ Snd.croaks(); ripple(arena,d); }; arena.appendChild(d); P.dropEl=d;
+  const tray=document.createElement('div'); tray.className='tray'; arena.appendChild(tray);
+  P.opties.forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.className='actor'; b.textContent=o.ico; o.el=b; b.setAttribute('aria-label',{aap:'aap',kikker:'kikker',papegaai:'papegaai'}[o.id]);
+    tray.appendChild(b); dragify(b,d,()=>answer(o,b,arena)); });
+  later(()=>ripple(arena,d),700);
+}
+function ripple(arena,d){ for(let i=0;i<3;i++) later(()=>{ const w=document.createElement('span'); w.className='wave'; w.style.left=d.style.left; w.style.top=d.style.top; arena.appendChild(w); setTimeout(()=>w.remove(),1500); },i*260); }
+function dragify(el,target,onDrop){
+  let sx=0,sy=0,dragging=false,moved=false,id=null;
+  const over=e=>{ const r=target.getBoundingClientRect(); return e.clientX>r.left-20&&e.clientX<r.right+20&&e.clientY>r.top-20&&e.clientY<r.bottom+20; };
+  el.addEventListener('pointerdown',e=>{ if(G.locked) return; dragging=true; moved=false; sx=e.clientX; sy=e.clientY; id=e.pointerId; el.setPointerCapture(id); el.classList.add('dragging'); });
+  el.addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>8) moved=true; el.style.transform=`translate(${dx}px,${dy}px) scale(1.1)`; target.classList.toggle('over',over(e)); });
+  const end=e=>{ if(!dragging) return; dragging=false; el.classList.remove('dragging'); target.classList.remove('over');
+    if(!moved || over(e)){ flyTo(el,target); onDrop(); } else el.style.transform=''; };
+  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',()=>{ dragging=false; el.classList.remove('dragging'); el.style.transform=''; });
+  el.addEventListener('click',e=>{ if(e.detail===0){ flyTo(el,target); onDrop(); } }); // toetsenbord (Enter/spatie)
+}
+function flyTo(el,target){ const a=el.getBoundingClientRect(), b=target.getBoundingClientRect(); const cur=el.style.transform.match(/translate\(([-\d.]+)px, ?([-\d.]+)px/); const ox=cur?+cur[1]:0, oy=cur?+cur[2]:0;
+  el.style.transform=`translate(${ox+(b.left+b.width/2)-(a.left+a.width/2)}px,${oy+(b.top+b.height/2)-(a.top+a.height/2)}px)`; }
+
+/* ---------- antwoord nakijken ---------- */
+function answer(o,el,arena){
+  if(G.locked||!G.cur) return; const P=POORTEN[G.cur.id], fb=G.el.querySelector('.gate-fb');
+  if(o.goed){ G.locked=true; el.classList.add('right'); Snd.happy(); boom(arena,el);
+    if(P.type==='sleep'){ P.dropEl.textContent='🐸'; P.dropEl.classList.add('filled'); Snd.croaks(); }
+    if(P.type==='geluid'){ el.querySelector('.lbl').textContent=o.ico+' Donder!'; }
+    G.bag.push(P.beloning); G.el.querySelector('.gate-bag').textContent='🎒 '+G.bag.map(b=>b.ico).join(' ');
+    fb.className='gate-fb good'; fb.innerHTML='✅ Goed zo! '+P.uitleg;
+    later(()=>{ if(canBonus()) startBonus(P); else showNext(); },S.mode==='demo'?1400:2200);
+    return; }
+  G.tries++; el.classList.add('shake'); setTimeout(()=>{ el.classList.remove('shake'); el.classList.add('wrong'); if(P.type==='sleep') el.style.transform=''; },450);
+  fb.className='gate-fb'; fb.textContent='🤔 '+o.fout+(G.tries>=2?' Kijk eens naar het lichtje!':' Probeer het nog eens.');
+  if(G.tries>=2){ const goed=P.opties.find(x=>x.goed); goed.el.classList.add('hint'); }
+}
+function boom(arena,el){ const r=el.getBoundingClientRect(), a=arena.getBoundingClientRect();
+  for(let i=0;i<14;i++){ const s=document.createElement('span'); s.className='boom a-pop'; s.textContent=['✨','⭐','🎉','💚'][i%4];
+    s.style.left=(r.left-a.left+r.width/2+(Math.random()*160-80))+'px'; s.style.top=(r.top-a.top+r.height/2+(Math.random()*120-60))+'px'; s.style.animationDelay=(Math.random()*.3)+'s'; arena.appendChild(s); setTimeout(()=>s.remove(),2100); } }
+function showNext(){ if(!G.el) return; const n=G.el.querySelector('.g-next'); n.classList.remove('hidden'); n.focus({preventScroll:true});
+  if(S.mode==='demo') later(closeGate,2600); }
+
+/* ---------- spreekbonus (alleen als de microfoon aan staat) ---------- */
+function canBonus(){ return G.wasMic && S.mode==='mic' && Rec.active(); }
+function startBonus(P){
+  if(!G.el) return; const fb=G.el.querySelector('.gate-fb'); G.starTried++;
+  fb.className='gate-fb say'; fb.innerHTML=`<span class="mic-dot"></span> Bonus ⭐: kun jij het woord hardop zeggen? <span class="word">${P.woord}</span>`;
+  G.el.querySelector('.g-read').disabled=true;
+  G.bonus={target:norm(P.woord), from:S.partialCount};
+  const skip=G.el.querySelector('.g-next'); skip.textContent='Overslaan ▶'; skip.classList.remove('hidden');
+  G.bonusTimer=setTimeout(()=>{ if(!G.bonus) return; stopBonus(); fb.className='gate-fb'; fb.innerHTML='Ik hoorde het niet goed. Geeft niks, volgende keer! 😊'; showNext(); },7000);
+}
+function stopBonus(){ G.bonus=null; clearTimeout(G.bonusTimer); if(G.el){ const b=G.el.querySelector('.g-read'); if(b) b.disabled=false; } }
+function bonusHear(text,final){
+  const B=G.bonus; if(!B) return; const all=toWords(text); const words=all.slice(B.from); if(final) B.from=0;
+  const t=B.target, hit=words.some(w=>w===t||sim(w,t)||(w.length>=5&&t.startsWith(w.slice(0,5))));
+  if(!hit) return;
+  stopBonus(); G.stars++; Snd.happy(); const fb=G.el.querySelector('.gate-fb'); fb.className='gate-fb good'; fb.innerHTML='⭐ Goed gezegd! Je krijgt een extra ster.';
+  boom(G.el.querySelector('.gate-arena'),fb); const n=G.el.querySelector('.g-next'); n.textContent='Verder lezen ▶'; showNext(); later(closeGate,2600);
+}
+
+/* ---------- demo: de computer doet de opdracht voor ---------- */
+function demoSolve(P){
+  const goed=P.opties.find(o=>o.goed);
+  if(P.type==='geluid'){ later(()=>goed.el.querySelector('.play').click(),1200); later(()=>answer(goed,goed.el,G.el.querySelector('.gate-arena')),4300); }
+  else if(P.type==='sleep'){ later(()=>{ flyTo(goed.el,P.dropEl); answer(goed,goed.el,G.el.querySelector('.gate-arena')); },3000); }
+  else later(()=>answer(goed,goed.el,G.el.querySelector('.gate-arena')),2600);
+}
+
+/* ---------- hulpjes ---------- */
+function later(fn,ms){ const t=setTimeout(fn,ms); G.timers.push(t); return t; }
+function stripTags(h){ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; }
+function say(t){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='nl-NL'; u.rate=.92;
+  const v=speechSynthesis.getVoices().find(v=>/^nl/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); }
+function resetGates(){ if(G.cur){ G.timers.forEach(clearTimeout); G.timers=[]; stopBonus(); if(G.el) G.el.remove(); G.el=null; G.cur=null; hideModal('gateModal');
+    const w=document.querySelector('.scene-wrap'); w.classList.remove('gate-anim','gate-big'); w.removeAttribute('style'); const ph=$('scenePh'); if(ph) ph.remove(); Snd.duck(false); }
+  G.done.clear(); G.bag=[]; G.stars=0; G.starTried=0; G.locked=false;
+  document.querySelectorAll('.lock').forEach(l=>{ l.textContent='🔒'; l.classList.remove('open'); }); }
+
+/* ---------- poorten koppelen aan lezen, meelezen en status ---------- */
+const _setPos=setPos; setPos=function(p,o={}){ if(G.cur && !o.silent) return; const q=Math.max(0,Math.min(TOK.length,p)); const g=!o.silent&&gateAt(S.pos,q); if(g){ _setPos(g.tok,o); openGate(g); return; } _setPos(p,o); };
+const _hear=hear; hear=function(text,final){ if(G.cur){ const n=toWords(text).length; if(G.bonus) bonusHear(text,final); S.partialCount=final?0:n; return; } _hear(text,final); };
+const _lu=listeningUI; listeningUI=function(on){ if(G.cur){ $('micBtn').classList.toggle('on',on); return; } _lu(on); };
+
+/* ---------- koppelingen ---------- */
+$('micBtn').onclick=()=>{ if(S.mode!=='mic'){ ambienceStart(); beginMode('mic'); }
+  if(Rec.active()) { Rec.stop(); } else { Snd.init(); Rec.start(); } };
+$('startMic').onclick=startMic; $('startDemo').onclick=startDemo; $('startManual').onclick=startManual;
+$('demoBtn').onclick=()=>{ Snd.init(); if(S.mode==='demo' && S.demoTimer){ stopDemo(); return; } if(S.pos>=TOK.length) resetStory(); syncWorld();
+  hideModal('startModal'); beginMode('demo'); $('demoBtn').innerHTML='⏸ Pauze'; setStatus('Demo: zo leest een kind mee','De computer doet alsof iemand hardop leest.'); demoStep(); };
+$('vol').oninput=e=>Snd.setVol(parseFloat(e.target.value));
+$('again').onclick=()=>{ hideModal('endModal'); resetStory(); showModal('startModal'); };
+$('close').onclick=()=>hideModal('endModal');
+$('restartTop').onclick=()=>{ hideModal('endModal'); resetStory(); showModal('startModal'); };
+$('infoTop').onclick=()=>{ hideModal('endModal'); if(S.mode==='demo') stopDemo(); showModal('startModal'); };
+document.addEventListener('keydown',e=>{
+  if(G.cur) return;
+  if(!$('startModal').classList.contains('hidden') || !$('endModal').classList.contains('hidden')) return;
+  if(e.key===' '||e.key==='ArrowRight'){ e.preventDefault(); Snd.init(); if(S.mode!=='manual') beginMode('manual'); setPos(S.pos+1); S.phraseStart=S.pos; }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); if(S.mode!=='manual') beginMode('manual'); jumpTo(S.pos-1); }
+  if(e.key==='Escape') closeWordMenu();
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.wordmenu') && !e.target.closest('.w')) closeWordMenu(); });
+document.querySelectorAll('[data-setting]').forEach(b=>b.addEventListener('click',()=>toggleSetting(b.dataset.setting)));
+$('fsBtn').onclick=()=>{ try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>toast('Volledig scherm is hier niet toegestaan. De pagina vult wel het hele venster.')); }catch(e){} };
+$('ctlToggle').onclick=e=>{ e.stopPropagation(); const c=document.querySelector('.controls'); const o=c.classList.toggle('open'); $('ctlToggle').setAttribute('aria-expanded',o); };
+document.addEventListener('click',e=>{ if(!e.target.closest('.ctl') && !e.target.closest('#ctlToggle')) document.querySelector('.controls').classList.remove('open'); });
+$('restart2').onclick=()=>{ document.querySelector('.controls').classList.remove('open'); $('restartTop').click(); };
+$('info2').onclick=()=>{ document.querySelector('.controls').classList.remove('open'); $('infoTop').click(); };
+window.addEventListener('resize',()=>updateLyrics());
+document.addEventListener('fullscreenchange',()=>setTimeout(updateLyrics,120));
+$('prevSent').onclick=()=>{ if(!S.mode) beginMode('manual'); prevSentence(); };
+
+/* ---------- init ---------- */
+applySettings();
+buildText(); S.pos=-1; setPos(0,{silent:true}); requestAnimationFrame(updateLyrics);
+setStatus('Microfoon wordt gecontroleerd…','');
+Rec.detect().then(()=>{
+  const ok=!!Rec.kind; $('micBtn').disabled=!ok; $('startMic').disabled=!ok;
+  if(ok){ setStatus('Klaar om te lezen',Rec.kind==='dictation'?'Druk op de microfoon en lees hardop.':'Druk op de microfoon en lees hardop (spraakherkenning van je browser).'); }
+  else { setStatus('Geen microfoon beschikbaar','Bekijk de demo, of klik zelf door met de spatiebalk.');
+    const w=$('micWarn'); w.classList.remove('hidden'); w.innerHTML='⚠️ <span>Meelezen met de microfoon werkt hier niet. Dat kan in Chrome of Edge (op een Chromebook of laptop). Bekijk hieronder de demo om te zien hoe het werkt.</span>'; }
+});
+</script>
+</body>
+</html>
