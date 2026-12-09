@@ -7,6 +7,8 @@ Elk prototype is één los HTML-bestand met alle HTML, CSS en JavaScript erin. J
 
 | Prototype | Doel | Live | Uitleg |
 |---|---|---|---|
+| **Testversie 1 – stilstaande ondertiteling** | Gebruikerstest: Jumbo met twee stilstaande zinnen die wisselen met een fade | [openen](https://yusuf013.github.io/leestrainer-prototypes/testversie-1-stilstaande-ondertiteling/) | [README](testversie-1-stilstaande-ondertiteling/README.md) |
+| **Testversie 2 – dynamische ondertiteling** | Gebruikerstest: ‘Wordt de fabriek gesloopt?’ met meeschuivende ondertiteling (zoals de hybride) | [openen](https://yusuf013.github.io/leestrainer-prototypes/testversie-2-dynamische-ondertiteling/) | [README](testversie-2-dynamische-ondertiteling/README.md) |
 | **Leestrainer Wereldreis** | Woordenschat | [openen](https://yusuf013.github.io/leestrainer-prototypes/wereldreis/) | [README](wereldreis/README.md) |
 | **Lees & Luister** | Leesmotivatie | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister/) | [README](lees-en-luister/README.md) |
 | **Lees & Luister – offline** | Leesmotivatie, spraak op het apparaat (test) | [openen](https://yusuf013.github.io/leestrainer-prototypes/lees-en-luister-offline/) | [README](lees-en-luister-offline/README.md) |
@@ -36,6 +38,8 @@ leestrainer-prototypes/
 ├── lees-en-luister-begrip-jumbo-highlight/ Variant van Jumbo met zinsfocus (leesliniaal)
 ├── lees-en-luister-begrip-jumbo-hybride/    Hybride variant (donkere ondertitels + warm licht prentenboek-glas)
 ├── lees-en-luister-novo/        Prototype: leesmotivatie, spraakherkenning van Novo (opdrachtgever)
+├── testversie-1-stilstaande-ondertiteling/  Gebruikerstest 1: Jumbo, stilstaande ondertiteling (twee zinnen + fade)
+├── testversie-2-dynamische-ondertiteling/   Gebruikerstest 2: ‘Wordt de fabriek gesloopt?’, meeschuivende ondertiteling
 ├── token-server/                Cloudflare Worker die de Novo-API-sleutel geheim houdt
 ├── leestrainer-studio/          Visuele authoring-tool (Vite/React); `npm run build:pages` bouwt naar studio/
 ├── docs/
