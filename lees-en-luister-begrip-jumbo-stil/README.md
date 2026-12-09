@@ -9,15 +9,23 @@ Michael van Haaren (Zwijsen) zei op 7 december dat tekst die omhoog schuift last
 
 ## Hoe het werkt
 - **Steeds twee zinnen staan stil** op de scrim. Aan het eind van de eerste zin staat de tweede er al. Als het blok gelezen is, vervaagt het kort (0,24 s) en komt het volgende blok ervoor in de plaats. Er schuift niets.
-- **Vaste plek.** De eerste regel staat in elk blok en in elke scène op precies dezelfde hoogte, net onder het laagste punt dat een scène ooit bereikt.
-  - Dat laagste punt is `SCENE_FLOOR` = 340 in SVG-coördinaten. Het wordt per scherm omgerekend en `SAFE_GAP` = 24 px ruimte eronder gehouden.
-  - Het standbeeld aan het eind staat in deze versie iets hoger, zodat het ook boven die lijn blijft.
+- **Vaste plek, zo laag mogelijk.** De eerste regel staat in elk blok en in elke scène op precies dezelfde hoogte. Die lijn ligt zo laag dat het hoogste blok van het verhaal nog net boven de onderrand past, en nooit hoger dan net onder het laagste punt van alle scènes (`SCENE_FLOOR` = 340 in SVG-coördinaten).
+  - Op elk scherm komt de lijn zo op ongeveer 66 tot 68% van de hoogte, als ondertiteling.
+  - Het standbeeld aan het eind staat in deze versie iets hoger, zodat het boven die lijn blijft.
+- **Ruimte voor icoontjes.** Boven de eerste regel is vaste ruimte vrijgehouden (`.95em`), zodat icoontjes boven woorden niet worden afgesneden.
 - **Geen verspringende woorden.** Elk woord heeft in elke zin dezelfde maat. Bij de overgang van zin 1 naar zin 2 veranderen alleen kleur en markering, niet de plek van de woorden.
-- **De blokken worden één keer per schermgrootte berekend** (`layoutStill()`).
-  - Twee zinnen staan samen in een blok als ze in het tekstvlak passen; anders krijgt elke zin een eigen blok.
-  - Een blok gaat nooit over een nieuwe alinea heen.
-  - Het hele verhaal gebruikt één lettergrootte, `clamp(22px, 2,7vw, 42px)`, die alleen kleiner wordt (tot 70%) als één zin anders niet past.
-  - Op een laptop staan zo 14 van de 20 blokken als paar in beeld. Meer kan niet door de alinea's.
+- **Blokken en lettergrootte worden één keer per schermgrootte berekend** (`layoutStill()`).
+  - Twee zinnen staan samen in een blok als ze passen; anders krijgt elke zin een eigen blok. Een blok gaat nooit over een nieuwe alinea heen.
+  - De lettergrootte (maximaal 52 px) is de grootste waarbij (bijna) alle zinsparen nog passen, want vooruitkijken gaat vóór grotere letters. Nooit kleiner dan 26 px (`MIN_PX`).
+  - Het resultaat:
+
+    | Scherm | Lettergrootte | Zinsparen |
+    |---|---|---|
+    | Laptop 1280×760 | 35 px | 14 van 20 |
+    | Chromebook 1024×600 | 26 px | 14 van 20 |
+    | 1920×1000 | 44 px | 13 van 21 |
+    | 2560×1300 | 49 px | 14 van 20 |
+
 - **Terug lezen:** scrollen kan niet meer, want er beweegt niets. Gebruik ← (vorig woord), tik op een woord voor *Lees vanaf hier*, of gebruik 📖 Tekst bij een vraag. Daar staat nog steeds de hele tekst.
 
 ## Testen met kinderen

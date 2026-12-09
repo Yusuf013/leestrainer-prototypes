@@ -316,9 +316,10 @@ body.imm.no-anim:not(.gate-mini) .text-card{
 
 /* ================= STILSTAANDE ONDERTITELS (twee zinnen, wissel met fade) =================
    De eerste regel staat altijd op --still-top (vaste lijn net onder de scène). */
-body.imm.still:not(.gate-mini) .text-card{top:var(--still-top,56%);height:auto;overflow:hidden;display:block;-webkit-mask-image:none;mask-image:none}
+body.imm.still:not(.gate-mini) .text-card{top:var(--still-top,56%);height:auto;overflow:visible;display:block;-webkit-mask-image:none;mask-image:none}
 body.imm.still.no-anim:not(.gate-mini) .text-card{top:var(--still-top,30%);height:auto}
-body.imm.still:not(.gate-mini) .text{padding-top:0!important;padding-bottom:max(18px,4vh)!important;width:100%;transition:opacity .24s ease;font-size:calc(clamp(22px,2.7vw,42px) * var(--sfs,1));line-height:1.32}
+body.imm.still:not(.gate-mini) .text{padding-top:.95em!important;padding-bottom:max(16px,4.5vh)!important;width:100%;transition:opacity .24s ease;font-size:calc(clamp(22px,2.7vw,52px) * var(--sfs,1));line-height:1.32}
+/* padding-top: vaste ruimte voor de icoontjes boven de woorden van de eerste regel */
 body.imm.still:not(.gate-mini) .text.swap{opacity:0}
 body.imm.still:not(.gate-mini) .text.measuring{visibility:hidden}
 body.imm.still:not(.gate-mini) .line{display:none}
@@ -1648,8 +1649,9 @@ function resumeLyricsFollow({instant=false}={}){
    - Een blok gaat nooit over een nieuwe alinea heen.
    ================================================================ */
 const SCENE_FLOOR=340;   // laagste punt van alle scènes (viewBox-y; zie README)
-const SAFE_GAP=24;       // ruimte tussen scène en eerste regel (px)
-const MIN_TEXT=.34;      // tekstvlak minstens 34% van de schermhoogte
+const SAFE_GAP=10;       // ruimte tussen scène en tekstvlak (px); daarbovenop komt de icoonruimte (.95em)
+const MIN_TEXT=.34;
+const MIN_PX=26;         // letters nooit kleiner dan dit (tenzij het scherm zelf al kleiner begint)      // tekstvlak minstens 34% van de schermhoogte
 const St={blocks:null,cur:-1,t:null,key:null};
 function stillTop(){
   if(!SET.anim) return Math.round(innerHeight*.3);
@@ -1660,17 +1662,36 @@ function stillTop(){
 function layoutStill(){
   const card=$('textCard'), box=$('text');
   const top=stillTop(); card.style.setProperty('--still-top',top+'px');
-  const cs=getComputedStyle(box), avail=innerHeight-top-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0)-4;
+  const padB=parseFloat(getComputedStyle(box).paddingBottom)||0;
+  const padTop=()=>parseFloat(getComputedStyle(box).paddingTop)||0;   // .95em: schaalt mee met de letter
   const isPara=k=>k>0 && STORY[k].startsWith('\n');
-  box.classList.add('measuring'); box.style.removeProperty('--sfs');
-  const lines=[...box.children]; let hs=()=>lines.map(l=>l.offsetHeight);
-  let h=hs();
-  for(let f=.95; Math.max(...h)>avail && f>=.7; f-=.05){ box.style.setProperty('--sfs',f.toFixed(2)); h=hs(); }
+  const lines=[...box.children];
+  const build=(h,avail)=>{ const bl=[]; let i=0; while(i<lines.length){
+      if(i+1<lines.length && !isPara(i+1) && h[i]+h[i+1]<=avail){ bl.push([i,i+1]); i+=2; } else { bl.push([i]); i++; } } return bl; };
+  /* Lettergrootte per scherm: de grootste letter waarbij (bijna) alle zinsparen nog
+     passen, want vooruitkijken gaat vóór grotere letters. Nooit kleiner dan MIN_PX. */
+  box.classList.add('measuring');
+  const base=(box.style.removeProperty('--sfs'), parseFloat(getComputedStyle(box).fontSize));
+  const tries=[];
+  for(let f=1; f>=.6-1e-9; f-=.05){
+    if(f<1 && base*f<MIN_PX) break;
+    box.style.setProperty('--sfs',f.toFixed(2));
+    const padT=padTop(), avail=innerHeight-top-padT-padB-4;
+    const h=lines.map(l=>l.offsetHeight), bl=build(h,avail);
+    tries.push({f,h,bl,padT,pairs:bl.filter(x=>x.length===2).length,fits:Math.max(...h)<=avail});
+  }
+  const ok=tries.filter(t=>t.fits); const pool=ok.length?ok:tries;
+  const best=Math.max(...pool.map(t=>t.pairs));
+  const pick=pool.find(t=>t.pairs>=best-1) || pool[pool.length-1];
+  box.style.setProperty('--sfs',pick.f.toFixed(2));
   box.classList.remove('measuring');
-  St.blocks=[]; let i=0;
-  while(i<lines.length){
-    if(i+1<lines.length && !isPara(i+1) && h[i]+h[i+1]<=avail){ St.blocks.push([i,i+1]); i+=2; }
-    else { St.blocks.push([i]); i++; }
+  const h=pick.h, padT=pick.padT; St.blocks=pick.bl;
+  /* Zo laag mogelijk, maar vast: de lijn zakt tot het hoogste blok van het verhaal
+     nog net boven de onderrand past. Nooit hoger dan direct onder de scène. */
+  if(SET.anim){
+    const maxBlock=Math.max(...St.blocks.map(bl=>bl.reduce((a,k)=>a+h[k],0)));
+    const low=Math.round(innerHeight-padB-maxBlock-padT-4);
+    card.style.setProperty('--still-top',Math.max(top,low)+'px');
   }
   St.key=[innerWidth,innerHeight,SET.anim].join('x'); St.cur=-1;
 }
