@@ -35,8 +35,10 @@ Bij een kompasje 🧭 komt de vraag op de plek van het verhaal, niet meer boveni
 - **Na een antwoord verschijnt de uitleg onder de vraag** met een fade. De vraag blijft altijd staan, iets gedimd.
   - Goed: groene accentstreep met ✅ en de knop **Verder ▶**.
   - Fout: amber accentstreep met 🤔 en een tip. Geen rood.
-- **📖 Tekst werkt zoals in de hybride.** Het lichte leesblad komt in beeld, met de vraag als vaste kop erboven.
-- **Kleuren:** vraag en uitleg zijn donker, zodat ze aanvoelen als de volgende ondertitel. Het leesblad blijft licht, omdat lang teruglezen prettiger is met donkere letters op licht. Dit wijkt af van het "melkglas" van de hybride, dus overleg met Jonas.
+- **📖 Tekst in dezelfde stijl.** De vraag en de uitleg blijven onderin op hun plek staan. De hele tekst verschijnt met een fade erboven als donker paneel in dezelfde kolom als de ondertitels. Je kunt erin scrollen.
+  - De bewijszinnen (na een fout antwoord) krijgen een amber markering, net als de tip in de uitleg. Het paneel scrolt er zelf naartoe.
+  - De knop heet dan **✕ Sluit tekst**.
+- **Kleuren:** vraag, uitleg en tekstpaneel zijn donker, zodat ze aanvoelen als de ondertitels. Dit wijkt af van het lichte "melkglas" van de hybride, dus overleg met Jonas. Met ⚙️ 🧭 Vraag: Bovenin krijg je de lichte stijl van de hybride terug.
 - **Pas het op elk scherm?** Ja: op 1024×600, 1280×760 en 1920×1000 passen vraag en uitleg samen in het vlak, met minstens 24 px ruimte onderin.
 - **Onder ⚙️ staat 🧭 Vraag: In tekstvlak / Bovenin** om te vergelijken met de oude manier (vraag bovenin, pop-up onderin).
 
