@@ -314,17 +314,24 @@ body.imm.no-anim:not(.gate-mini) .text-card{
   mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%);
 }
 
-/* ================= STILSTAANDE ONDERTITELS (twee zinnen, wissel met fade) ================= */
-body.imm.still:not(.gate-mini) .text-card{height:var(--still-h,44%);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:none;mask-image:none}
-body.imm.still.no-anim:not(.gate-mini) .text-card{justify-content:center;height:100%}
-body.imm.still:not(.gate-mini) .text{padding-top:0!important;padding-bottom:max(18px,4.5vh)!important;width:100%;transition:opacity .24s ease;font-size:calc(clamp(24px,3vw,46px) * var(--sfs,1))}
-body.imm.still:not(.gate-mini) .line.blk.hid{display:none}
+/* ================= STILSTAANDE ONDERTITELS (twee zinnen, wissel met fade) =================
+   De eerste regel staat altijd op --still-top (vaste lijn net onder de scène). */
+body.imm.still:not(.gate-mini) .text-card{top:var(--still-top,56%);height:auto;overflow:hidden;display:block;-webkit-mask-image:none;mask-image:none}
+body.imm.still.no-anim:not(.gate-mini) .text-card{top:var(--still-top,30%);height:auto}
+body.imm.still:not(.gate-mini) .text{padding-top:0!important;padding-bottom:max(18px,4vh)!important;width:100%;transition:opacity .24s ease;font-size:calc(clamp(22px,2.7vw,42px) * var(--sfs,1));line-height:1.32}
 body.imm.still:not(.gate-mini) .text.swap{opacity:0}
+body.imm.still:not(.gate-mini) .text.measuring{visibility:hidden}
 body.imm.still:not(.gate-mini) .line{display:none}
+body.imm.still:not(.gate-mini) .text.measuring .line,
 body.imm.still:not(.gate-mini) .line.blk{display:block;opacity:1;transform:none}
+/* Geen verspringende woorden: elk woord heeft in elke zin dezelfde maat,
+   of de zin nu actief is of niet (alleen kleur en achtergrond veranderen). */
+body.imm.still:not(.gate-mini) .line .w,
+body.imm.still.word-focus:not(.gate-mini) .line.active .w{padding:0 .08em;margin:0;border-radius:10px}
 body.imm.still.word-focus:not(.gate-mini) .line.blk.next .w{color:rgba(246,247,251,.62)}
 body.imm.still:not(.gate-mini) .back-to-cur{display:none}
-
+/* Standbeeld iets hoger, zodat ook de laatste scène boven de vaste tekstlijn blijft */
+body.still .m-statue:not(.gate-plaque) #statueGroup{transform:translate(500px,211px)}
 /* Scroll-bladeren door ondertitels */
 body.imm.lyrics-browsing:not(.gate-mini) .line.past,
 body.imm.lyrics-browsing:not(.gate-mini) .line.next,
@@ -1477,7 +1484,7 @@ const REDUCE={
   statue:w=>{ w.mode='statue'; w.loops={}; }
 };
 function worldAt(p){ const w=WORLD0(); for(let i=0;i<p&&i<TOK.length;i++) TOK[i].cues.forEach(c=>REDUCE[c]&&REDUCE[c](w)); return w; }
-function syncWorld(){ clearTimeout(St.ft); St.ft=setTimeout(()=>{ if(SET.still) fitStill(); },1050);
+function syncWorld(){
   const w=S.world;
   scene.classList.remove('m-africa','m-paris','m-london','m-sea','m-circus','m-track','m-statue');
   scene.classList.add('m-'+w.mode);
@@ -1631,60 +1638,51 @@ function resumeLyricsFollow({instant=false}={}){
 }
 /* ================================================================
    STILSTAANDE ONDERTITELS (feedback Zwijsen, 7 december)
-   De tekst schuift niet. Er staan steeds twee zinnen (een blok) stil op de
-   scrim, zodat het kind aan het eind van een zin al vooruit kan kijken.
-   Als het blok gelezen is, vervaagt het en verschijnt het volgende blok.
-   Een blok gaat nooit over een nieuwe alinea heen; te lange paren worden
-   gesplitst (BLOCK_MAX tekens).
+   - De tekst schuift niet. Er staan steeds twee zinnen (een blok) stil op de scrim.
+     Is het blok gelezen, dan vervaagt het en verschijnt het volgende blok.
+   - VASTE PLEK: de eerste regel staat altijd op dezelfde hoogte, in elke scène.
+     Die hoogte ligt net onder het laagste punt dat een scène ooit bereikt
+     (SCENE_FLOOR, in SVG-coördinaten), omgerekend naar dit scherm.
+   - De verdeling in blokken wordt één keer per schermgrootte berekend: twee zinnen
+     als ze samen passen, anders één. Eén lettergrootte voor het hele verhaal.
+   - Een blok gaat nooit over een nieuwe alinea heen.
    ================================================================ */
-const BLOCK_MAX=170;
-const St={blocks:null,cur:-1,t:null};
-function makeBlocks(){
-  const clean=k=>STORY[k].replace(/\[\[[^\]]*\]\]|[{}]|\|\w+/g,'').trim();
+const SCENE_FLOOR=340;   // laagste punt van alle scènes (viewBox-y; zie README)
+const SAFE_GAP=24;       // ruimte tussen scène en eerste regel (px)
+const MIN_TEXT=.34;      // tekstvlak minstens 34% van de schermhoogte
+const St={blocks:null,cur:-1,t:null,key:null};
+function stillTop(){
+  if(!SET.anim) return Math.round(innerHeight*.3);
+  const svg=document.querySelector('.scene-wrap svg'); const m=svg&&svg.getScreenCTM();
+  const floor=m? m.d*SCENE_FLOOR+m.f : innerHeight*.56;
+  return Math.round(Math.min(innerHeight*(1-MIN_TEXT), floor+SAFE_GAP));
+}
+function layoutStill(){
+  const card=$('textCard'), box=$('text');
+  const top=stillTop(); card.style.setProperty('--still-top',top+'px');
+  const cs=getComputedStyle(box), avail=innerHeight-top-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0)-4;
   const isPara=k=>k>0 && STORY[k].startsWith('\n');
+  box.classList.add('measuring'); box.style.removeProperty('--sfs');
+  const lines=[...box.children]; let hs=()=>lines.map(l=>l.offsetHeight);
+  let h=hs();
+  for(let f=.95; Math.max(...h)>avail && f>=.7; f-=.05){ box.style.setProperty('--sfs',f.toFixed(2)); h=hs(); }
+  box.classList.remove('measuring');
   St.blocks=[]; let i=0;
-  while(i<STORY.length){
-    if(i+1<STORY.length && !isPara(i+1) && clean(i).length+clean(i+1).length<=BLOCK_MAX){ St.blocks.push([i,i+1]); i+=2; }
+  while(i<lines.length){
+    if(i+1<lines.length && !isPara(i+1) && h[i]+h[i+1]<=avail){ St.blocks.push([i,i+1]); i+=2; }
     else { St.blocks.push([i]); i++; }
   }
+  St.key=[innerWidth,innerHeight,SET.anim].join('x'); St.cur=-1;
 }
-function showBlock(b){ [...$('text').children].forEach((l,i)=>{ l.classList.toggle('blk',St.blocks[b].includes(i)); l.classList.remove('hid'); }); fitStill(); }
-/* Tekst nooit over de scène: het tekstvlak begint net onder het laagste zichtbare
-   figuur (Jumbo, boot, standbeeld, ruiters), live gemeten per scène en per scherm.
-   De tekst staat onderaan in het vlak. Past een blok niet, dan eerst één zin
-   tegelijk; past dat nog niet, dan wordt de letter iets kleiner (min. 70%). */
-const SAFE_SEL=['#jumbo','#shipGroup','#statueGroup','#riders','#circusBlanket'];
-const SAFE_GAP=22, MIN_TEXT=.34;
-function sceneBottom(){
-  let ob=0;
-  SAFE_SEL.forEach(sel=>{ const e=document.querySelector(sel); if(!e) return;
-    if(parseFloat(getComputedStyle(e).opacity)<.05) return;
-    const r=e.getBoundingClientRect(); if(r.height>0 && r.bottom<innerHeight) ob=Math.max(ob,r.bottom); });
-  return ob;
-}
-function fitStill(){
-  const body=document.body; if(!SET.still || !body.classList.contains('imm') || body.classList.contains('gate-mini')) return;
-  const card=$('textCard'), box=$('text'); let cardH;
-  if(SET.anim){
-    const ob=sceneBottom();
-    const top=Math.min(innerHeight*(1-MIN_TEXT), ob? ob+SAFE_GAP : innerHeight*.56);
-    cardH=Math.round(innerHeight-top); card.style.setProperty('--still-h',cardH+'px');
-  } else { card.style.removeProperty('--still-h'); cardH=innerHeight; }
-  const pad=parseFloat(getComputedStyle(box).paddingBottom)||0, avail=cardH-pad-8;
-  box.style.removeProperty('--sfs');
-  const blk=[...box.querySelectorAll('.line.blk')];
-  blk.forEach(l=>l.classList.remove('hid'));
-  const h=()=>blk.filter(l=>!l.classList.contains('hid')).reduce((a,l)=>a+l.offsetHeight,0);
-  if(h()>avail && blk.length>1) blk.forEach(l=>l.classList.toggle('hid',!l.classList.contains('active')));
-  for(let f=.95; h()>avail && f>=.7; f-=.05) box.style.setProperty('--sfs',f.toFixed(2));
-}
+function showBlock(b){ [...$('text').children].forEach((l,i)=>l.classList.toggle('blk',St.blocks[b].includes(i))); }
 function stillLyrics(si,instant){
-  if(!St.blocks) makeBlocks();
   const card=$('textCard'), box=$('text'); cancelLyricsAnim(); if(Ly.browsing) setLyricsBrowsing(false);
   if(card.scrollTop) card.scrollTop=0;
+  if(St.key!==[innerWidth,innerHeight,SET.anim].join('x') || !St.blocks) layoutStill();
   const b=St.blocks.findIndex(x=>x.includes(si));
+  if(b===St.cur) return;                       // zelfde blok: niets verplaatsen
   const reduced=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(b===St.cur || St.cur<0 || instant || reduced){ clearTimeout(St.t); box.classList.remove('swap'); St.cur=b; showBlock(b); return; }
+  if(St.cur<0 || instant || reduced){ clearTimeout(St.t); box.classList.remove('swap'); St.cur=b; showBlock(b); return; }
   St.cur=b; box.classList.add('swap'); clearTimeout(St.t);
   St.t=setTimeout(()=>{ showBlock(St.cur); box.classList.remove('swap'); },240);
 }
@@ -1694,7 +1692,7 @@ function updateLyrics({instant=false,resume=false}={}){
   const p=Math.max(0,Math.min(S.pos,TOK.length-1)), si=TOK[p].si, lines=[...box.children];
   lines.forEach((l,i)=>{ l.classList.toggle('active',i===si); l.classList.toggle('past',i<si); l.classList.toggle('next',i===si+1); l.classList.toggle('later',i>si+1); });
   if(SET.still){ stillLyrics(si,instant); return; }
-  St.cur=-1; lines.forEach(l=>l.classList.remove('blk','hid')); $('text').classList.remove('swap'); $('textCard').style.removeProperty('--still-h'); $('text').style.removeProperty('--sfs');
+  St.cur=-1; lines.forEach(l=>l.classList.remove('blk')); $('text').classList.remove('swap'); $('text').style.removeProperty('--sfs');
   const target=getActiveTargetTop();
   if(resume && Ly.browsing) setLyricsBrowsing(false);
   if(Ly.browsing){
@@ -2267,7 +2265,7 @@ $('backToCur').onclick=()=>resumeLyricsFollow();
 applySettings();
 syncNarrowStage();
 buildText(); S.pos=-1; _setPos(0,{silent:true}); syncWorld(); requestAnimationFrame(()=>updateLyrics({instant:true}));
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>updateLyrics({instant:true}));
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ St.key=null; updateLyrics({instant:true}); });
 setStatus('Microfoon controleren…','');
 Rec.detect().then(()=>{
   const ok=!!Rec.kind; $('micBtn').disabled=!ok; $('startMic').disabled=!ok;
