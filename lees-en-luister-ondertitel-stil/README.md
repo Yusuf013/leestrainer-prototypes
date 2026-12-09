@@ -14,8 +14,17 @@
 - **Rustig leesvlak.** De band onder de tekst is een egaal donker vlak (`#0b1719`) met een duidelijke rand. Er is geen verloop over de illustratie, alle tekst is wit en het huidige woord heeft een paarse markering.
 - **Woordpoorten, woordmenu ("Lees vanaf hier"), demo en microfoon werken zoals in de ondertitel-modus.**
 
+## Achtergrond van het tekstvlak
+Onder ⚙️ staat een knop die wisselt tussen drie achtergronden:
+- **🎨 Kleur van de scène (standaard).** Het vlak krijgt een gedempte kleur uit de animatie: rivierblauw, bosgroen, grijsblauw bij onweer en blauwgroen aan het eind (`BAND` in de code). Elke kleur heeft een contrast van minstens 7:1 met witte tekst (WCAG AAA).
+  - De kleur wisselt alleen bij een nieuw blok zinnen, met een trage fade van 1,5 s. Midden in een zin verandert er dus niets.
+- **🌙 Donker.** Een vaste, egale donkere kleur (`#0b1719`).
+- **☀️ Licht.** Crème (`#FAF7F0`) met bijna zwarte tekst (contrast 14,6:1), zoals in een leesboek.
+
+Michael vroeg om een egale, rustige achtergrond, niet om een specifieke kleur. Met deze knop kun je testen wat kinderen het prettigst vinden.
+
 ## Testen met kinderen: beide varianten vergelijken
-Onder ⚙️ en in het startscherm staat de knop **📌 Tekst staat stil / 🎞️ Tekst schuift mee**. Daarmee wissel je zonder te herladen tussen deze variant en de meeschuivende versie.
+Onder ⚙️ en in het startscherm staat de knop **📌 Tekst staat stil / 🎞️ Tekst schuift mee**. Daarmee wissel je zonder te herladen tussen deze variant en de meeschuivende versie. De achtergrondknop werkt alleen bij stilstaande tekst.
 
 Een suggestie voor de test:
 - Laat elk kind beide varianten lezen, en wissel de volgorde tussen kinderen.

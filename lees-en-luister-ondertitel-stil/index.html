@@ -210,7 +210,7 @@ body.imm .lock{font-size:.7em}
 /* ================= STILSTAANDE ONDERTITELS (feedback Zwijsen) =================
    Rustig leesvlak: egale donkere band zonder illustratie erachter, duidelijke rand,
    hoog contrast en geen bewegende tekst. */
-body.imm.still .text-card{height:40%;background:#0b1719;border-top:3px solid rgba(255,255,255,.14);-webkit-mask-image:none;mask-image:none;display:flex;flex-direction:column;justify-content:center}
+body.imm.still .text-card{height:40%;border-top:3px solid rgba(255,255,255,.14);-webkit-mask-image:none;mask-image:none;display:flex;flex-direction:column;justify-content:center}
 body.imm.still .fx{inset:0 0 40% 0}
 body.imm.still .text{transition:opacity .24s ease;transform:none!important;text-shadow:none;font-size:clamp(24px,2.9vw,44px);line-height:1.4;width:100%}
 body.imm.still .text.swap{opacity:0}
@@ -218,7 +218,16 @@ body.imm.still .line{display:none;opacity:1!important;filter:none!important;tran
 body.imm.still .line.blk{display:block}
 body.imm.still .w,body.imm.still .w.read,body.imm.still .line:not(.active) .w{color:#fff}
 body.imm.still .w.cur{background:rgba(150,25,130,.85);box-shadow:inset 0 -.14em 0 #93D00F}
-body.imm.still.no-anim .text-card{height:100%;border-top:0;background:radial-gradient(circle at 30% 20%,#3b1d5a,#0d1220 70%)}
+body.imm.still.no-anim .text-card{height:100%;border-top:0}
+
+/* achtergrondkeuze voor het tekstvlak (stilstaande modus) */
+body.imm.still .text-card{background-color:var(--band,#0b1719);background-image:none;transition:background-color 1.5s ease,opacity .35s}
+body.imm.still:not(.bg-scene) .text-card{--band:#0b1719}
+body.imm.still.no-anim:not(.bg-scene):not(.bg-light) .text-card{background-image:radial-gradient(circle at 30% 20%,#3b1d5a,#0d1220 70%)}
+body.imm.still.bg-light .text-card{--band:#FAF7F0;border-top-color:rgba(0,0,0,.12)}
+body.imm.still.bg-light .w,body.imm.still.bg-light .w.read,body.imm.still.bg-light .line:not(.active) .w{color:#23232b}
+body.imm.still.bg-light .w.cur{color:#fff}
+body:not(.still) [data-setting="bg"]{display:none}
 @media (max-width:640px){ body.imm.still .text-card{height:46%} body.imm.still .fx{inset:0 0 46% 0} }
 
 @media (max-width:760px){
@@ -373,7 +382,7 @@ body.gate-on .toast{bottom:96px}
     <div class="ctl">
       <div class="ctl-row"><button class="btn small" id="restart2">↺ Opnieuw</button><button class="btn small" id="info2">❓ Uitleg</button></div>
       <div class="toggles" role="group" aria-label="Instellingen">
-        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button><button class="tg" data-setting="popup"></button><button class="tg" data-setting="still"></button>
+        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button><button class="tg" data-setting="popup"></button><button class="tg" data-setting="still"></button><button class="tg" data-setting="bg"></button>
       </div>
       <button class="btn small" id="prevSent" title="Ga terug naar het begin van de zin">⏮ Vorige zin</button>
       <button class="btn small" id="demoBtn">▶️ Demo</button>
@@ -390,7 +399,7 @@ body.gate-on .toast{bottom:96px}
       <p>Je zit zo midden in het verhaal: de tekst staat als ondertitel onder in beeld. Je ziet steeds twee zinnen, die blijven stilstaan tot je ze gelezen hebt. Lees hardop voor. De computer luistert mee en weet precies waar je bent. Lees je over apen? Dan hoor je ze ook. Begint het te regenen? Dan regent het om je heen!</p>
       <div class="steps"><div class="step"><span>🎤</span>Druk op de microfoon</div><div class="step"><span>📖</span>Lees hardop</div><div class="step"><span>🐒</span>Hoor het verhaal tot leven komen</div></div>
       <div class="choose"><b>Kies zelf hoe je wilt lezen</b><div class="toggles">
-        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button><button class="tg" data-setting="popup"></button><button class="tg" data-setting="still"></button></div></div>
+        <button class="tg" data-setting="sound"></button><button class="tg" data-setting="anim"></button><button class="tg" data-setting="preview"></button><button class="tg" data-setting="popup"></button><button class="tg" data-setting="still"></button><button class="tg" data-setting="bg"></button></div></div>
       <div class="tip">🎧 <span>Tip: gebruik een koptelefoon. Dan hoort de microfoon alleen jouw stem, en niet de geluiden. Wil je ergens opnieuw beginnen? Tik op een woord en kies <b>Lees vanaf hier</b>.</span></div>
       <div class="tip">🔒 <span>Zie je een <b>slotje</b> in de tekst? Daar heeft Okki jouw hulp nodig. Doe de woordopdracht, dan gaat het slot open en lees je verder. Werkt ook zonder microfoon.</span></div>
       <div class="tip warn hidden" id="micWarn"></div>
@@ -602,19 +611,22 @@ const SCENE={
 };
 
 /* ---------- instellingen (kind kiest zelf) ---------- */
-const SET={sound:true,anim:true,preview:false,popup:false,still:true};
+const SET={sound:true,anim:true,preview:false,popup:false,still:true,bg:'scene'};
 try{ Object.assign(SET,JSON.parse(localStorage.getItem('ll-settings')||'{}')); }catch(e){}
 if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('ll-settings')) SET.anim=false;
+const BG_LABEL={scene:'🎨 Achtergrond: kleur van de scène',dark:'🌙 Achtergrond: donker',light:'☀️ Achtergrond: licht'}, BG_NEXT={scene:'dark',dark:'light',light:'scene'};
 const SET_LABEL={ still:['📌 Tekst staat stil','🎞️ Tekst schuift mee'], popup:['🪟 Opdracht in pop-up','🎬 Opdracht in de animatie'], sound:['🔊 Geluid aan','🔇 Geluid uit'], anim:['🖼️ Plaatjes aan','📄 Alleen tekst'], preview:['👀 Icoontjes vooraf aan','🙈 Icoontjes vooraf uit'] };
-const SET_TIP={ still:'Kies of de tekst stil blijft staan, of meeschuift zoals songteksten', popup:'Kies of de woordopdracht groot in de animatie komt, of in een pop-up', sound:'Zet alle geluiden aan of uit', anim:'Laat het plaatje zien, of lees alleen de tekst', preview:'Laat vooraf zien bij welke woorden iets gebeurt' };
+const SET_TIP={ bg:'Kies de kleur van het vlak onder de tekst: de kleur van de scène, donker of licht', still:'Kies of de tekst stil blijft staan, of meeschuift zoals songteksten', popup:'Kies of de woordopdracht groot in de animatie komt, of in een pop-up', sound:'Zet alle geluiden aan of uit', anim:'Laat het plaatje zien, of lees alleen de tekst', preview:'Laat vooraf zien bij welke woorden iets gebeurt' };
 function applySettings(){
   document.body.classList.toggle('no-anim',!SET.anim); document.body.classList.toggle('preview-cues',SET.preview); document.body.classList.toggle('still',!!SET.still);
-  document.querySelectorAll('[data-setting]').forEach(b=>{ const k=b.dataset.setting, on=!!SET[k]; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=SET_LABEL[k][on?0:1]; b.title=SET_TIP[k]; });
+  document.querySelectorAll('[data-setting]').forEach(b=>{ const k=b.dataset.setting, on=!!SET[k]; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=k==='bg'?BG_LABEL[SET.bg]:SET_LABEL[k][on?0:1]; b.title=SET_TIP[k]; if(k==='bg'){ b.classList.add('on'); b.setAttribute('aria-pressed','true'); } });
+  if(!BG_LABEL[SET.bg]) SET.bg='scene'; document.body.classList.toggle('bg-light',SET.bg==='light'); document.body.classList.toggle('bg-scene',SET.bg==='scene'); lastBand=null;
   const v=document.getElementById('vol'); if(v) v.disabled=!SET.sound;
   Snd.applyVol(); if(!SET.anim) fx.innerHTML=''; setTimeout(()=>typeof updateLyrics==='function'&&updateLyrics(),30);
   try{ localStorage.setItem('ll-settings',JSON.stringify(SET)); }catch(e){}
 }
-function toggleSetting(k){ SET[k]=!SET[k]; if(k==='sound') Snd.init(); applySettings();
+function toggleSetting(k){ if(k==='bg'){ SET.bg=BG_NEXT[SET.bg]||'scene'; applySettings(); toast({scene:'🎨 Het vlak onder de tekst krijgt de kleur van de scène.',dark:'🌙 Het vlak onder de tekst is nu donker.',light:'☀️ Het vlak onder de tekst is nu licht, met donkere letters.'}[SET.bg]); return; }
+  SET[k]=!SET[k]; if(k==='sound') Snd.init(); applySettings();
   toast({still:SET.still?'📌 De tekst staat nu stil. Je ziet steeds twee zinnen tegelijk.':'🎞️ De tekst schuift nu zin voor zin mee omhoog.',popup:SET.popup?'🪟 De woordopdrachten komen in een pop-up.':'🎬 De woordopdrachten komen groot in de animatie.',sound:SET.sound?'🔊 De geluiden staan aan.':'🔇 De geluiden staan uit. Je leest in stilte.',anim:SET.anim?'🖼️ De plaatjes staan aan.':'📄 Je ziet nu alleen de tekst, zonder plaatjes.',preview:SET.preview?'👀 Je ziet nu vooraf bij welke woorden iets gebeurt.':'🙈 Verrassing! De icoontjes verschijnen pas als je het woord leest.'}[k]); }
 
 /* ================================================================
@@ -657,12 +669,22 @@ function setPos(p,{silent=false}={}){
    Er staan steeds twee zinnen (een blok) stil in beeld, zodat het kind aan het eind
    van een zin al vooruit kan kijken naar de volgende. Pas als het blok gelezen is,
    vervaagt het en verschijnt het volgende blok. Een lange zin krijgt een eigen blok. */
-const BLOCK_MAX=200; // max. aantal tekens voor twee zinnen samen
+const BLOCK_MAX=200;
+/* ACHTERGROND VAN HET TEKSTVLAK – 'scene': gedempte kleur van de scène (contrast met wit ≥ 7:1),
+   wisselt alleen bij een nieuw blok zinnen, met een trage fade (zie CSS). */
+const BAND={start:'#16465e',water:'#103b50',jungle:'#1b4a2c',storm:'#2a3142',end:'#174a55'};
+let lastBand=null;
+function setBand(si){
+  if(SET.bg!=='scene'){ $('textCard').style.removeProperty('--band'); lastBand=null; return; }
+  const st=TOK.findIndex(t=>t.si===si); const w=worldAt(Math.max(0,st));
+  const col=w.storm?BAND.storm:(BAND[w.mode]||BAND.start);
+  if(col!==lastBand){ $('textCard').style.setProperty('--band',col); lastBand=col; }
+} // max. aantal tekens voor twee zinnen samen
 let BLOCKS=null, curBlock=-1, swapT=null;
 function makeBlocks(){ BLOCKS=[]; let i=0; while(i<STORY.length){ const len=k=>STORY[k].replace(/\[\[[^\]]*\]\]|[{}]|\|\w+/g,'').length;
     if(i+1<STORY.length && len(i)+len(i+1)<=BLOCK_MAX){ BLOCKS.push([i,i+1]); i+=2; } else { BLOCKS.push([i]); i++; } } }
 function blockOf(si){ if(!BLOCKS) makeBlocks(); return BLOCKS.findIndex(b=>b.includes(si)); }
-function showBlock(b,si){ const lines=[...$('text').children]; lines.forEach((l,i)=>{ l.classList.toggle('blk',BLOCKS[b].includes(i)); l.classList.toggle('active',i===si); l.classList.remove('past','next','later'); }); }
+function showBlock(b,si){ setBand(BLOCKS[b][0]); const lines=[...$('text').children]; lines.forEach((l,i)=>{ l.classList.toggle('blk',BLOCKS[b].includes(i)); l.classList.toggle('active',i===si); l.classList.remove('past','next','later'); }); }
 function updateLyrics(){
   const box=$('text'), card=$('textCard'); if(!box.children.length) return;
   const p=Math.max(0,Math.min(S.pos,TOK.length-1)), si=TOK[p].si, lines=[...box.children];
