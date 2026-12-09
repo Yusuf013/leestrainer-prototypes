@@ -334,12 +334,12 @@ body.imm.still:not(.gate-mini) .back-to-cur{display:none}
 /* Standbeeld iets hoger, zodat ook de laatste scène boven de vaste tekstlijn blijft */
 body.still .m-statue:not(.gate-plaque) #statueGroup{transform:translate(500px,211px)}
 /* ================= VRAAGVLAK: vraag + uitleg op de plek van de tekst =================
-   Tijdens een begripsvraag krijgt de scène de ruimte boven de vaste tekstlijn
-   (--still-top). Daaronder, op dezelfde plek als het verhaal, staan de vraag en
-   daaronder de uitleg (donker, zoals de ondertitels). De vraag blijft altijd staan. */
-body.imm.qmode.gate-on:not(.gate-mini) .scene-wrap{bottom:calc(100vh - var(--still-top,60vh))}
-body.imm.qmode.gate-on:not(.gate-mini) .scene-wrap::after{content:'';position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,transparent,var(--scrim-color));pointer-events:none;z-index:7}
-body.imm.qmode.gate-on:not(.gate-mini) .gate{padding-bottom:10px}
+   Tijdens een begripsvraag blijft alles zoals tijdens het lezen: de scène op dezelfde
+   plek en grootte, en de donkere scrim-fade op dezelfde plek. Alleen de tekst wordt
+   de vraag: op de vaste tekstlijn (--still-top), met daaronder de uitleg.
+   Antwoordknoppen in HTML (kaartjes, chips) blijven boven die lijn. */
+body.imm.qmode.gate-on:not(.gate-mini) .scrim-layer{opacity:1}
+body.imm.qmode.gate-on:not(.gate-mini) .gate{padding-bottom:calc(100vh - var(--still-top,60vh) + 10px)}
 .gate:not(.mini) .qband{
   position:fixed;left:0;right:0;top:var(--still-top,60vh);bottom:0;z-index:9;
   padding:.06em clamp(20px,9vw,160px) max(16px,4.5vh);   /* label + .06em: de vraag begint op dezelfde lijn als de verhaaltekst */
@@ -359,6 +359,10 @@ body.imm.qmode.gate-on:not(.gate-mini) .gate{padding-bottom:10px}
   transition:opacity .3s ease;
 }
 .gate:not(.mini) .qband .g-prompt b{color:var(--scene-accent,#f4b958)}
+/* vraag begint links op dezelfde plek als de verhaaltekst; knoppen rechts */
+.gate:not(.mini) .qband .g-prompt{order:1}
+.gate:not(.mini) .qband .g-read{order:2}
+.gate:not(.mini) .qband .g-size{order:3}
 .gate:not(.mini) .qband:has(.gate-fb-pill.show) .g-prompt{opacity:.78}
 .gate:not(.mini) .qband .g-read,
 .gate:not(.mini) .qband .g-size{

@@ -30,8 +30,8 @@ Michael van Haaren (Zwijsen) zei op 7 december dat tekst die omhoog schuift last
 
 ## Begripsvragen: vraag en uitleg op de plek van de tekst
 Bij een kompasje 🧭 komt de vraag op de plek van het verhaal, niet meer bovenin. Het kind houdt zo één vaste leesplek: verhaal, vraag, uitleg.
-- **De scène krijgt tijdens de vraag de ruimte boven de vaste tekstlijn.** De antwoorden (tikken of slepen) blijven in het plaatje en worden nooit door de vraag bedekt.
-- **Daaronder, op dezelfde lijn als de verhaaltekst, staat de vraag** (`.qband`): een klein label 🧭 VRAAG, de vraag in de stijl van de ondertitels (donker, wit, 80% van de verhaaltekst), met 🔊 voorlezen en 📖 Tekst ernaast.
+- **De scène en de donkere scrim-fade blijven precies zoals tijdens het lezen**, op dezelfde plek en in dezelfde grootte. Er verspringt dus niets. De antwoorden (tikken of slepen) blijven in het plaatje en staan altijd boven de vraag: op alle geteste schermen met minstens 18 px ruimte.
+- **Daaronder, op dezelfde lijn als de verhaaltekst, staat de vraag** (`.qband`): een klein label 🧭 VRAAG, de vraag in de stijl van de ondertitels (donker, wit, 80% van de verhaaltekst), met 🔊 voorlezen en 📖 Tekst rechts ernaast. De vraag begint links precies waar de verhaaltekst begon.
 - **Na een antwoord verschijnt de uitleg onder de vraag** met een fade. De vraag blijft altijd staan, iets gedimd.
   - Goed: groene accentstreep met ✅ en de knop **Verder ▶**.
   - Fout: amber accentstreep met 🤔 en een tip. Geen rood.
